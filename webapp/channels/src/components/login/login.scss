@@ -3,6 +3,29 @@
 
 @use 'utils/mixins';
 
+// Scope the dark palette to the unauthenticated login route so it does not
+// override a user's selected Mattermost theme after they sign in.
+.header-footer-route:has(.login-body) {
+    --button-bg: #4f8cff;
+    --button-bg-rgb: 79, 140, 255;
+    --center-channel-bg: #182235;
+    --center-channel-bg-rgb: 24, 34, 53;
+    --center-channel-color: #f8fafc;
+    --center-channel-color-rgb: 248, 250, 252;
+    --link-color: #8ab4ff;
+    --link-color-rgb: 138, 180, 255;
+    --sidebar-text-active-border: #8ab4ff;
+    --title-color-indigo-500: #f8fafc;
+
+    .header-footer-route-container {
+        background-color: #0b1120;
+        background-image:
+            radial-gradient(circle at 15% 15%, rgba(79, 140, 255, 0.18), transparent 34%),
+            radial-gradient(circle at 85% 80%, rgba(45, 212, 191, 0.1), transparent 32%),
+            linear-gradient(135deg, #0b1120, #111b30);
+    }
+}
+
 .login-body {
     display: flex;
     width: 100%;
@@ -11,7 +34,7 @@
     flex-direction: column;
     padding: 32px 40px 48px;
     margin: auto;
-    background: radial-gradient(ellipse at 18% 18%, rgba(var(--center-channel-color-rgb), 0.04), transparent 55%);
+    background: radial-gradient(ellipse at 18% 18%, rgba(255, 255, 255, 0.06), transparent 55%);
 
     .login-body-action {
         display: flex;
@@ -101,13 +124,13 @@
             box-sizing: border-box;
             border: 1px solid rgba(var(--center-channel-color-rgb), 0.12);
             border-radius: 16px;
-            background-color: var(--center-channel-bg);
-            box-shadow: 0 20px 56px rgba(var(--center-channel-color-rgb), 0.12);
+            background-color: rgba(var(--center-channel-bg-rgb), 0.92);
+            box-shadow: 0 20px 56px rgba(0, 0, 0, 0.35);
             transition: box-shadow 150ms ease, border-color 150ms ease;
 
             &:focus-within {
-                border-color: rgba(var(--center-channel-color-rgb), 0.2);
-                box-shadow: 0 24px 64px rgba(var(--center-channel-color-rgb), 0.16);
+                border-color: rgba(138, 180, 255, 0.7);
+                box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
             }
 
             &.with-error {
@@ -141,6 +164,18 @@
                 }
 
                 .login-body-card-form {
+                    .Input_fieldset {
+                        background-color: transparent;
+                    }
+
+                    .Input_container .Input {
+                        background-color: transparent;
+                    }
+
+                    .password-input-toggle {
+                        background-color: transparent;
+                    }
+
                     .login-body-card-form-input {
                         margin-top: 22px;
                     }

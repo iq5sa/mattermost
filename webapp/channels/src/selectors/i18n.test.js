@@ -25,6 +25,28 @@ describe('selectors/i18n', () => {
             expect(getCurrentLocale(state)).toEqual('fr');
         });
 
+        test('uses Arabic as the default locale on the login page', () => {
+            const state = {
+                entities: {
+                    general: {
+                        config: {
+                            DefaultClientLocale: 'fr',
+                        },
+                    },
+                    users: {
+                        currentUserId: '',
+                        profiles: {},
+                    },
+                },
+            };
+
+            window.history.replaceState({}, '', 'http://localhost:8065/login');
+
+            expect(getCurrentLocale(state)).toEqual('ar');
+
+            window.history.replaceState({}, '', 'http://localhost:8065/');
+        });
+
         test('logged in', () => {
             const state = {
                 entities: {

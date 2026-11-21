@@ -14,8 +14,14 @@ import type {Translations} from 'types/store/i18n';
 export function getCurrentLocale(state: GlobalState): string {
     // If locale is provided in query parameter and the user is not logged in, we try get locale from param
     const localeFromParam: string | null = (new URLSearchParams(window.location?.search)).get('locale');
-    const defaultLocale: string | undefined =
-        localeFromParam && I18n.isLanguageAvailable(state, localeFromParam) ? localeFromParam : getConfig(state).DefaultClientLocale;
+    const isLoginPage = window.location?.pathname.startsWith('/login');
+    let defaultLocale: string | undefined = getConfig(state).DefaultClientLocale;
+    if (isLoginPage) {
+        defaultLocale = 'ar';
+    }
+    if (localeFromParam && I18n.isLanguageAvailable(state, localeFromParam)) {
+        defaultLocale = localeFromParam;
+    }
 
     const currentLocale: string = getCurrentUserLocale(state, defaultLocale);
     if (I18n.isLanguageAvailable(state, currentLocale)) {
