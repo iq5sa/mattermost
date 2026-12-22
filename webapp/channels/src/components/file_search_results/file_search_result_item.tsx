@@ -17,6 +17,7 @@ import Tag from 'components/widgets/tag/tag';
 
 import {getHistory} from 'utils/browser_history';
 import Constants, {ModalIdentifiers} from 'utils/constants';
+import {showSecureFileDownloadAlert} from 'utils/file_utils';
 import {getSiteURL} from 'utils/url';
 import {fileSizeToString, copyToClipboard, localizeMessage} from 'utils/utils';
 
@@ -182,13 +183,30 @@ export default class FileSearchResultItem extends React.PureComponent<Props, Sta
                     <WithTooltip
                         title={defineMessage({id: 'file_search_result_item.download', defaultMessage: 'Download'})}
                     >
-                        <a
-                            className='action-icon download-icon btn btn-icon btn-sm'
-                            href={getFileDownloadUrl(fileInfo.id)}
-                            onClick={this.stopPropagation}
-                        >
-                            <i className='icon icon-download-outline'/>
-                        </a>
+                        {this.props.isSecureFile ? (
+                            <a
+                                href='#'
+                                className='action-icon download-icon btn btn-icon btn-sm'
+                                role='button'
+                                aria-disabled='true'
+                                style={{opacity: 0.5, cursor: 'not-allowed'}}
+                                onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    showSecureFileDownloadAlert();
+                                }}
+                            >
+                                <i className='icon icon-download-outline'/>
+                            </a>
+                        ) : (
+                            <a
+                                className='action-icon download-icon btn btn-icon btn-sm'
+                                href={getFileDownloadUrl(fileInfo.id)}
+                                onClick={this.stopPropagation}
+                            >
+                                <i className='icon icon-download-outline'/>
+                            </a>
+                        )}
                     </WithTooltip>
                 </button>
             </div>

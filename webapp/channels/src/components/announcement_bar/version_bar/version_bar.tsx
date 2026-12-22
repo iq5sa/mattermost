@@ -43,7 +43,7 @@ const VersionBar = ({
                         />
                         <a
                             onClick={reloadPage}
-                            style={{marginLeft: '.5rem'}}
+                            style={{marginInlineStart: '.5rem'}}
                         >
                             <FormattedMessage
                                 id='version_bar.refresh'

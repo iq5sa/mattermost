@@ -50,7 +50,7 @@ const (
 	EmailThreadsNotifyProp              = "email_threads"
 	ChannelMentionAutoFollowThreadsProp = "channel_mention_auto_follow_threads"
 
-	DefaultLocale        = "en"
+	DefaultLocale        = "ar"
 	UserAuthServiceEmail = "email"
 
 	UserEmailMaxLength    = 128

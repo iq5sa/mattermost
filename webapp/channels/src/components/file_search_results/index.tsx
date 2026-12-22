@@ -7,10 +7,15 @@ import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
 import type {FileInfo} from '@mattermost/types/files';
+import {PostPriority} from '@mattermost/types/posts';
 
 import {getChannel} from 'mattermost-redux/selectors/entities/channels';
+import {getPost} from 'mattermost-redux/selectors/entities/posts';
 
 import {openModal} from 'actions/views/modals';
+
+import {FileTypes} from 'utils/constants';
+import {getFileType} from 'utils/utils';
 
 import type {GlobalState} from 'types/store';
 import type {FilesDropdownAction} from 'types/store/plugins';
@@ -26,10 +31,13 @@ export type OwnProps = {
 
 function mapStateToProps(state: GlobalState, ownProps: OwnProps) {
     const channel = getChannel(state, ownProps.channelId);
+    const post = ownProps.fileInfo.post_id ? getPost(state, ownProps.fileInfo.post_id) : undefined;
 
     return {
         channelDisplayName: '',
         channelType: channel?.type,
+        isSecureFile: post?.metadata?.priority?.priority === PostPriority.IMPORTANT &&
+            (getFileType(ownProps.fileInfo.extension) === FileTypes.IMAGE || ownProps.fileInfo.extension === FileTypes.SVG),
     };
 }
 

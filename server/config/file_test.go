@@ -865,8 +865,8 @@ func TestFileStoreLoad(t *testing.T) {
 		assertFileNotEqualsConfig(t, fixesRequiredConfig, path)
 		assert.Equal(t, "http://trailingslash", *fs.Get().ServiceSettings.SiteURL)
 		assert.Equal(t, "/path/to/directory/", *fs.Get().FileSettings.Directory)
-		assert.Equal(t, "en", *fs.Get().LocalizationSettings.DefaultServerLocale)
-		assert.Equal(t, "en", *fs.Get().LocalizationSettings.DefaultClientLocale)
+		assert.Equal(t, "ar", *fs.Get().LocalizationSettings.DefaultServerLocale)
+		assert.Equal(t, "ar", *fs.Get().LocalizationSettings.DefaultClientLocale)
 	})
 
 	t.Run("listeners notified", func(t *testing.T) {

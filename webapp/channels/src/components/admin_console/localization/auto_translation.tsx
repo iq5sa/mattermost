@@ -170,7 +170,7 @@ export default function AutoTranslation(props: SystemConsoleCustomSettingsCompon
                         data-testid='autotranslation-section-toggle'
                         className='autotranslation-section-toggle'
                     >
-                        <span style={{marginRight: '12px'}}>
+                        <span style={{marginInlineEnd: '12px'}}>
                             {autoTranslationSettings.Enable ? on : off}
                         </span>
                         <Toggle

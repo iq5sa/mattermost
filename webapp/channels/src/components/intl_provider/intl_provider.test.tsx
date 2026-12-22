@@ -4,12 +4,22 @@
 import {render, screen, act} from '@testing-library/react';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
+import styled from 'styled-components';
 
 import IntlProvider from 'components/intl_provider/intl_provider';
 
 import {getLanguageInfo} from 'i18n/i18n';
 
 describe('components/IntlProvider', () => {
+    const RTLStyledComponent = styled.div`
+        margin-left: 8px;
+        text-align: left;
+    `;
+    const LTRStyledComponent = styled.div`
+        margin-left: 9px;
+        text-align: left;
+    `;
+
     const messageId = 'test.hello_world';
     const baseProps = {
         locale: 'en',
@@ -45,6 +55,48 @@ describe('components/IntlProvider', () => {
         render(<IntlProvider {...props}/>);
 
         expect(screen.getByText('Bonjour tout le monde!')).toBeInTheDocument();
+    });
+
+    test('should set the document language and RTL direction for Arabic', () => {
+        render(
+            <IntlProvider
+                {...baseProps}
+                locale='ar'
+                translations={{
+                    'test.hello_world': 'مرحبا بالعالم!',
+                }}
+            >
+                <RTLStyledComponent/>
+            </IntlProvider>,
+        );
+
+        expect(document.documentElement.lang).toBe('ar');
+        expect(document.documentElement.dir).toBe('rtl');
+
+        const styledRules = Array.from(document.querySelectorAll('style[data-styled]')).
+            map((style) => style.textContent).
+            join('\n');
+
+        expect(styledRules).toMatch(/margin-right:\s*8px/);
+        expect(styledRules).toMatch(/text-align:\s*right/);
+    });
+
+    test('should preserve left-to-right styles for English', () => {
+        render(
+            <IntlProvider
+                {...baseProps}
+            >
+                <LTRStyledComponent/>
+            </IntlProvider>,
+        );
+
+        const styledRules = Array.from(document.querySelectorAll('style[data-styled]')).
+            map((style) => style.textContent).
+            join('\n');
+
+        expect(document.documentElement.dir).toBe('ltr');
+        expect(styledRules).toMatch(/margin-left:\s*9px/);
+        expect(styledRules).not.toMatch(/margin-right:\s*9px/);
     });
 
     test('should render null when missing translation strings', () => {

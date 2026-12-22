@@ -272,6 +272,28 @@ describe('components/SizeAwareImage', () => {
         expect(container.querySelector('.size-aware-image__download')?.getAttribute('href')).toBe(fileURL);
     });
 
+    test('should keep secure image previews available and prevent downloads', async () => {
+        const alert = jest.spyOn(window, 'alert').mockImplementation(() => {});
+        const {container} = renderWithContext(
+            <SizeAwareImage
+                {...baseProps}
+                isSecureFile={true}
+            />,
+            state,
+        );
+
+        expect(screen.getByRole('img', {hidden: true})).toBeInTheDocument();
+
+        const downloadButton = container.querySelector('button.size-aware-image__download')!;
+        expect(downloadButton).toHaveAttribute('aria-disabled', 'true');
+        act(() => {
+            downloadButton.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+        });
+
+        expect(alert).toHaveBeenCalledWith('الملف محمي لا يمكن تحميلة');
+        alert.mockRestore();
+    });
+
     test('clicking the copy button calls getFilePublicLink', () => {
         const fileURL = 'https://example.com/image.png';
         const getFilePublicLink = jest.fn().mockReturnValue(Promise.resolve({data: {link: 'https://example.com/image.png'}}));

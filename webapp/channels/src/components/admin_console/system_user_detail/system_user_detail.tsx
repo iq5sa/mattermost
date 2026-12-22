@@ -1862,7 +1862,7 @@ export class SystemUserDetail extends PureComponent<Props, State> {
                                 emphasis='tertiary'
                                 onClick={this.handleCancel}
                                 disabled={this.state.isSaving}
-                                style={{marginLeft: '12px'}}
+                                style={{marginInlineStart: '12px'}}
                             >
                                 <FormattedMessage
                                     id='admin.user_item.cancel'

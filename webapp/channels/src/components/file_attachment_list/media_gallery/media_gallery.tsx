@@ -13,6 +13,7 @@ import {getConfig} from 'mattermost-redux/selectors/entities/general';
 import {getFileDownloadUrl} from 'mattermost-redux/utils/file_utils';
 
 import {FileTypes} from 'utils/constants';
+import {showSecureFileDownloadAlert} from 'utils/file_utils';
 import {getFileType} from 'utils/utils';
 
 import type {GlobalState} from 'types/store';
@@ -32,6 +33,7 @@ type Props = {
     isEmbedVisible?: boolean;
     onItemClick: (index: number) => void;
     onToggleCollapse?: (postId: string) => void;
+    isSecureFile?: boolean;
 };
 
 const ROW_HEIGHT = 216;
@@ -59,7 +61,7 @@ function tileKindFor(fileInfo: FileInfo): TileKind | null {
     return null;
 }
 
-const MediaGallery = ({fileInfos, postId, compactDisplay, isEmbedVisible = true, onItemClick, onToggleCollapse}: Props) => {
+const MediaGallery = ({fileInfos, postId, compactDisplay, isEmbedVisible = true, onItemClick, onToggleCollapse, isSecureFile = false}: Props) => {
     const {formatMessage} = useIntl();
     const enablePublicLink = useSelector((state: GlobalState) => getConfig(state).EnablePublicLink === 'true');
 
@@ -83,6 +85,7 @@ const MediaGallery = ({fileInfos, postId, compactDisplay, isEmbedVisible = true,
         }
         return out;
     }, [fileInfos]);
+    const hasSecureImages = isSecureFile && tiles.some((tile) => tile.kind === 'image');
 
     const rows = useMemo(() => {
         return packRows(tiles, {
@@ -111,6 +114,11 @@ const MediaGallery = ({fileInfos, postId, compactDisplay, isEmbedVisible = true,
 
     const handleDownloadAll = useCallback((e: React.MouseEvent) => {
         e.stopPropagation();
+        if (hasSecureImages) {
+            showSecureFileDownloadAlert();
+            return;
+        }
+
         tiles.forEach((tile, idx) => {
             window.setTimeout(() => {
                 const link = document.createElement('a');
@@ -122,7 +130,7 @@ const MediaGallery = ({fileInfos, postId, compactDisplay, isEmbedVisible = true,
                 link.remove();
             }, idx * 100);
         });
-    }, [tiles]);
+    }, [hasSecureImages, tiles]);
 
     if (tiles.length === 0) {
         return null;
@@ -184,6 +192,8 @@ const MediaGallery = ({fileInfos, postId, compactDisplay, isEmbedVisible = true,
                             {count: tiles.length},
                         )}
                         onClick={handleDownloadAll}
+                        aria-disabled={hasSecureImages}
+                        style={hasSecureImages ? {opacity: 0.5, cursor: 'not-allowed'} : undefined}
                     >
                         <DownloadOutlineIcon size={14}/>
                         <FormattedMessage
@@ -221,6 +231,7 @@ const MediaGallery = ({fileInfos, postId, compactDisplay, isEmbedVisible = true,
                                         width={packed.width}
                                         height={row.height}
                                         enablePublicLink={enablePublicLink}
+                                        isSecureFile={isSecureFile}
                                         onClick={handleClick}
                                     />
                                 ) : (

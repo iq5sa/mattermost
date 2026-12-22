@@ -5,6 +5,8 @@ import React, {useEffect} from 'react';
 import type {ReactNode} from 'react';
 import {IntlProvider as BaseIntlProvider, useIntl} from 'react-intl';
 import type {IntlConfig} from 'react-intl';
+import {StyleSheetManager} from 'styled-components';
+import rtlPlugin from 'stylis-plugin-rtl';
 
 import {Client4} from 'mattermost-redux/client';
 import {setLocalizeFunction} from 'mattermost-redux/utils/i18n_utils';
@@ -12,6 +14,8 @@ import {setLocalizeFunction} from 'mattermost-redux/utils/i18n_utils';
 import * as I18n from 'i18n/i18n';
 import {setIntl} from 'utils/i18n';
 import {localizeMessage} from 'utils/utils';
+
+const rtlLocales = new Set(['ar', 'fa', 'he', 'ur']);
 
 type Props = {
     children: ReactNode;
@@ -52,6 +56,8 @@ export default class IntlProvider extends React.PureComponent<Props> {
 
     handleLocaleChange = (locale: string) => {
         Client4.setAcceptLanguage(locale);
+        document.documentElement.lang = locale;
+        document.documentElement.dir = rtlLocales.has(locale) ? 'rtl' : 'ltr';
 
         this.loadTranslationsIfNecessary(locale);
     };
@@ -75,7 +81,7 @@ export default class IntlProvider extends React.PureComponent<Props> {
             return null;
         }
 
-        return (
+        const intlProvider = (
             <BaseIntlProvider
                 key={this.props.locale}
                 locale={this.props.locale}
@@ -87,5 +93,15 @@ export default class IntlProvider extends React.PureComponent<Props> {
                 {this.props.children}
             </BaseIntlProvider>
         );
+
+        if (rtlLocales.has(this.props.locale)) {
+            return (
+                <StyleSheetManager stylisPlugins={[rtlPlugin]}>
+                    {intlProvider}
+                </StyleSheetManager>
+            );
+        }
+
+        return intlProvider;
     }
 }

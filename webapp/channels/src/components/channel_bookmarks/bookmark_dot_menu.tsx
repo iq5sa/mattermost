@@ -16,8 +16,10 @@ import {
     DownloadOutlineIcon,
 } from '@mattermost/compass-icons/components';
 import type {ChannelBookmark, ChannelBookmarkPatch} from '@mattermost/types/channel_bookmarks';
+import {PostPriority} from '@mattermost/types/posts';
 
 import {getFile} from 'mattermost-redux/selectors/entities/files';
+import {getPost} from 'mattermost-redux/selectors/entities/posts';
 import type {ActionResult} from 'mattermost-redux/types/actions';
 import {getFileDownloadUrl} from 'mattermost-redux/utils/file_utils';
 
@@ -27,8 +29,10 @@ import {openModal} from 'actions/views/modals';
 import GetPublicModal from 'components/get_public_link_modal';
 import * as Menu from 'components/menu';
 
-import {ModalIdentifiers} from 'utils/constants';
+import {FileTypes, ModalIdentifiers} from 'utils/constants';
+import {showSecureFileDownloadAlert} from 'utils/file_utils';
 import {getSiteURL} from 'utils/url';
+import {getFileType} from 'utils/utils';
 
 import type {GlobalState} from 'types/store';
 
@@ -53,6 +57,11 @@ const BookmarkItemDotMenu = ({
     const {formatMessage} = useIntl();
     const dispatch = useDispatch();
     const fileInfo = useSelector((state: GlobalState) => (bookmark?.file_id && getFile(state, bookmark.file_id)) || undefined);
+    const isSecureImage = useSelector((state: GlobalState) => {
+        const post = fileInfo?.post_id ? getPost(state, fileInfo.post_id) : undefined;
+        return post?.metadata?.priority?.priority === PostPriority.IMPORTANT &&
+            Boolean(fileInfo && (getFileType(fileInfo.extension) === FileTypes.IMAGE || fileInfo.extension === FileTypes.SVG));
+    });
 
     const siteURL = getSiteURL();
     const openInNewTab = shouldOpenBookmarkInNewTab(bookmark, siteURL);
@@ -122,9 +131,13 @@ const BookmarkItemDotMenu = ({
 
     const handleDownload = useCallback(() => {
         if (fileInfo) {
+            if (isSecureImage) {
+                showSecureFileDownloadAlert();
+                return;
+            }
             window.open(getFileDownloadUrl(fileInfo.id), '_blank');
         }
-    }, [fileInfo]);
+    }, [fileInfo, isSecureImage]);
 
     return (
         <Menu.Container

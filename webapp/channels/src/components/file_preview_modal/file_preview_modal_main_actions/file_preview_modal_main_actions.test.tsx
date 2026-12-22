@@ -68,6 +68,23 @@ describe('components/file_preview_modal/file_preview_modal_main_actions/FilePrev
         expect(screen.queryByLabelText('Get a public link')).not.toBeInTheDocument();
     });
 
+    test('should prevent downloads for secure images and show the protected file alert', async () => {
+        const alert = jest.spyOn(window, 'alert').mockImplementation(() => {});
+        renderWithContext(
+            <FilePreviewModalMainActions
+                {...defaultProps}
+                isSecureFile={true}
+            />,
+        );
+
+        const downloadButton = screen.getByRole('button', {name: 'Download'});
+        expect(downloadButton).toHaveAttribute('aria-disabled', 'true');
+        await userEvent.click(downloadButton);
+
+        expect(alert).toHaveBeenCalledWith('الملف محمي لا يمكن تحميلة');
+        alert.mockRestore();
+    });
+
     test('should show copy button when copy content is enabled', () => {
         const props = {
             ...defaultProps,

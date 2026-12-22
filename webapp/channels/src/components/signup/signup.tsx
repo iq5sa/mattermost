@@ -734,7 +734,7 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
                             {enableCustomBrand && getMessageSubtitle()}
                             {alertBanner && (
                                 <AlertBanner
-                                    className='login-body-card-banner'
+                                    className='signup-body-card-banner'
                                     mode={alertBanner.mode}
                                     title={alertBanner.title}
                                     onDismiss={alertBanner.onDismiss}

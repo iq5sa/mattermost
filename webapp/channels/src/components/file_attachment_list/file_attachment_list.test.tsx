@@ -4,9 +4,10 @@
 import {screen} from '@testing-library/react';
 import React from 'react';
 
+import {PostPriority} from '@mattermost/types/posts';
 import type {PostMetadata} from '@mattermost/types/posts';
 
-import {renderWithContext} from 'tests/react_testing_utils';
+import {renderWithContext, userEvent} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
 
 import type {GlobalState} from 'types/store';
@@ -70,6 +71,56 @@ describe('FileAttachmentList', () => {
         renderWithContext(<FileAttachmentList {...props}/>, defaultState);
 
         expect(screen.getByTestId('fileAttachmentList').querySelectorAll('[data-testid="media-gallery-tile"]').length).toBe(3);
+    });
+
+    test('should keep secure image previews available while blocking downloads', async () => {
+        const alert = jest.spyOn(window, 'alert').mockImplementation(() => {});
+        const securePost = {
+            ...post,
+            metadata: {
+                ...post.metadata,
+                priority: {
+                    priority: PostPriority.IMPORTANT,
+                },
+            },
+        };
+        renderWithContext(
+            <FileAttachmentList
+                {...baseProps}
+                post={securePost}
+            />,
+            defaultState,
+        );
+
+        expect(screen.getAllByTestId('media-gallery-tile')).toHaveLength(3);
+        const downloadButton = screen.getAllByRole('button', {name: 'Download'})[0];
+        expect(downloadButton).toHaveAttribute('aria-disabled', 'true');
+        await userEvent.click(downloadButton);
+        expect(alert).toHaveBeenCalledWith('الملف محمي لا يمكن تحميلة');
+        alert.mockRestore();
+    });
+
+    test('should preserve image downloads for not secure posts', () => {
+        const notSecurePost = {
+            ...post,
+            metadata: {
+                ...post.metadata,
+                priority: {
+                    priority: PostPriority.URGENT,
+                },
+            },
+        };
+        renderWithContext(
+            <FileAttachmentList
+                {...baseProps}
+                post={notSecurePost}
+            />,
+            defaultState,
+        );
+
+        const downloadButton = screen.getAllByRole('button', {name: 'Download'})[0];
+        expect(downloadButton.tagName).toBe('A');
+        expect(downloadButton).toHaveAttribute('href');
     });
 
     test('should render multiple, sorted MediaGallery tiles for multiple files', () => {

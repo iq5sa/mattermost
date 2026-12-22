@@ -15,6 +15,7 @@ import CopyButton from 'components/copy_button';
 import ExternalLink from 'components/external_link';
 
 import {FileTypes} from 'utils/constants';
+import {showSecureFileDownloadAlert} from 'utils/file_utils';
 import {copyToClipboard, getFileType} from 'utils/utils';
 
 import type {GlobalState} from 'types/store';
@@ -35,6 +36,7 @@ interface Props {
     fileInfo: FileInfo | LinkInfo;
     enablePublicLink: boolean;
     canDownloadFiles: boolean;
+    isSecureFile?: boolean;
     canCopyContent: boolean;
     handleModalClose: () => void;
     content: string;
@@ -49,6 +51,7 @@ const FilePreviewModalMainActions: React.FC<Props> = ({
     fileInfo,
     enablePublicLink,
     canDownloadFiles,
+    isSecureFile = false,
     canCopyContent,
     handleModalClose,
     content,
@@ -129,7 +132,26 @@ const FilePreviewModalMainActions: React.FC<Props> = ({
         id: 'view_image_popover.download',
         defaultMessage: 'Download',
     });
-    const download = (
+    const download = isSecureFile ? (
+        <WithTooltip
+            key='download'
+            title={downloadMessage}
+        >
+            <button
+                type='button'
+                className='file-preview-modal-main-actions__action-item'
+                aria-label={downloadMessage}
+                aria-disabled='true'
+                style={{opacity: 0.5, cursor: 'not-allowed'}}
+                onClick={(e) => {
+                    e.stopPropagation();
+                    showSecureFileDownloadAlert();
+                }}
+            >
+                <i className='icon icon-download-outline'/>
+            </button>
+        </WithTooltip>
+    ) : (
         <WithTooltip
             key='download'
             title={downloadMessage}

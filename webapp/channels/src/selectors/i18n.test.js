@@ -30,7 +30,7 @@ describe('selectors/i18n', () => {
                 entities: {
                     general: {
                         config: {
-                            DefaultClientLocale: 'fr',
+                            DefaultClientLocale: 'ar',
                         },
                     },
                     users: {

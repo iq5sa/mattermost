@@ -207,12 +207,12 @@ func TestFixInvalidLocales(t *testing.T) {
 	*cfg.LocalizationSettings.DefaultServerLocale = "junk"
 	changed = fixInvalidLocales(cfg)
 	assert.True(t, changed)
-	assert.Equal(t, "en", *cfg.LocalizationSettings.DefaultServerLocale)
+	assert.Equal(t, model.DefaultLocale, *cfg.LocalizationSettings.DefaultServerLocale)
 
 	*cfg.LocalizationSettings.DefaultServerLocale = ""
 	changed = fixInvalidLocales(cfg)
 	assert.True(t, changed)
-	assert.Equal(t, "en", *cfg.LocalizationSettings.DefaultServerLocale)
+	assert.Equal(t, model.DefaultLocale, *cfg.LocalizationSettings.DefaultServerLocale)
 
 	*cfg.LocalizationSettings.AvailableLocales = "en"
 	*cfg.LocalizationSettings.DefaultServerLocale = "de"
@@ -224,12 +224,12 @@ func TestFixInvalidLocales(t *testing.T) {
 	*cfg.LocalizationSettings.DefaultClientLocale = "junk"
 	changed = fixInvalidLocales(cfg)
 	assert.True(t, changed)
-	assert.Equal(t, "en", *cfg.LocalizationSettings.DefaultClientLocale)
+	assert.Equal(t, model.DefaultLocale, *cfg.LocalizationSettings.DefaultClientLocale)
 
 	*cfg.LocalizationSettings.DefaultClientLocale = ""
 	changed = fixInvalidLocales(cfg)
 	assert.True(t, changed)
-	assert.Equal(t, "en", *cfg.LocalizationSettings.DefaultClientLocale)
+	assert.Equal(t, model.DefaultLocale, *cfg.LocalizationSettings.DefaultClientLocale)
 
 	*cfg.LocalizationSettings.AvailableLocales = "en"
 	*cfg.LocalizationSettings.DefaultClientLocale = "de"

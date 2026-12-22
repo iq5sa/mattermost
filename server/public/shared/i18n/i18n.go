@@ -24,7 +24,7 @@ import (
 // This should only be a concern in parallel tests.
 var mut sync.Mutex
 
-const defaultLocale = "en"
+const defaultLocale = "ar"
 
 // TranslateFunc is the type of the translate functions
 type TranslateFunc func(translationID string, args ...any) string

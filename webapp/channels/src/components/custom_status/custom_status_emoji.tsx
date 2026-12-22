@@ -73,7 +73,7 @@ function CustomStatusEmoji({
                         {customStatus.text && (
                             <span
                                 className='custom-status-text'
-                                style={{marginLeft: 5}}
+                                style={{marginInlineStart: 5}}
                             >
                                 {customStatus.text}
                             </span>

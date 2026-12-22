@@ -20,6 +20,7 @@ import {getFileMiniPreviewUrl} from 'mattermost-redux/utils/file_utils';
 import LoadingImagePreview from 'components/loading_image_preview';
 
 import {FileTypes} from 'utils/constants';
+import {showSecureFileDownloadAlert} from 'utils/file_utils';
 import {copyToClipboard, getFileType} from 'utils/utils';
 
 const MIN_IMAGE_SIZE = 48;
@@ -99,6 +100,8 @@ export type Props = WrappedComponentProps & {
     * Prevents display of utility buttons when image in a location that makes them inappropriate
     */
     hideUtilities?: boolean;
+
+    isSecureFile?: boolean;
 
     /*
     * Indicates whether the file has been rejected and should not show preview
@@ -202,7 +205,7 @@ export class SizeAwareImage extends React.PureComponent<Props, State> {
 
         if (!renderPlaceholderOnly && !this.state.loaded && this.props.showLoader && !this.state.error) {
             return (
-                <div style={{position: 'absolute', top: '50%', transform: 'translate(-50%, -50%)', left: '50%'}}>
+                <div style={{position: 'absolute', top: '50%', transform: 'translate(-50%, -50%)', insetInlineStart: '50%'}}>
                     <LoadingImagePreview
                         containerClass={'file__image-loading'}
                     />
@@ -233,6 +236,7 @@ export class SizeAwareImage extends React.PureComponent<Props, State> {
         Reflect.deleteProperty(props, 'hideUtilities');
         Reflect.deleteProperty(props, 'getFilePublicLink');
         Reflect.deleteProperty(props, 'isFileRejected');
+        Reflect.deleteProperty(props, 'isSecureFile');
         Reflect.deleteProperty(props, 'intl');
         Reflect.deleteProperty(props, 'style');
 
@@ -325,20 +329,39 @@ export class SizeAwareImage extends React.PureComponent<Props, State> {
             <WithTooltip
                 title={downloadTooltipText}
             >
-                <a
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    href={this.isInternalImage ? fileURL : src}
-                    className='style--none size-aware-image__download'
-                    download={true}
-                    role={this.isInternalImage ? 'button' : undefined}
-                    aria-label={intl.formatMessage({id: 'single_image_view.download_tooltip', defaultMessage: 'Download'})}
-                >
-                    <DownloadOutlineIcon
-                        className={'style--none'}
-                        size={20}
-                    />
-                </a>
+                {this.props.isSecureFile ? (
+                    <button
+                        type='button'
+                        className='style--none size-aware-image__download'
+                        aria-disabled='true'
+                        aria-label={intl.formatMessage({id: 'single_image_view.download_tooltip', defaultMessage: 'Download'})}
+                        style={{opacity: 0.5, cursor: 'not-allowed'}}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            showSecureFileDownloadAlert();
+                        }}
+                    >
+                        <DownloadOutlineIcon
+                            className={'style--none'}
+                            size={20}
+                        />
+                    </button>
+                ) : (
+                    <a
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        href={this.isInternalImage ? fileURL : src}
+                        className='style--none size-aware-image__download'
+                        download={true}
+                        role={this.isInternalImage ? 'button' : undefined}
+                        aria-label={intl.formatMessage({id: 'single_image_view.download_tooltip', defaultMessage: 'Download'})}
+                    >
+                        <DownloadOutlineIcon
+                            className={'style--none'}
+                            size={20}
+                        />
+                    </a>
+                )}
             </WithTooltip>
         );
 

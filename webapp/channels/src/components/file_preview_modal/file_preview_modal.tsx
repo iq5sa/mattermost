@@ -8,6 +8,7 @@ import {FormattedMessage} from 'react-intl';
 
 import type {FileInfo} from '@mattermost/types/files';
 import type {Post} from '@mattermost/types/posts';
+import {PostPriority} from '@mattermost/types/posts';
 
 import {getFileDownloadUrl, getFilePreviewUrl, getFileUrl} from 'mattermost-redux/utils/file_utils';
 
@@ -548,6 +549,8 @@ export default class FilePreviewModal extends React.PureComponent<Props, State> 
 
         // Determine file type using helper method
         const fileType = this.getFileTypeFromFileInfo(fileInfo);
+        const isSecureFile = this.props.post?.metadata?.priority?.priority === PostPriority.IMPORTANT &&
+            (fileType === FileTypes.IMAGE || fileType === FileTypes.SVG);
 
         let showPublicLink;
         let fileName;
@@ -704,7 +707,7 @@ export default class FilePreviewModal extends React.PureComponent<Props, State> 
                 animation={true}
                 backdrop={false}
                 role='none'
-                style={{paddingLeft: 0}}
+                style={{paddingInlineStart: 0}}
                 aria-labelledby='viewImageModalLabel'
             >
                 <Modal.Body className='file-preview-modal__body'>
@@ -734,6 +737,7 @@ export default class FilePreviewModal extends React.PureComponent<Props, State> 
                                     fileInfo={fileInfo}
                                     enablePublicLink={this.props.enablePublicLink}
                                     canDownloadFiles={this.props.canDownloadFiles}
+                                    isSecureFile={isSecureFile}
                                     canCopyContent={canCopyContent}
                                     isExternalFile={isExternalFile}
                                     handlePrev={this.handlePrev}
@@ -763,6 +767,7 @@ export default class FilePreviewModal extends React.PureComponent<Props, State> 
                                     fileInfo={fileInfo}
                                     enablePublicLink={this.props.enablePublicLink}
                                     canDownloadFiles={this.props.canDownloadFiles}
+                                    isSecureFile={isSecureFile}
                                     canCopyContent={canCopyContent}
                                     isExternalFile={isExternalFile}
                                     handleModalClose={this.handleModalClose}

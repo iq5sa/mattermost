@@ -259,8 +259,8 @@
         "EnableDaily": false
     },
     "LocalizationSettings": {
-        "DefaultServerLocale": "en",
-        "DefaultClientLocale": "en",
+        "DefaultServerLocale": "ar",
+        "DefaultClientLocale": "ar",
         "AvailableLocales": ""
     },
     "SamlSettings": {

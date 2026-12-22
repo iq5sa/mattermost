@@ -11,8 +11,10 @@ import {WithTooltip} from '@mattermost/shared/components/tooltip';
 import type {ChannelBookmark} from '@mattermost/types/channel_bookmarks';
 import type {FileInfo} from '@mattermost/types/files';
 import type {Post} from '@mattermost/types/posts';
+import {PostPriority} from '@mattermost/types/posts';
 
 import {getFile} from 'mattermost-redux/selectors/entities/files';
+import {getPost} from 'mattermost-redux/selectors/entities/posts';
 import {getFileDownloadUrl} from 'mattermost-redux/utils/file_utils';
 
 import {openModal} from 'actions/views/modals';
@@ -20,8 +22,9 @@ import {openModal} from 'actions/views/modals';
 import ExternalLink from 'components/external_link';
 import FilePreviewModal from 'components/file_preview_modal';
 
-import {ModalIdentifiers} from 'utils/constants';
+import {FileTypes, ModalIdentifiers} from 'utils/constants';
 import {getSiteURL, shouldOpenInNewTab} from 'utils/url';
+import {getFileType} from 'utils/utils';
 
 import type {GlobalState} from 'types/store';
 
@@ -47,6 +50,14 @@ export const useBookmarkLink = (
     const dispatch = useDispatch();
     const history = useHistory();
     const fileInfo: FileInfo | undefined = useSelector((state: GlobalState) => (bookmark?.file_id && getFile(state, bookmark.file_id)) || undefined);
+    const filePost = useSelector((state: GlobalState) => {
+        if (!fileInfo?.post_id) {
+            return undefined;
+        }
+        return getPost(state, fileInfo.post_id);
+    });
+    const isSecureImage = filePost?.metadata?.priority?.priority === PostPriority.IMPORTANT &&
+        Boolean(fileInfo && (getFileType(fileInfo.extension) === FileTypes.IMAGE || fileInfo.extension === FileTypes.SVG));
 
     // DOM-based open — clicks the rendered DynamicLink (used by bar items)
     const open = useCallback(() => {
@@ -66,7 +77,7 @@ export const useBookmarkLink = (
                 modalId: ModalIdentifiers.FILE_PREVIEW_MODAL,
                 dialogType: FilePreviewModal,
                 dialogProps: {
-                    post: {user_id: bookmark.owner_id, channel_id: bookmark.channel_id} as Post,
+                    post: filePost || {user_id: bookmark.owner_id, channel_id: bookmark.channel_id} as Post,
                     fileInfos: [fileInfo],
                     startIndex: 0,
                 },
@@ -89,7 +100,7 @@ export const useBookmarkLink = (
             }
             onNavigate?.();
         }
-    }, [bookmark, fileInfo, dispatch, history, onNavigate, disableLinks]);
+    }, [bookmark, fileInfo, filePost, dispatch, history, onNavigate, disableLinks]);
 
     const handleOpenFile = useCallback((e: React.MouseEvent<HTMLElement>) => {
         e.preventDefault();
@@ -99,14 +110,14 @@ export const useBookmarkLink = (
                 modalId: ModalIdentifiers.FILE_PREVIEW_MODAL,
                 dialogType: FilePreviewModal,
                 dialogProps: {
-                    post: {user_id: bookmark.owner_id, channel_id: bookmark.channel_id} as Post,
+                    post: filePost || {user_id: bookmark.owner_id, channel_id: bookmark.channel_id} as Post,
                     fileInfos: [fileInfo],
                     startIndex: 0,
                 },
             }));
             onNavigate?.();
         }
-    }, [dispatch, fileInfo, bookmark.owner_id, bookmark.channel_id, onNavigate]);
+    }, [dispatch, fileInfo, filePost, bookmark.owner_id, bookmark.channel_id, onNavigate]);
 
     const handleLinkClick = useCallback(() => {
         onNavigate?.();
@@ -129,7 +140,7 @@ export const useBookmarkLink = (
         href = disableLinks ? '#' : bookmark.link_url;
         onClick = onNavigate ? handleLinkClick : undefined;
     } else if (bookmark.type === 'file' && bookmark.file_id) {
-        href = disableLinks ? '#' : getFileDownloadUrl(bookmark.file_id);
+        href = disableLinks || isSecureImage ? '#' : getFileDownloadUrl(bookmark.file_id);
         onClick = handleOpenFile;
         isFile = true;
     }

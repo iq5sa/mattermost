@@ -20,6 +20,7 @@ interface Props {
     showPublicLink?: boolean;
     enablePublicLink: boolean;
     canDownloadFiles: boolean;
+    isSecureFile?: boolean;
     isExternalFile: boolean;
     handleModalClose: () => void;
     canCopyContent: boolean;

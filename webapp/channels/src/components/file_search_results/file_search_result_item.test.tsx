@@ -5,7 +5,7 @@ import React from 'react';
 
 import type {ChannelType} from '@mattermost/types/channels';
 
-import {renderWithContext} from 'tests/react_testing_utils';
+import {renderWithContext, userEvent} from 'tests/react_testing_utils';
 import Constants from 'utils/constants';
 import {TestHelper} from 'utils/test_helper';
 
@@ -18,6 +18,7 @@ describe('components/file_search_result/FileSearchResultItem', () => {
         channelDisplayName: '',
         channelType: Constants.OPEN_CHANNEL as ChannelType,
         teamName: 'test-team-name',
+        isSecureFile: false,
         onClick: jest.fn(),
         actions: {
             openModal: jest.fn(),
@@ -30,6 +31,22 @@ describe('components/file_search_result/FileSearchResultItem', () => {
         );
 
         expect(container).toMatchSnapshot();
+    });
+
+    test('should block secure file downloads and show the protected file alert', async () => {
+        const alert = jest.spyOn(window, 'alert').mockImplementation(() => {});
+        const {container} = renderWithContext(
+            <FileSearchResultItem
+                {...baseProps}
+                isSecureFile={true}
+            />,
+        );
+
+        const downloadButton = container.querySelector('.download-icon')!;
+        expect(downloadButton).toHaveAttribute('aria-disabled', 'true');
+        await userEvent.click(downloadButton);
+        expect(alert).toHaveBeenCalledWith('الملف محمي لا يمكن تحميلة');
+        alert.mockRestore();
     });
 
     test('should match snapshot with channel name', () => {

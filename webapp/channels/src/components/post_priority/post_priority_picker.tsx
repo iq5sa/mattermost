@@ -125,7 +125,7 @@ function PostPriorityPicker({
             labels={
                 <FormattedMessage
                     id='post_priority.priority.important'
-                    defaultMessage='Important'
+                    defaultMessage='Secure File — ملف محمي'
                 />
             }
         />,
@@ -140,7 +140,7 @@ function PostPriorityPicker({
             labels={
                 <FormattedMessage
                     id='post_priority.priority.urgent'
-                    defaultMessage='Urgent'
+                    defaultMessage='Not Secure — ملف غير محمي'
                 />
             }
         />,

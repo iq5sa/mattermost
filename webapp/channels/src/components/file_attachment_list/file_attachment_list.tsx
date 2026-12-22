@@ -3,6 +3,8 @@
 
 import React, {useCallback, useMemo} from 'react';
 
+import {PostPriority} from '@mattermost/types/posts';
+
 import {sortFileInfos} from 'mattermost-redux/utils/file_utils';
 
 import FileAttachment from 'components/file_attachment';
@@ -44,7 +46,11 @@ export default function FileAttachmentList(props: Props) {
         isInPermalink,
     } = props;
 
+    const isSecureFile = props.post.metadata?.priority?.priority === PostPriority.IMPORTANT;
     const sortedFileInfos = useMemo(() => sortFileInfos(fileInfos ? [...fileInfos] : [], locale), [fileInfos, locale]);
+    const hasSecureImages = isSecureFile && sortedFileInfos.some((fileInfo) => {
+        return getFileType(fileInfo.extension) === FileTypes.IMAGE || fileInfo.extension === FileTypes.SVG;
+    });
 
     if (fileInfos.length === 0) {
         return null;
@@ -71,6 +77,7 @@ export default function FileAttachmentList(props: Props) {
                     postId={props.post.id}
                     compactDisplay={compactDisplay}
                     isEmbedVisible={props.isEmbedVisible}
+                    isSecureFile={hasSecureImages}
                     onItemClick={handleImageClick}
                     onToggleCollapse={handleToggleCollapse}
                 />
@@ -92,6 +99,7 @@ export default function FileAttachmentList(props: Props) {
                     compactDisplay={compactDisplay}
                     isInPermalink={isInPermalink}
                     disableActions={props.disableActions}
+                    isSecureFile={isSecureFile}
                 />
             );
         }
@@ -115,6 +123,7 @@ export default function FileAttachmentList(props: Props) {
                     compactDisplay={compactDisplay}
                     handleFileDropdownOpened={props.handleFileDropdownOpened}
                     preventDownload={props.disableDownload}
+                    isSecureFile={isSecureFile && (getFileType(fileInfo.extension) === FileTypes.IMAGE || fileInfo.extension === FileTypes.SVG)}
                     disableActions={props.disableActions}
                     disableThumbnail={isDeleted}
                     disablePreview={isDeleted}

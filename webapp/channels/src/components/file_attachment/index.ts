@@ -23,6 +23,7 @@ import FileAttachment from './file_attachment';
 
 export type OwnProps = {
     preventDownload?: boolean;
+    isSecureFile?: boolean;
     fileInfo: FileInfo;
 };
 

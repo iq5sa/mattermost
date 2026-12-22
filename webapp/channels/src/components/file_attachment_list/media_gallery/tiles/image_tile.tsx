@@ -20,10 +20,11 @@ type Props = {
     width: number;
     height: number;
     enablePublicLink: boolean;
+    isSecureFile?: boolean;
     onClick: (index: number) => void;
 };
 
-const ImageTile = ({fileInfo, index, total, width, height, enablePublicLink, onClick}: Props) => {
+const ImageTile = ({fileInfo, index, total, width, height, enablePublicLink, isSecureFile = false, onClick}: Props) => {
     const {formatMessage} = useIntl();
 
     const handleActivate = useCallback(() => {
@@ -85,6 +86,7 @@ const ImageTile = ({fileInfo, index, total, width, height, enablePublicLink, onC
             <TileUtilityButtons
                 fileInfo={fileInfo}
                 enablePublicLink={enablePublicLink}
+                isSecureFile={isSecureFile}
             />
         </div>
     );

@@ -12,7 +12,7 @@ import {getFileDownloadUrl} from 'mattermost-redux/utils/file_utils';
 import ExternalLink from 'components/external_link';
 import AttachmentIcon from 'components/widgets/icons/attachment_icon';
 
-import {trimFilename} from 'utils/file_utils';
+import {showSecureFileDownloadAlert, trimFilename} from 'utils/file_utils';
 import {localizeMessage} from 'utils/utils';
 
 type Props = {
@@ -36,6 +36,7 @@ type Props = {
      * If it should display link to download on file name
      */
     canDownload?: boolean;
+    isSecureFile?: boolean;
 
     /*
      * Optional children like download icon
@@ -59,6 +60,7 @@ export default class FilenameOverlay extends React.PureComponent<Props> {
             fileInfo,
             handleImageClick,
             iconClass,
+            isSecureFile,
             overrideGenerateFileDownloadUrl,
         } = this.props;
 
@@ -81,6 +83,28 @@ export default class FilenameOverlay extends React.PureComponent<Props> {
                         <span className='post-image__filename'>{trimmedFilename}</span>
                     </a>
                 </WithTooltip>
+            );
+        } else if (canDownload && isSecureFile) {
+            filenameOverlay = (
+                <div className={iconClass || 'post-image__name'}>
+                    <WithTooltip
+                        title={defineMessage({id: 'view_image_popover.download', defaultMessage: 'Download'})}
+                    >
+                        <button
+                            type='button'
+                            aria-label={localizeMessage({id: 'view_image_popover.download', defaultMessage: 'Download'}).toLowerCase()}
+                            className='btn btn-icon btn-sm'
+                            aria-disabled='true'
+                            style={{opacity: 0.5, cursor: 'not-allowed'}}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                showSecureFileDownloadAlert();
+                            }}
+                        >
+                            {children || trimmedFilename}
+                        </button>
+                    </WithTooltip>
+                </div>
             );
         } else if (canDownload) {
             filenameOverlay = (

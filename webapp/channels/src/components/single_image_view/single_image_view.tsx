@@ -31,6 +31,7 @@ export interface Props extends PropsFromRedux {
     isEmbedVisible?: boolean;
     isInPermalink?: boolean;
     disableActions?: boolean;
+    isSecureFile?: boolean;
 }
 
 type State = {
@@ -317,6 +318,7 @@ export default class SingleImageView extends React.PureComponent<Props, State> {
                                     getFilePublicLink={this.getFilePublicLink}
                                     hideUtilities={this.props.disableActions}
                                     isFileRejected={effectivelyRejected}
+                                    isSecureFile={this.props.isSecureFile}
                                 />
                             </div>
                         </div>

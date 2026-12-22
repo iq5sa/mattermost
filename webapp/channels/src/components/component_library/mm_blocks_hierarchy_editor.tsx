@@ -364,7 +364,7 @@ const HierarchyNode = ({
                     'is-drag-over': isDragOver,
                     'can-drop': canDrop,
                 })}
-                style={{paddingLeft: `${(depth * 12) + 8}px`}}
+                style={{paddingInlineStart: `${(depth * 12) + 8}px`}}
                 onDragOver={onRowDragOver}
                 onDrop={onRowDrop}
             >
@@ -430,7 +430,7 @@ const HierarchyNode = ({
                             {group.label && (
                                 <li
                                     className='MmBlocksHierarchyEditor__listLabel'
-                                    style={{paddingLeft: `${((depth + 1) * 12) + 8}px`}}
+                                    style={{paddingInlineStart: `${((depth + 1) * 12) + 8}px`}}
                                 >
                                     {group.label}
                                 </li>

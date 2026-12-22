@@ -24,6 +24,7 @@ interface Props {
     showPublicLink?: boolean;
     enablePublicLink: boolean;
     canDownloadFiles: boolean;
+    isSecureFile?: boolean;
     canCopyContent: boolean;
     isExternalFile: boolean;
     handlePrev: () => void;

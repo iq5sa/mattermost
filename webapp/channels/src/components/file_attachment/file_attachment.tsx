@@ -54,6 +54,7 @@ type Props = PropsFromRedux & {
     handleFileDropdownOpened?: (open: boolean) => void;
     disableThumbnail?: boolean;
     disableActions?: boolean;
+    isSecureFile?: boolean;
     overrideGenerateFileDownloadUrl?: (fileId: string) => string;
 };
 
@@ -353,6 +354,7 @@ export default function FileAttachment(props: Props) {
                 fileInfo={fileInfo}
                 compactDisplay={compactDisplay}
                 canDownload={props.canDownloadFiles}
+                isSecureFile={props.isSecureFile && (getFileType(fileInfo.extension) === FileTypes.IMAGE || fileInfo.extension === FileTypes.SVG)}
                 handleImageClick={onAttachmentClick}
                 iconClass={'post-image__download'}
                 overrideGenerateFileDownloadUrl={props.overrideGenerateFileDownloadUrl}

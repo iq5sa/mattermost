@@ -3,10 +3,36 @@
 
 @use 'utils/mixins';
 
+.header-footer-route:has(.signup-body) {
+    --button-bg: #4f8cff;
+    --button-bg-rgb: 79, 140, 255;
+    --center-channel-bg: #182235;
+    --center-channel-bg-rgb: 24, 34, 53;
+    --center-channel-color: #f8fafc;
+    --center-channel-color-rgb: 248, 250, 252;
+    --link-color: #8ab4ff;
+    --link-color-rgb: 138, 180, 255;
+    --sidebar-text-active-border: #8ab4ff;
+    --title-color-indigo-500: #f8fafc;
+
+    .header-footer-route-container {
+        background-color: #0b1120;
+        background-image:
+            radial-gradient(circle at 15% 15%, rgba(79, 140, 255, 0.18), transparent 34%),
+            radial-gradient(circle at 85% 80%, rgba(45, 212, 191, 0.1), transparent 32%),
+            linear-gradient(135deg, #0b1120, #111b30);
+    }
+}
+
 .signup-body {
     display: flex;
+    width: 100%;
+    max-width: 1440px;
+    box-sizing: border-box;
     flex-direction: column;
+    padding: 32px 40px 48px;
     margin: auto;
+    background: radial-gradient(ellipse at 18% 18%, rgba(255, 255, 255, 0.06), transparent 55%);
 
     .signup-body-action {
         display: flex;
@@ -28,6 +54,7 @@
         flex: 1;
         align-items: center;
         justify-content: center;
+        gap: 64px;
 
         .signup-body-no-login {
             display: flex;
@@ -55,7 +82,6 @@
         }
 
         .signup-body-message-subtitle {
-            padding-right: 170px;
             color: rgba(var(--center-channel-color-rgb), 0.75);
             font-size: 18px;
             font-weight: 400;
@@ -66,16 +92,16 @@
             display: flex;
             width: 540px;
             flex-flow: column;
-            align-self: flex-start;
+            align-self: center;
 
             .signup-body-message-title {
-                padding-right: 60px;
+                padding-right: 24px;
                 color: var(--title-color-indigo-500);
                 font-family: Metropolis;
-                font-size: 80px;
+                font-size: 68px;
                 font-weight: 600;
-                letter-spacing: -0.01em;
-                line-height: 88px;
+                letter-spacing: -0.025em;
+                line-height: 1.08;
             }
 
             .signup-body-message-svg {
@@ -99,17 +125,13 @@
 
                     .signup-body-message-subtitle,
                     .signup-body-custom-branding-markdown {
-                        text-align: center;
+                        text-align: left;
                     }
                 }
 
-                .signup-body-message-subtitle {
-                    padding-right: 0;
-                }
-
                 .signup-body-custom-branding-image {
-                    max-height: 540px;
-                    align-self: center;
+                    max-height: 240px;
+                    align-self: self-start;
                     border-radius: 8px;
                     margin-bottom: 28px;
                 }
@@ -123,11 +145,16 @@
         .signup-body-card {
             width: 540px;
             box-sizing: border-box;
-            border: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
-            border-radius: 8px;
-            margin-left: 60px;
-            background-color: var(--center-channel-bg);
-            box-shadow: var(--elevation-5);
+            border: 1px solid rgba(var(--center-channel-color-rgb), 0.12);
+            border-radius: 16px;
+            background-color: rgba(var(--center-channel-bg-rgb), 0.92);
+            box-shadow: 0 20px 56px rgba(0, 0, 0, 0.35);
+            transition: box-shadow 150ms ease, border-color 150ms ease;
+
+            &:focus-within {
+                border-color: rgba(138, 180, 255, 0.7);
+                box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+            }
 
             &.with-error {
                 @include mixins.shake-horizontally;
@@ -137,7 +164,7 @@
                 display: flex;
                 flex: 1;
                 flex-flow: column;
-                padding: 48px 56px;
+                padding: 48px;
                 border: none;
                 box-shadow: none;
 
@@ -168,6 +195,18 @@
                 }
 
                 .signup-body-card-form {
+                    .Input_fieldset {
+                        background-color: transparent;
+                    }
+
+                    .Input_container .Input {
+                        background-color: transparent;
+                    }
+
+                    .password-input-toggle {
+                        background-color: transparent;
+                    }
+
                     .signup-body-card-form-email-input,
                     .signup-body-card-form-name-input,
                     .signup-body-card-form-password-input {
@@ -178,7 +217,8 @@
                         @include mixins.primary-button;
                         @include mixins.button-large;
 
-                        width: 100%;                    
+                        width: 100%;
+                        margin-top: 30px;
                     }
                 }
 
@@ -261,30 +301,30 @@
 @media screen and (min-width: 1680px) {
     .signup-body .signup-body-content {
         .signup-body-message,
-        .signup-body-card,
-        .signup-body-no-login {
+        .signup-body-card {
             width: 610px;
         }
 
         .signup-body-message .signup-body-message-title {
-            padding-right: 130px;
-            margin-top: 48px;
+            padding-right: 48px;
         }
     }
 }
 
-@media screen and (max-width: 1199px) {
+@media screen and (max-width: 1279px) {
     .signup-body {
+        padding: 24px 32px 40px;
+
         .signup-body-alternate-link {
             padding-right: 24px;
         }
 
         .signup-body-content {
             flex-direction: column;
+            gap: 0;
 
             .signup-body-message,
-            .signup-body-card,
-            .signup-body-no-login {
+            .signup-body-card {
                 width: 640px;
             }
 
@@ -365,10 +405,11 @@
 
 @media screen and (max-width: 699px) {
     .signup-body {
+        padding: 16px 16px 32px;
         margin: auto 0;
 
         .signup-body-content {
-            min-width: 375px;
+            min-width: 0;
 
             .signup-body-card,
             .signup-body-no-login {
@@ -383,9 +424,15 @@
                 .signup-body-message-title {
                     padding-right: 0;
                     font-size: 45px;
-                    line-height: 56px;
+                    line-height: 1.15;
                 }
             }
         }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .signup-body .signup-body-content .signup-body-card {
+        transition: none;
     }
 }

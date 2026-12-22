@@ -17,6 +17,7 @@ import type {FileInfo} from '@mattermost/types/files';
 import {getFilePublicLink} from 'mattermost-redux/actions/files';
 import {getFileDownloadUrl} from 'mattermost-redux/utils/file_utils';
 
+import {showSecureFileDownloadAlert} from 'utils/file_utils';
 import {copyToClipboard} from 'utils/utils';
 
 import type {GlobalState} from 'types/store';
@@ -24,11 +25,12 @@ import type {GlobalState} from 'types/store';
 type Props = {
     fileInfo: FileInfo;
     enablePublicLink: boolean;
+    isSecureFile?: boolean;
 };
 
 const COPIED_TOOLTIP_MS = 1500;
 
-const TileUtilityButtons = ({fileInfo, enablePublicLink}: Props) => {
+const TileUtilityButtons = ({fileInfo, enablePublicLink, isSecureFile = false}: Props) => {
     const intl = useIntl();
     const dispatch = useDispatch<ThunkDispatch<GlobalState, unknown, AnyAction>>();
     const [copied, setCopied] = useState(false);
@@ -72,6 +74,11 @@ const TileUtilityButtons = ({fileInfo, enablePublicLink}: Props) => {
         />
     );
 
+    const handleSecureDownloadAttempt = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+        e.stopPropagation();
+        showSecureFileDownloadAlert();
+    }, []);
+
     return (
         <span
             className='image-preview-utility-buttons-container'
@@ -104,20 +111,36 @@ const TileUtilityButtons = ({fileInfo, enablePublicLink}: Props) => {
                 </WithTooltip>
             )}
             <WithTooltip title={downloadTooltip}>
-                <a
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    href={getFileDownloadUrl(fileInfo.id)}
-                    className='style--none size-aware-image__download'
-                    download={true}
-                    role='button'
-                    aria-label={intl.formatMessage({id: 'single_image_view.download_tooltip', defaultMessage: 'Download'})}
-                >
-                    <DownloadOutlineIcon
-                        className='style--none'
-                        size={20}
-                    />
-                </a>
+                {isSecureFile ? (
+                    <button
+                        type='button'
+                        className='style--none size-aware-image__download'
+                        aria-label={intl.formatMessage({id: 'single_image_view.download_tooltip', defaultMessage: 'Download'})}
+                        aria-disabled='true'
+                        style={{opacity: 0.5, cursor: 'not-allowed'}}
+                        onClick={handleSecureDownloadAttempt}
+                    >
+                        <DownloadOutlineIcon
+                            className='style--none'
+                            size={20}
+                        />
+                    </button>
+                ) : (
+                    <a
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        href={getFileDownloadUrl(fileInfo.id)}
+                        className='style--none size-aware-image__download'
+                        download={true}
+                        role='button'
+                        aria-label={intl.formatMessage({id: 'single_image_view.download_tooltip', defaultMessage: 'Download'})}
+                    >
+                        <DownloadOutlineIcon
+                            className='style--none'
+                            size={20}
+                        />
+                    </a>
+                )}
             </WithTooltip>
         </span>
     );
