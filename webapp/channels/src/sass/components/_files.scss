@@ -772,6 +772,10 @@
     display: inline-block;
     max-height: inherit;
     vertical-align: top;
+
+    > figure {
+        position: relative;
+    }
 }
 
 .small-image__container {

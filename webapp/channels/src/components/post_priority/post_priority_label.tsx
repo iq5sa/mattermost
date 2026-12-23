@@ -27,7 +27,7 @@ export default function PriorityLabel({
                 {...rest}
                 variant='danger'
                 icon={'alert-outline'}
-                text={formatMessage({id: 'post_priority.priority.urgent', defaultMessage: 'Not Secure — ملف غير محمي'})}
+                text={formatMessage({id: 'post_priority.priority.urgent', defaultMessage: 'Insecure send'})}
                 data-testid='post-priority-label'
             />
         );
@@ -39,7 +39,7 @@ export default function PriorityLabel({
                 {...rest}
                 variant='info'
                 icon={'alert-circle-outline'}
-                text={formatMessage({id: 'post_priority.priority.important', defaultMessage: 'Secure File — ملف محمي'})}
+                text={formatMessage({id: 'post_priority.priority.important', defaultMessage: 'Secure send'})}
                 data-testid='post-priority-label'
             />
         );

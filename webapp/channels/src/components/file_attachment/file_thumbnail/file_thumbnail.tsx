@@ -8,6 +8,7 @@ import type {FileInfo} from '@mattermost/types/files';
 import {getFileThumbnailUrl, getFileUrl} from 'mattermost-redux/utils/file_utils';
 
 import type {FilePreviewInfo} from 'components/file_preview/file_preview';
+import ImageWatermark from 'components/image_watermark';
 
 import Constants, {FileTypes} from 'utils/constants';
 import {getFileTypeFromMime} from 'utils/file_utils';
@@ -24,6 +25,7 @@ type Props = {
     fileInfo: FileInfo | FilePreviewInfo | FilePreviewInfoLimited;
     disablePreview?: boolean;
     isRejected?: boolean;
+    watermark?: boolean;
 };
 
 const FileThumbnail = ({
@@ -31,6 +33,7 @@ const FileThumbnail = ({
     enableSVGs,
     disablePreview,
     isRejected,
+    watermark = false,
 }: Props) => {
     const {id, extension, has_preview_image: hasPreviewImage, width = 0, height = 0} = (fileInfo as FileInfo);
     const mimeType = (fileInfo as FileInfo).mime_type || (fileInfo as FilePreviewInfo | FilePreviewInfoLimited).type;
@@ -65,15 +68,27 @@ const FileThumbnail = ({
                         backgroundImage: `url(${thumbnailUrl})`,
                         backgroundSize: 'cover',
                     }}
-                />
+                >
+                    {watermark && <ImageWatermark/>}
+                </div>
             );
         } else if (extension === FileTypes.SVG && enableSVGs) {
-            return (
+            const image = (
                 <img
                     alt={'file thumbnail image'}
                     className='post-image normal'
                     src={getFileUrl(id)}
                 />
+            );
+            if (!watermark) {
+                return image;
+            }
+
+            return (
+                <span className='image-watermark__container image-watermark__container--inline'>
+                    {image}
+                    <ImageWatermark/>
+                </span>
             );
         }
     }

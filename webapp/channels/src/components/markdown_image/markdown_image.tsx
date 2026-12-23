@@ -206,6 +206,7 @@ export default class MarkdownImage extends PureComponent<Props, State> {
                             title={title}
                             dimensions={imageMetadata}
                             showLoader={false}
+                            watermark={Boolean(postId)}
                             onClick={this.showModal}
                             hideUtilities={hideUtilities}
                             onImageLoadFail={this.handleLoadFail}

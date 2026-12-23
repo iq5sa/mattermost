@@ -46,6 +46,9 @@ describe('components/SizeAwareImage', () => {
             },
             users: {
                 currentUserId: 'currentUserId',
+                profiles: {
+                    currentUserId: {id: 'currentUserId', username: 'viewer_name'},
+                },
             },
         },
     };
@@ -69,6 +72,23 @@ describe('components/SizeAwareImage', () => {
 
         const img = screen.getByRole('img', {hidden: true});
         expect(img?.className).toEqual('imgClass');
+    });
+
+    test('should show a repeated current-user watermark when enabled', () => {
+        const {container} = renderWithContext(
+            <SizeAwareImage
+                {...baseProps}
+                watermark={true}
+            />,
+            state,
+        );
+        const image = screen.getByRole('img', {hidden: true});
+
+        simulateImageLoad(image, 300, 200);
+
+        const watermark = container.querySelector('[data-testid="imageWatermark"]');
+        expect(watermark).toBeInTheDocument();
+        expect(watermark).toHaveTextContent('viewer_name');
     });
 
     test('should render a placeholder and has loader when showLoader is true', () => {

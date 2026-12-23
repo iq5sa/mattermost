@@ -9,6 +9,8 @@ import type {FileInfo} from '@mattermost/types/files';
 
 import {getFilePreviewUrl, getFileThumbnailUrl, getFileUrl} from 'mattermost-redux/utils/file_utils';
 
+import ImageWatermark from 'components/image_watermark';
+
 import {isGIFImage} from 'utils/utils';
 
 import TileUtilityButtons from './tile_utility_buttons';
@@ -83,6 +85,7 @@ const ImageTile = ({fileInfo, index, total, width, height, enablePublicLink, isS
                 style={imgStyle}
                 onClick={handleImageClick}
             />
+            <ImageWatermark/>
             <TileUtilityButtons
                 fileInfo={fileInfo}
                 enablePublicLink={enablePublicLink}

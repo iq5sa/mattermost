@@ -6,7 +6,7 @@ import React from 'react';
 
 import ImagePreview from 'components/file_preview_modal/image_preview';
 
-import {render, screen} from 'tests/react_testing_utils';
+import {renderWithContext, screen} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
 
 describe('components/view_image/ImagePreview', () => {
@@ -17,7 +17,7 @@ describe('components/view_image/ImagePreview', () => {
     };
 
     test('should match snapshot, without preview', () => {
-        const {container} = render(
+        const {container} = renderWithContext(
             <ImagePreview {...baseProps}/>,
         );
 
@@ -34,7 +34,7 @@ describe('components/view_image/ImagePreview', () => {
             },
         };
 
-        const {container} = render(
+        const {container} = renderWithContext(
             <ImagePreview {...props}/>,
         );
 
@@ -47,7 +47,7 @@ describe('components/view_image/ImagePreview', () => {
             canDownloadFiles: false,
         };
 
-        const {container} = render(
+        const {container} = renderWithContext(
             <ImagePreview {...props}/>,
         );
 
@@ -65,7 +65,7 @@ describe('components/view_image/ImagePreview', () => {
             },
         };
 
-        const {container} = render(
+        const {container} = renderWithContext(
             <ImagePreview {...props}/>,
         );
 
@@ -78,7 +78,7 @@ describe('components/view_image/ImagePreview', () => {
             scale: 2,
         };
 
-        render(<ImagePreview {...props}/>);
+        renderWithContext(<ImagePreview {...props}/>);
 
         expect(screen.getByTestId('imagePreview')).toHaveStyle('transform: scale(2)');
     });
@@ -89,9 +89,29 @@ describe('components/view_image/ImagePreview', () => {
             scale: 1,
         };
 
-        render(<ImagePreview {...props}/>);
+        renderWithContext(<ImagePreview {...props}/>);
 
         expect(screen.getByTestId('imagePreview').getAttribute('style') || '').not.toContain('transform');
+    });
+
+    test('should watermark the expanded image with the current username', () => {
+        const state = {
+            entities: {
+                general: {
+                    config: {},
+                },
+                users: {
+                    currentUserId: 'viewer-id',
+                    profiles: {
+                        'viewer-id': {id: 'viewer-id', username: 'viewer_name'},
+                    },
+                },
+            },
+        };
+
+        const {container} = renderWithContext(<ImagePreview {...baseProps}/>, state);
+
+        expect(container.querySelector('[data-testid="imageWatermark"]')).toHaveTextContent('viewer_name');
     });
 
     test('should call onWheel handler when wheel event fires on image', () => {
@@ -101,7 +121,7 @@ describe('components/view_image/ImagePreview', () => {
             onWheel,
         };
 
-        render(<ImagePreview {...props}/>);
+        renderWithContext(<ImagePreview {...props}/>);
 
         fireEvent.wheel(screen.getByRole('link'), {deltaY: -100});
         expect(onWheel).toHaveBeenCalledTimes(1);
@@ -118,7 +138,7 @@ describe('components/view_image/ImagePreview', () => {
             },
         };
 
-        render(
+        renderWithContext(
             <ImagePreview {...props}/>,
         );
 

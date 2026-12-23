@@ -308,6 +308,7 @@ export default class SingleImageView extends React.PureComponent<Props, State> {
                                     className={classNames(minPreviewClass, permalinkClass)}
                                     src={previewURL}
                                     dimensions={this.state.dimensions}
+                                    watermark={true}
                                     fileInfo={this.props.fileInfo}
                                     fileURL={fileURL}
                                     onImageLoaded={this.imageLoaded}

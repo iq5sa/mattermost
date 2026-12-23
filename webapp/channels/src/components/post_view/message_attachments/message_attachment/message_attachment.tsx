@@ -511,6 +511,7 @@ export default class MessageAttachment extends React.PureComponent<Props, State>
                                 onImageLoaded={this.handleHeightReceivedForImageUrl}
                                 src={imageUrl}
                                 dimensions={imageMetadata}
+                                watermark={true}
                                 onClick={this.showModal}
                             />
                         )}
@@ -570,6 +571,7 @@ export default class MessageAttachment extends React.PureComponent<Props, State>
                                 onImageLoaded={this.handleHeightReceivedForThumbUrl}
                                 src={thumbUrl}
                                 dimensions={thumbMetadata}
+                                watermark={true}
                             />
                         )}
                     </ExternalImage>

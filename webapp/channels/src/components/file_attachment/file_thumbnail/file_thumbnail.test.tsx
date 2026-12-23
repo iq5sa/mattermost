@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import {render} from 'tests/react_testing_utils';
+import {render, renderWithContext, screen} from 'tests/react_testing_utils';
 
 import FileThumbnail from './file_thumbnail';
 
@@ -52,6 +52,29 @@ describe('FileThumbnail', () => {
         );
 
         expect(container).toMatchSnapshot();
+    });
+
+    test('should watermark a conversation image with the current username', () => {
+        const state = {
+            entities: {
+                users: {
+                    currentUserId: 'viewer-id',
+                    profiles: {
+                        'viewer-id': {id: 'viewer-id', username: 'viewer_name'},
+                    },
+                },
+            },
+        };
+
+        renderWithContext(
+            <FileThumbnail
+                {...baseProps}
+                watermark={true}
+            />,
+            state,
+        );
+
+        expect(screen.getByTestId('imageWatermark')).toHaveTextContent('viewer_name');
     });
 
     test('should render an svg when svg previews are enabled', () => {

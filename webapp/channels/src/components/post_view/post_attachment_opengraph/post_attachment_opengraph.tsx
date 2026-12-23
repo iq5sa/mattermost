@@ -281,6 +281,7 @@ export const PostAttachmentOpenGraphImage = memo(({imageMetadata, isInPermalink,
                         dimensions={imageDimensions}
                         showLoader={true}
                         alt={title}
+                        watermark={true}
                         hideUtilities={true}
                     />
                     {large && imageCollapseButton}

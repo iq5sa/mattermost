@@ -5,7 +5,7 @@ import MenuList from '@mui/material/MenuList';
 import React from 'react';
 import styled from 'styled-components';
 
-import {CheckIcon, AlertOutlineIcon, AlertCircleOutlineIcon, MessageTextOutlineIcon, CheckCircleOutlineIcon, BellRingOutlineIcon} from '@mattermost/compass-icons/components';
+import {CheckIcon, AlertOutlineIcon, AlertCircleOutlineIcon, CheckCircleOutlineIcon, BellRingOutlineIcon} from '@mattermost/compass-icons/components';
 
 import {MenuItem} from 'components/menu/menu_item';
 import Toggle from 'components/toggle';
@@ -87,10 +87,6 @@ const ImportantIcon = styled(AlertCircleOutlineIcon)`
     fill: rgb(var(--semantic-color-info));
 `;
 
-const StandardIcon = styled(MessageTextOutlineIcon)`
-    fill: rgba(var(--center-channel-color-rgb), 0.75);
-`;
-
 const AcknowledgementIcon = styled(CheckCircleOutlineIcon)`
     fill: rgba(var(--center-channel-color-rgb), 0.75);
 `;
@@ -140,6 +136,6 @@ function ToggleItem({
     );
 }
 
-export {MenuItem, ToggleItem, StyledCheckIcon, Header, UrgentIcon, ImportantIcon, StandardIcon, AcknowledgementIcon, PersistentNotificationsIcon, Footer};
+export {MenuItem, ToggleItem, StyledCheckIcon, Header, UrgentIcon, ImportantIcon, AcknowledgementIcon, PersistentNotificationsIcon, Footer};
 
 export default Menu;

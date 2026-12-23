@@ -119,6 +119,7 @@ export const ImageBlock = ({block, postId}: ImageBlockProps) => {
                             onClick={showModal}
                             showLoader={true}
                             hideUtilities={true}
+                            watermark={true}
                         />
                     )}
                 </ExternalImage>

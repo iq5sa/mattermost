@@ -14,6 +14,7 @@ import FileThumbnail from './file_thumbnail';
 
 type OwnProps = {
     fileInfo: FileInfo | {id?: string};
+    watermark?: boolean;
 };
 
 function mapStateToProps(state: GlobalState, ownProps: OwnProps) {

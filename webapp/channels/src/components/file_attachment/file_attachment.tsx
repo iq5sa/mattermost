@@ -294,11 +294,13 @@ export default function FileAttachment(props: Props) {
                     <FileThumbnail
                         fileInfo={fileInfo}
                         disablePreview={props.disablePreview}
+                        watermark={true}
                     />
                 ) : (
                     <FileThumbnail
                         fileInfo={props.fileInfo}
                         disablePreview={true}
+                        watermark={true}
                     />
                 )}
             </a>

@@ -17,6 +17,7 @@ import type {PostImage} from '@mattermost/types/posts';
 import type {ActionResult} from 'mattermost-redux/types/actions';
 import {getFileMiniPreviewUrl} from 'mattermost-redux/utils/file_utils';
 
+import ImageWatermark from 'components/image_watermark';
 import LoadingImagePreview from 'components/loading_image_preview';
 
 import {FileTypes} from 'utils/constants';
@@ -102,6 +103,11 @@ export type Props = WrappedComponentProps & {
     hideUtilities?: boolean;
 
     isSecureFile?: boolean;
+
+    /*
+    * Adds a repeated watermark for images displayed in conversations
+    */
+    watermark?: boolean;
 
     /*
     * Indicates whether the file has been rejected and should not show preview
@@ -236,6 +242,7 @@ export class SizeAwareImage extends React.PureComponent<Props, State> {
         Reflect.deleteProperty(props, 'hideUtilities');
         Reflect.deleteProperty(props, 'getFilePublicLink');
         Reflect.deleteProperty(props, 'isFileRejected');
+        Reflect.deleteProperty(props, 'watermark');
         Reflect.deleteProperty(props, 'isSecureFile');
         Reflect.deleteProperty(props, 'intl');
         Reflect.deleteProperty(props, 'style');
@@ -468,6 +475,7 @@ export class SizeAwareImage extends React.PureComponent<Props, State> {
     };
 
     renderImageContainer = (children: React.ReactNode, display?: string) => {
+        const showWatermark = this.props.watermark && display === 'block';
         let containerClass;
         let containerStyle;
         if (this.props.handleSmallImageContainer && this.state.isSmallImage) {
@@ -493,6 +501,7 @@ export class SizeAwareImage extends React.PureComponent<Props, State> {
                     style={containerStyle}
                 >
                     {children}
+                    {showWatermark && <ImageWatermark/>}
                 </figure>
             </div>
         );

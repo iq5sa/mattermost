@@ -8,6 +8,8 @@ import type {FileInfo} from '@mattermost/types/files';
 
 import {getFilePreviewUrl, getFileDownloadUrl} from 'mattermost-redux/utils/file_utils';
 
+import ImageWatermark from 'components/image_watermark';
+
 import {FileTypes} from 'utils/constants';
 import {getFileType} from 'utils/utils';
 
@@ -94,6 +96,7 @@ export default function ImagePreview({fileInfo, canDownloadFiles, scale, transla
                     style={imgStyle}
                     draggable={false}
                 />
+                <ImageWatermark style={transform ? {transform} : undefined}/>
             </span>
         );
     }
@@ -124,6 +127,7 @@ export default function ImagePreview({fileInfo, canDownloadFiles, scale, transla
                 style={finalImgStyle}
                 draggable={false}
             />
+            <ImageWatermark style={transform ? {transform} : undefined}/>
         </a>
     );
 }

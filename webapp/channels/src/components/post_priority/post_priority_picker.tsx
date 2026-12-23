@@ -20,7 +20,7 @@ import * as Menu from 'components/menu';
 import Constants from 'utils/constants';
 import * as Keyboard from 'utils/keyboard';
 
-import {Header, MenuItem, StyledCheckIcon, ToggleItem, StandardIcon, ImportantIcon, UrgentIcon, AcknowledgementIcon, PersistentNotificationsIcon, Footer} from './post_priority_picker_item';
+import {Header, MenuItem, StyledCheckIcon, ToggleItem, ImportantIcon, UrgentIcon, AcknowledgementIcon, PersistentNotificationsIcon, Footer} from './post_priority_picker_item';
 
 import './post_priority_picker.scss';
 
@@ -49,7 +49,7 @@ function PostPriorityPicker({
     const persistentNotificationsEnabled = useSelector(isPersistentNotificationsEnabled) && postAcknowledgementsEnabled;
     const interval = useSelector(getPersistentNotificationIntervalMinutes);
 
-    const messagePriority = formatMessage({id: 'shortcuts.msgs.formatting_bar.post_priority', defaultMessage: 'Message priority'});
+    const messageSecurity = formatMessage({id: 'shortcuts.msgs.formatting_bar.post_priority', defaultMessage: 'Message security'});
 
     const handleClose = useCallback(() => {
         setPickerOpen(false);
@@ -100,21 +100,6 @@ function PostPriorityPicker({
 
     const menuItems = useMemo(() => [
         <MenuItem
-            key='menu-item-priority-standard'
-            id='menu-item-priority-standard'
-            role='menuitemradio'
-            aria-checked={!priority}
-            onClick={makeOnSelectPriority()}
-            trailingElements={!priority && <StyledCheckIcon size={18}/>}
-            leadingElement={<StandardIcon size={18}/>}
-            labels={
-                <FormattedMessage
-                    id='post_priority.priority.standard'
-                    defaultMessage='Standard'
-                />
-            }
-        />,
-        <MenuItem
             key='menu-item-priority-important'
             id='menu-item-priority-important'
             role='menuitemradio'
@@ -125,7 +110,7 @@ function PostPriorityPicker({
             labels={
                 <FormattedMessage
                     id='post_priority.priority.important'
-                    defaultMessage='Secure File — ملف محمي'
+                    defaultMessage='Secure send'
                 />
             }
         />,
@@ -140,7 +125,7 @@ function PostPriorityPicker({
             labels={
                 <FormattedMessage
                     id='post_priority.priority.urgent'
-                    defaultMessage='Not Secure — ملف غير محمي'
+                    defaultMessage='Insecure send'
                 />
             }
         />,
@@ -245,7 +230,7 @@ function PostPriorityPicker({
                         className={classNames({control: true, active: pickerOpen})}
                         disabled={disabled}
                         type='button'
-                        aria-label={messagePriority}
+                        aria-label={messageSecurity}
                     >
                         <AlertCircleOutlineIcon
                             size={18}
@@ -255,20 +240,20 @@ function PostPriorityPicker({
             }}
             menu={{
                 id: 'post.priority.dropdown',
-                'aria-label': 'Post priority options',
+                'aria-label': messageSecurity,
                 width: 'max-content',
                 onToggle: setPickerOpen,
                 isMenuOpen: pickerOpen,
             }}
             menuButtonTooltip={{
-                text: messagePriority,
+                text: messageSecurity,
             }}
             menuHeader={
                 <div>
                     <Header className='modal-title'>
                         {formatMessage({
                             id: 'post_priority.picker.header',
-                            defaultMessage: 'Message priority',
+                            defaultMessage: 'Message security',
                         })}
                     </Header>
                     <Menu.Separator/>

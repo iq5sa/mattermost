@@ -70,6 +70,7 @@ const PostImage = ({
                             src={safeLink}
                             dimensions={imageMetadata}
                             showLoader={true}
+                            watermark={true}
                             onClick={showModal}
                         />
                     </>
