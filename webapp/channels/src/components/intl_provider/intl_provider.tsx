@@ -6,6 +6,7 @@ import type {ReactNode} from 'react';
 import {IntlProvider as BaseIntlProvider, useIntl} from 'react-intl';
 import type {IntlConfig} from 'react-intl';
 import {StyleSheetManager} from 'styled-components';
+import type {StylisPlugin} from 'styled-components';
 import rtlPlugin from 'stylis-plugin-rtl';
 
 import {Client4} from 'mattermost-redux/client';
@@ -16,6 +17,12 @@ import {setIntl} from 'utils/i18n';
 import {localizeMessage} from 'utils/utils';
 
 const rtlLocales = new Set(['ar', 'fa', 'he', 'ur']);
+
+// stylis-plugin-rtl marks Object.defineProperty(..., 'name', ...) as /*#__PURE__*/,
+// which production minification strips, causing styled-components error #15.
+const namedRtlPlugin: StylisPlugin = (...args) => rtlPlugin(...args);
+Object.defineProperty(namedRtlPlugin, 'name', {value: 'stylisRTLPlugin'});
+const rtlStylisPlugins: StylisPlugin[] = [namedRtlPlugin];
 
 type Props = {
     children: ReactNode;
@@ -96,7 +103,7 @@ export default class IntlProvider extends React.PureComponent<Props> {
 
         if (rtlLocales.has(this.props.locale)) {
             return (
-                <StyleSheetManager stylisPlugins={[rtlPlugin]}>
+                <StyleSheetManager stylisPlugins={rtlStylisPlugins}>
                     {intlProvider}
                 </StyleSheetManager>
             );
