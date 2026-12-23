@@ -80,5 +80,9 @@
             letter-spacing: 18px;
             line-height: 1;
         }
+
+        html[dir='rtl'] &::before {
+            letter-spacing: normal;
+        }
     }
 }

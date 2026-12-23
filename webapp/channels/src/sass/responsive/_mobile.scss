@@ -1555,6 +1555,38 @@
     .signup-team-all {
         max-height: calc(75vh - (118px + 187px));
     }
+
+    html[dir='rtl'] {
+        .sidebar--left,
+        #SidebarContainer {
+            right: 0;
+            left: auto;
+            transform: translate3d(100%, 0, 0);
+
+            &.move--right {
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .multi-teams {
+            .sidebar--left,
+            #SidebarContainer {
+                &.move--right {
+                    right: 64px;
+                }
+            }
+        }
+
+        .inner-wrap {
+            &.move--left {
+                transform: translate3d(100%, 0, 0);
+            }
+
+            &.move--left-small {
+                transform: translate3d(290px, 0, 0);
+            }
+        }
+    }
 }
 
 @media screen and (max-width: 640px) {

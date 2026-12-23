@@ -470,6 +470,10 @@
         height: 100%;
         margin-right: 5px;
 
+        html[dir='rtl'] & {
+            margin-right: 0;
+        }
+
         .dropdown-menu {
             &.bottom {
                 top: auto;

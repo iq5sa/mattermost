@@ -442,6 +442,16 @@
         }
     }
 
+    html[dir='rtl'] .sidebar--right {
+        right: auto;
+        left: 0;
+        transform: translateX(-100%);
+
+        &.move--left {
+            transform: translateX(0) !important;
+        }
+    }
+
     .inner-wrap {
         &:not(.move--left) {
             .app__content {

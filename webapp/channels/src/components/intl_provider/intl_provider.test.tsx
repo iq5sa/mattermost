@@ -11,7 +11,7 @@ import IntlProvider from 'components/intl_provider/intl_provider';
 import {getLanguageInfo} from 'i18n/i18n';
 
 describe('components/IntlProvider', () => {
-    const RTLStyledComponent = styled.div`
+    const ArabicStyledComponent = styled.div`
         margin-left: 8px;
         text-align: left;
     `;
@@ -57,7 +57,7 @@ describe('components/IntlProvider', () => {
         expect(screen.getByText('Bonjour tout le monde!')).toBeInTheDocument();
     });
 
-    test('should set the document language and RTL direction for Arabic', () => {
+    test('should render Arabic translations with left-to-right direction and styles', () => {
         render(
             <IntlProvider
                 {...baseProps}
@@ -66,19 +66,26 @@ describe('components/IntlProvider', () => {
                     'test.hello_world': 'مرحبا بالعالم!',
                 }}
             >
-                <RTLStyledComponent/>
+                <ArabicStyledComponent>
+                    <FormattedMessage
+                        id={messageId}
+                        defaultMessage='Hello, World!'
+                    />
+                </ArabicStyledComponent>
             </IntlProvider>,
         );
 
         expect(document.documentElement.lang).toBe('ar');
-        expect(document.documentElement.dir).toBe('rtl');
+        expect(document.documentElement.dir).toBe('ltr');
+        expect(screen.getByText('مرحبا بالعالم!')).toBeInTheDocument();
 
         const styledRules = Array.from(document.querySelectorAll('style[data-styled]')).
             map((style) => style.textContent).
             join('\n');
 
-        expect(styledRules).toMatch(/margin-right:\s*8px/);
-        expect(styledRules).toMatch(/text-align:\s*right/);
+        expect(styledRules).toMatch(/margin-left:\s*8px/);
+        expect(styledRules).toMatch(/text-align:\s*left/);
+        expect(styledRules).not.toMatch(/margin-right:\s*8px/);
     });
 
     test('should preserve left-to-right styles for English', () => {

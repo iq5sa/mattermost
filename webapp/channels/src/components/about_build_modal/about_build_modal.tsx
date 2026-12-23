@@ -108,7 +108,7 @@ export default function AboutBuildModal(props: Props) {
                 location='about_build_modal'
                 href='https://mc.alkafeel.net/community/'
             >
-                {'mattermost.com/community/'}
+                {'mc.alkafeel.net/community/'}
             </ExternalLink>
         </div>
     );
@@ -145,7 +145,7 @@ export default function AboutBuildModal(props: Props) {
                                     location='about_build_modal'
                                     href='https://mc.alkafeel.net/'
                                 >
-                                    {'mattermost.com'}
+                                    {'mc.alkafeel.net'}
                                 </ExternalLink>
                             ),
                         }}
@@ -173,7 +173,7 @@ export default function AboutBuildModal(props: Props) {
                                     location='about_build_modal'
                                     href='https://mc.alkafeel.net/'
                                 >
-                                    {'mattermost.com'}
+                                    {'mc.alkafeel.net'}
                                 </ExternalLink>
                             ),
                         }}
@@ -374,7 +374,7 @@ export default function AboutBuildModal(props: Props) {
                         <div className='about-modal__copyright'>
                             <FormattedMessage
                                 id='about.copyright'
-                                defaultMessage='Copyright 2015 - {currentYear} Alkafeel-Whatsapp. All rights reserved'
+                                defaultMessage='Copyright 2015 - {currentYear} Mattermost, Inc. All rights reserved'
                                 values={{
                                     currentYear: new Date().getFullYear(),
                                 }}
@@ -391,7 +391,7 @@ export default function AboutBuildModal(props: Props) {
                     <p>
                         <FormattedMessage
                             id='about.notice'
-                            defaultMessage='Alkafeel-Whatsapp is made possible by the open source software used in our <linkServer>server</linkServer>, <linkDesktop>desktop</linkDesktop> and <linkMobile>mobile</linkMobile> apps.'
+                            defaultMessage='Mattermost is made possible by the open source software used in our <linkServer>server</linkServer>, <linkDesktop>desktop</linkDesktop> and <linkMobile>mobile</linkMobile> apps.'
                             values={{
                                 linkServer: (msg: React.ReactNode) => (
                                     <ExternalLink

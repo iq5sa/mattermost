@@ -89,7 +89,6 @@ var config = {
                     {
                         loader: 'css-loader',
                     },
-                    path.resolve(__dirname, 'rtlcss-loader.js'),
                 ],
             },
             {
