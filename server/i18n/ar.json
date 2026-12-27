@@ -70,5 +70,13 @@
   {
     "id": "api.admin.add_certificate.app_error",
     "translation": "فشل في إضافة الشهادة."
+  },
+  {
+    "id": "api.channel.create_default_channels.off_topic",
+    "translation": "قناة التبليغات العامة"
+  },
+  {
+    "id": "api.channel.create_default_channels.town_square",
+    "translation": "الساحة العامة"
   }
 ]

@@ -12,24 +12,24 @@ import (
 
 // By default the list will be (not necessarily in this order):
 //
-//	['town-square', 'off-topic']
+//	['off-topic']
 //
 // However, if TeamSettings.ExperimentalDefaultChannels contains a list of channels then that list will replace
-// 'off-topic' and be included in the return results in addition to 'town-square'. For example:
+// 'off-topic'. For example:
 //
-//	['town-square', 'game-of-thrones', 'wow']
+//	['game-of-thrones', 'wow']
+//
+// 'town-square' is no longer a default channel: it is neither created for new teams nor joined automatically,
+// unless it is explicitly listed in TeamSettings.ExperimentalDefaultChannels.
 func (ts *TeamService) DefaultChannelNames() []string {
-	names := []string{"town-square"}
-
 	if len(ts.config().TeamSettings.ExperimentalDefaultChannels) == 0 {
-		names = append(names, "off-topic")
-	} else {
-		seenChannels := map[string]bool{"town-square": true}
-		for _, channelName := range ts.config().TeamSettings.ExperimentalDefaultChannels {
-			if !seenChannels[channelName] {
-				names = append(names, channelName)
-				seenChannels[channelName] = true
-			}
+		return []string{"off-topic"}
+	}
+
+	names := []string{}
+	for _, channelName := range ts.config().TeamSettings.ExperimentalDefaultChannels {
+		if !slices.Contains(names, channelName) {
+			names = append(names, channelName)
 		}
 	}
 

@@ -10,6 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/mattermost/mattermost/server/public/shared/i18n"
 )
 
 func TestCreateTeam(t *testing.T) {
@@ -28,6 +29,30 @@ func TestCreateTeam(t *testing.T) {
 
 	_, err = th.service.CreateTeam(th.Context, team)
 	require.Error(t, err, "Should not create a new team - team already exist")
+}
+
+func TestCreateTeamDefaultChannels(t *testing.T) {
+	th := Setup(t)
+
+	require.NoError(t, i18n.InitTranslations("ar", "ar"))
+	defer func() {
+		require.NoError(t, i18n.InitTranslations("en", "en"))
+	}()
+
+	id := model.NewId()
+	team, err := th.service.CreateTeam(th.Context, &model.Team{
+		DisplayName: "dn_" + id,
+		Name:        "name" + id,
+		Email:       "success+" + id + "@simulator.amazonses.com",
+		Type:        model.TeamOpen,
+	})
+	require.NoError(t, err)
+
+	channels, err := th.service.channelStore.GetAll(team.Id)
+	require.NoError(t, err)
+	require.Len(t, channels, 1, "town-square should not be created by default")
+	require.Equal(t, "off-topic", channels[0].Name)
+	require.Equal(t, "قناة التبليغات العامة", channels[0].DisplayName)
 }
 
 func TestCreateTeamWithExperimentalDefaultChannels(t *testing.T) {
@@ -53,13 +78,9 @@ func TestCreateTeamWithExperimentalDefaultChannels(t *testing.T) {
 
 	channels, err := th.service.channelStore.GetAll(team.Id)
 	require.NoError(t, err)
-	require.Len(t, channels, 3)
+	require.Len(t, channels, 2)
 
-	ch, err := th.service.channelStore.GetByName(team.Id, "town-square", false)
-	require.NoError(t, err)
-	require.NotNil(t, ch)
-
-	ch, err = th.service.channelStore.GetByName(team.Id, "channel-1", false)
+	ch, err := th.service.channelStore.GetByName(team.Id, "channel-1", false)
 	require.NoError(t, err)
 	require.NotNil(t, ch)
 	require.Equal(t, ch.DisplayName, "channel-1")

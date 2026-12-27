@@ -4,6 +4,8 @@
 package slashcommands
 
 import (
+	"net/http"
+
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/request"
@@ -64,17 +66,37 @@ func (*LeaveProvider) DoCommand(a *app.App, rctx request.CTX, args *model.Comman
 		return &model.CommandResponse{Text: args.T("api.command_leave.fail.app_error"), ResponseType: model.CommandResponseTypeEphemeral}
 	}
 
-	if user.IsGuest() {
-		members, err := a.GetChannelMembersForUser(rctx, team.Id, args.UserId)
-		if err != nil || len(members) == 0 {
-			return &model.CommandResponse{Text: args.T("api.command_leave.fail.app_error"), ResponseType: model.CommandResponseTypeEphemeral}
-		}
-		channel, err := a.GetChannel(rctx, members[0].ChannelId)
-		if err != nil {
-			return &model.CommandResponse{Text: args.T("api.command_leave.fail.app_error"), ResponseType: model.CommandResponseTypeEphemeral}
-		}
-		return &model.CommandResponse{GotoLocation: args.SiteURL + "/" + team.Name + "/channels/" + channel.Name}
+	channels, err := a.GetChannelsForTeamForUser(rctx, team.Id, args.UserId, &model.ChannelSearchOpts{})
+	if err != nil && err.StatusCode != http.StatusNotFound {
+		return &model.CommandResponse{Text: args.T("api.command_leave.fail.app_error"), ResponseType: model.CommandResponseTypeEphemeral}
 	}
 
-	return &model.CommandResponse{GotoLocation: args.SiteURL + "/" + team.Name + "/channels/" + model.DefaultChannelName}
+	if landingChannel := getLandingChannel(channels, team.Id); landingChannel != nil {
+		return &model.CommandResponse{GotoLocation: args.SiteURL + "/" + team.Name + "/channels/" + landingChannel.Name}
+	}
+
+	if user.IsGuest() {
+		return &model.CommandResponse{Text: args.T("api.command_leave.fail.app_error"), ResponseType: model.CommandResponseTypeEphemeral}
+	}
+
+	return &model.CommandResponse{GotoLocation: args.SiteURL + "/" + team.Name}
+}
+
+// getLandingChannel picks where to send a user who just left a channel: off-topic if they are in it, otherwise their
+// first channel in the team.
+func getLandingChannel(channels model.ChannelList, teamID string) *model.Channel {
+	var first *model.Channel
+	for _, channel := range channels {
+		if channel.TeamId != teamID {
+			continue
+		}
+		if channel.Name == "off-topic" {
+			return channel
+		}
+		if first == nil {
+			first = channel
+		}
+	}
+
+	return first
 }

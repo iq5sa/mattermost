@@ -1119,9 +1119,6 @@ func (a *App) importUserTeams(rctx request.CTX, user *model.User, data *[]import
 		if tdata.Channels != nil {
 			channels[team.Id] = append(channels[team.Id], *tdata.Channels...)
 		}
-		if !user.IsGuest() {
-			channels[team.Id] = append(channels[team.Id], imports.UserChannelImportData{Name: model.NewPointer(model.DefaultChannelName)})
-		}
 
 		teamsByID[team.Id] = team
 		teamMemberByTeamID[team.Id] = member
@@ -1229,10 +1226,6 @@ func (a *App) importUserChannels(rctx request.CTX, user *model.User, team *model
 		channel, ok := allChannels[strings.ToLower(*cdata.Name)]
 		if !ok {
 			return model.NewAppError("BulkImport", "app.import.import_user_channels.channel_not_found.error", nil, "", http.StatusInternalServerError)
-		}
-		if _, ok = channelsByID[channel.Id]; ok && *cdata.Name == model.DefaultChannelName {
-			// town-square membership was in the import and added by the importer (skip the added by the importer)
-			continue
 		}
 
 		isGuestByChannelId[channel.Id] = false

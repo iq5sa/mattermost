@@ -2327,7 +2327,7 @@ func (a *App) ValidateChannelEligibilityForAccessControl(rctx request.CTX, chann
 			nil, "Channel is shared", http.StatusBadRequest)
 	}
 
-	if slices.Contains(a.DefaultChannelNames(rctx), channel.Name) {
+	if slices.Contains(a.reservedChannelNames(rctx), channel.Name) {
 		return model.NewAppError("ValidateChannelEligibilityForAccessControl",
 			"app.pap.access_control.channel_default",
 			nil, "Channel is a team default channel", http.StatusBadRequest)

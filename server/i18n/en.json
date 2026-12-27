@@ -436,10 +436,6 @@
     "translation": "%v archived the channel."
   },
   {
-    "id": "api.channel.delete_channel.cannot.app_error",
-    "translation": "Unable to delete the default channel {{.Channel}}."
-  },
-  {
     "id": "api.channel.delete_channel.deleted.app_error",
     "translation": "The channel has been archived or deleted."
   },

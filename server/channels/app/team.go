@@ -1393,17 +1393,15 @@ func (a *App) LeaveTeam(rctx request.CTX, team *model.Team, user *model.User, re
 
 	if *a.Config().ServiceSettings.ExperimentalEnableDefaultChannelLeaveJoinMessages {
 		channel, cErr := a.Srv().Store().Channel().GetByName(team.Id, model.DefaultChannelName, false)
-		if cErr != nil {
-			var nfErr *store.ErrNotFound
-			switch {
-			case errors.As(cErr, &nfErr):
-				return model.NewAppError("LeaveTeam", "app.channel.get_by_name.missing.app_error", nil, "", http.StatusNotFound).Wrap(cErr)
-			default:
-				return model.NewAppError("LeaveTeam", "app.channel.get_by_name.existing.app_error", nil, "", http.StatusInternalServerError).Wrap(cErr)
-			}
+		var nfErr *store.ErrNotFound
+		if cErr != nil && !errors.As(cErr, &nfErr) {
+			return model.NewAppError("LeaveTeam", "app.channel.get_by_name.existing.app_error", nil, "", http.StatusInternalServerError).Wrap(cErr)
 		}
 
-		if requestorId == user.Id {
+		if cErr != nil {
+			// Teams don't necessarily have a town-square channel, so there may be nowhere to post the message.
+			rctx.Logger().Debug("Skipping leave team message, team has no town-square channel", mlog.String("team_id", team.Id))
+		} else if requestorId == user.Id {
 			if err = a.postLeaveTeamMessage(rctx, user, channel); err != nil {
 				rctx.Logger().Warn("Failed to post join/leave message", mlog.Err(err))
 			}

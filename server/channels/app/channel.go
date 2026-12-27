@@ -32,25 +32,36 @@ const (
 //
 // By default the list will be (not necessarily in this order):
 //
-//	['town-square', 'off-topic']
+//	['off-topic']
 //
 // However, if TeamSettings.ExperimentalDefaultChannels contains a list of channels then that list will replace
-// 'off-topic' and be included in the return results in addition to 'town-square'. For example:
+// 'off-topic'. For example:
 //
-//	['town-square', 'game-of-thrones', 'wow']
+//	['game-of-thrones', 'wow']
+//
+// 'town-square' is no longer a default channel: it is neither created for new teams nor joined automatically,
+// unless it is explicitly listed in TeamSettings.ExperimentalDefaultChannels.
 func (a *App) DefaultChannelNames(rctx request.CTX) []string {
-	names := []string{"town-square"}
-
 	if len(a.Config().TeamSettings.ExperimentalDefaultChannels) == 0 {
-		names = append(names, "off-topic")
-	} else {
-		seenChannels := map[string]bool{"town-square": true}
-		for _, channelName := range a.Config().TeamSettings.ExperimentalDefaultChannels {
-			if !seenChannels[channelName] {
-				names = append(names, channelName)
-				seenChannels[channelName] = true
-			}
+		return []string{"off-topic"}
+	}
+
+	names := []string{}
+	for _, channelName := range a.Config().TeamSettings.ExperimentalDefaultChannels {
+		if !slices.Contains(names, channelName) {
+			names = append(names, channelName)
 		}
+	}
+
+	return names
+}
+
+// reservedChannelNames returns the default channels plus the legacy 'town-square' channel, which can still exist in
+// older teams and must keep being treated as a system channel there.
+func (a *App) reservedChannelNames(rctx request.CTX) []string {
+	names := a.DefaultChannelNames(rctx)
+	if !slices.Contains(names, model.DefaultChannelName) {
+		names = append(names, model.DefaultChannelName)
 	}
 
 	return names
@@ -1735,11 +1746,6 @@ func (a *App) DeleteChannel(rctx request.CTX, channel *model.Channel, userID str
 		return err
 	}
 
-	if channel.Name == model.DefaultChannelName {
-		err := model.NewAppError("deleteChannel", "api.channel.delete_channel.cannot.app_error", map[string]any{"Channel": model.DefaultChannelName}, "", http.StatusBadRequest)
-		return err
-	}
-
 	// Space backing channels are internal; plugin ChannelWillBeArchived hooks are skipped.
 	if !channel.IsSpace() {
 		var archiveRejectionReason string
@@ -2443,7 +2449,7 @@ func (a *App) GetChannelsForUser(rctx request.CTX, userID string, includeDeleted
 
 func (a *App) GetAllChannels(rctx request.CTX, page, perPage int, opts model.ChannelSearchOpts) (model.ChannelListWithTeamData, *model.AppError) {
 	if opts.ExcludeDefaultChannels {
-		opts.ExcludeChannelNames = a.DefaultChannelNames(rctx)
+		opts.ExcludeChannelNames = a.reservedChannelNames(rctx)
 	}
 	storeOpts := store.ChannelSearchOpts{
 		NotAssociatedToGroup:               opts.NotAssociatedToGroup,
@@ -2466,7 +2472,7 @@ func (a *App) GetAllChannels(rctx request.CTX, page, perPage int, opts model.Cha
 
 func (a *App) GetAllChannelsCount(rctx request.CTX, opts model.ChannelSearchOpts) (int64, *model.AppError) {
 	if opts.ExcludeDefaultChannels {
-		opts.ExcludeChannelNames = a.DefaultChannelNames(rctx)
+		opts.ExcludeChannelNames = a.reservedChannelNames(rctx)
 	}
 	storeOpts := store.ChannelSearchOpts{
 		NotAssociatedToGroup:     opts.NotAssociatedToGroup,
@@ -3447,7 +3453,7 @@ func (a *App) AutocompleteChannelsForSearch(rctx request.CTX, teamID string, use
 // SearchAllChannels returns a list of channels, the total count of the results of the search (if the paginate search option is true), and an error.
 func (a *App) SearchAllChannels(rctx request.CTX, term string, opts model.ChannelSearchOpts) (model.ChannelListWithTeamData, int64, *model.AppError) {
 	if opts.ExcludeDefaultChannels {
-		opts.ExcludeChannelNames = a.DefaultChannelNames(rctx)
+		opts.ExcludeChannelNames = a.reservedChannelNames(rctx)
 	}
 	storeOpts := store.ChannelSearchOpts{
 		ExcludeChannelNames:                opts.ExcludeChannelNames,
