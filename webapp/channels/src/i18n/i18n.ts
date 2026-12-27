@@ -199,3 +199,9 @@ export function getLanguageInfo(locale: string) {
 export function isLanguageAvailable(state: GlobalState, locale: string) {
     return Boolean(getLanguages(state)[locale]);
 }
+
+const rtlLocales = new Set(['ar', 'fa', 'he', 'ur']);
+
+export function isRTLLocale(locale: string) {
+    return rtlLocales.has(locale.toLowerCase().split('-')[0]);
+}

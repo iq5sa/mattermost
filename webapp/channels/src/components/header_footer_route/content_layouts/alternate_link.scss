@@ -4,16 +4,16 @@
 @use 'utils/mixins';
 
 .alternate-link {
-    margin-left: auto;
+    margin-inline-start: auto;
 
     &__message {
-        color: var(--center-channel-color-rgb);
+        color: rgba(var(--center-channel-color-rgb), 0.75);
         font-size: 12px;
         line-height: 16px;
     }
 
     &__link {
-        padding-left: 4px;
+        padding-inline-start: 4px;
 
         @include mixins.link;
     }

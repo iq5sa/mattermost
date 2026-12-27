@@ -2,13 +2,19 @@
 // See LICENSE.txt for license information.
 
 import React, {useState, useCallback} from 'react';
+import {useSelector} from 'react-redux';
 import {Route} from 'react-router-dom';
 
+import {getCurrentLocale} from 'selectors/i18n';
+
 import AnnouncementBar from 'components/announcement_bar';
+
+import {isRTLLocale} from 'i18n/i18n';
 
 import type {HeaderProps} from './header';
 
 import './header_footer_route.scss';
+import './auth_theme.scss';
 
 const Header = React.lazy(() => import('./header'));
 const Footer = React.lazy(() => import('./footer'));
@@ -21,6 +27,7 @@ export type HFRouteProps = {
 };
 
 export const HFRoute = ({path, component}: HFRouteProps) => {
+    const locale = useSelector(getCurrentLocale);
     const [headerProps, setHeaderProps] = useState<HeaderProps>({});
 
     const customizeHeader: CustomizeHeaderType = useCallback((props) => {
@@ -37,7 +44,10 @@ export const HFRoute = ({path, component}: HFRouteProps) => {
                     <React.Suspense fallback={null}>
                         <AnnouncementBar/>
                     </React.Suspense>
-                    <div className='header-footer-route'>
+                    <div
+                        className='header-footer-route'
+                        dir={isRTLLocale(locale) ? 'rtl' : 'ltr'}
+                    >
                         <div className='header-footer-route-container'>
                             <React.Suspense fallback={null}>
                                 <Header {...headerProps}/>

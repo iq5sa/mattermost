@@ -16,7 +16,7 @@ import type {Channel} from '@mattermost/types/channels';
 import Permissions from 'mattermost-redux/constants/permissions';
 import {getChannel} from 'mattermost-redux/selectors/entities/channels';
 import {getConfig, getLicense, isChannelPermissionPoliciesEnabled} from 'mattermost-redux/selectors/entities/general';
-import {haveIChannelPermission, haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
+import {haveIChannelPermission, haveISystemPermission, haveITeamPermission} from 'mattermost-redux/selectors/entities/roles';
 
 import {
     setShowPreviewOnChannelSettingsHeaderModal,
@@ -163,6 +163,11 @@ function ChannelSettingsModal({channelId, isOpen, onExited, focusOriginElement}:
         haveIChannelPermission(state, channel.team_id, channel.id, Permissions.DELETE_PUBLIC_CHANNEL),
     );
 
+    // Town Square holds the whole team, so archiving it additionally requires being able to manage the team
+    const canArchiveTownSquare = useSelector((state: GlobalState) =>
+        haveITeamPermission(state, channel.team_id, Permissions.MANAGE_TEAM),
+    );
+
     const canManageChannelAccessRules = useSelector((state: GlobalState) =>
         haveIChannelPermission(state, channel.team_id, channel.id, Permissions.MANAGE_CHANNEL_ACCESS_RULES),
     );
@@ -195,7 +200,7 @@ function ChannelSettingsModal({channelId, isOpen, onExited, focusOriginElement}:
     // as the Membership Policy tab.
     const shouldShowPermissionsPolicyTab = shouldShowAccessRulesTab && channelPermissionPoliciesEnabled;
 
-    const shouldShowArchiveTab = channel.name !== Constants.DEFAULT_CHANNEL &&
+    const shouldShowArchiveTab = (channel.name !== Constants.DEFAULT_CHANNEL || canArchiveTownSquare) &&
         ((channel.type === Constants.PRIVATE_CHANNEL && canArchivePrivateChannels) ||
         (channel.type === Constants.OPEN_CHANNEL && canArchivePublicChannels));
 

@@ -24,10 +24,11 @@ import LoadingScreen from 'components/loading_screen';
 import SystemPermissionGate from 'components/permissions_gates/system_permission_gate';
 import LogoutIcon from 'components/widgets/icons/fa_logout_icon';
 
-import headerImage from '../../images/header-logo.png';
 import Constants from 'utils/constants';
 
 import SelectTeamItem from './components/select_team_item';
+
+import headerImage from '../../images/header-logo.png';
 
 import './select_team.scss';
 
@@ -124,7 +125,7 @@ export default class SelectTeam extends React.PureComponent<Props, State> {
 
         const {data, error} = await this.props.actions.addUserToTeam(team.id, this.props.currentUserId);
         if (data && this.props.history !== undefined) {
-            this.props.history.push(`/${team.name}/channels/${Constants.DEFAULT_CHANNEL}`);
+            this.props.history.push(`/${team.name}`);
         } else if (error) {
             let errorMsg = error.message;
 

@@ -70,7 +70,7 @@ const defaultProps: Props = deepFreeze({
     },
     usersEmails: [],
     usersEmailsSearch: '',
-    townSquareDisplayName: '',
+    offTopicDisplayName: '',
     canInviteGuestsWithMagicLink: false,
     useGuestMagicLink: false,
     toggleGuestMagicLink: jest.fn(),

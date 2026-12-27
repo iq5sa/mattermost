@@ -257,7 +257,7 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
         const {data: team, error} = await dispatch(addUserToTeamFromInvite(token, inviteId));
 
         if (team) {
-            history.push('/' + team.name + `/channels/${Constants.DEFAULT_CHANNEL}`);
+            history.push(`/${team.name}`);
         } else if (error) {
             handleInvalidInvite(error);
         }

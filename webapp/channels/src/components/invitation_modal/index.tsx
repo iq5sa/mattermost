@@ -54,7 +54,7 @@ export function mapStateToProps(state: GlobalState, props: OwnProps) {
     const license = getLicense(state);
     const channels = getChannelsInCurrentTeam(state);
     const channelsByName = getChannelsNameMapInCurrentTeam(state);
-    const townSquareDisplayName = channelsByName[Constants.DEFAULT_CHANNEL]?.display_name || Constants.DEFAULT_CHANNEL_UI_NAME;
+    const offTopicDisplayName = channelsByName[Constants.OFFTOPIC_CHANNEL]?.display_name || Constants.OFFTOPIC_CHANNEL_UI_NAME;
 
     const currentTeamId = getCurrentTeamId(state);
     const currentTeam = currentTeamId === '' && props.channelToInvite ? getTeam(state, props.channelToInvite.team_id) : getCurrentTeam(state);
@@ -93,7 +93,7 @@ export function mapStateToProps(state: GlobalState, props: OwnProps) {
         isCloud,
         isAdmin: isAdmin(getCurrentUser(state).roles),
         currentChannel,
-        townSquareDisplayName,
+        offTopicDisplayName,
         canInviteGuestsWithMagicLink,
     };
 }

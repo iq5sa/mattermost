@@ -81,7 +81,7 @@ export type Props = InviteState & {
     footerClass: string;
     canInviteGuests: boolean;
     canAddUsers: boolean;
-    townSquareDisplayName: string;
+    offTopicDisplayName: string;
     channelToInvite?: Channel;
     onPaste?: (e: ClipboardEvent) => void;
     useGuestMagicLink: boolean;
@@ -361,7 +361,7 @@ export default function InviteView(props: Props) {
                         inviteChannels={props.inviteChannels}
                         channelsLoader={props.channelsLoader}
                         currentChannel={props.currentChannel}
-                        townSquareDisplayName={props.townSquareDisplayName}
+                        offTopicDisplayName={props.offTopicDisplayName}
                         titleClass='InviteView__sectionTitle'
                         channelToInvite={props.channelToInvite}
                         inviteType={props.inviteType}

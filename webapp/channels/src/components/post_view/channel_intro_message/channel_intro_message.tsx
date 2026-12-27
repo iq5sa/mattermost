@@ -390,7 +390,7 @@ function createOffTopicIntroMessage(
             <p className='channel-intro__text'>
                 <FormattedMessage
                     id='intro_messages.offTopic'
-                    defaultMessage='This is the start of {display_name}, a channel for non-work-related conversations.'
+                    defaultMessage='This is the start of {display_name}, a channel for announcements to everyone on the team.'
                     values={{
                         display_name: channel.display_name,
                     }}

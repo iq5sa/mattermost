@@ -9,7 +9,6 @@ import type {Dispatch} from 'redux';
 import {getConfig, getEnvironmentConfig, patchConfig} from 'mattermost-redux/actions/admin';
 import {loadRolesIfNeeded, editRole} from 'mattermost-redux/actions/roles';
 import {selectTeam} from 'mattermost-redux/actions/teams';
-import {General} from 'mattermost-redux/constants';
 import * as Selectors from 'mattermost-redux/selectors/entities/admin';
 import {getConfig as getGeneralConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
 import {getRoles} from 'mattermost-redux/selectors/entities/roles';
@@ -33,7 +32,7 @@ function mapStateToProps(state: GlobalState) {
     const adminDefinition = getAdminDefinition(state);
     const teamId = LocalStorageStore.getPreviousTeamId(getCurrentUserId(state));
     const team = getTeam(state, teamId || '');
-    const unauthorizedRoute = team ? `/${team.name}/channels/${General.DEFAULT_CHANNEL}` : '/';
+    const unauthorizedRoute = team ? `/${team.name}` : '/';
     const consoleAccess = getConsoleAccess(state);
 
     return {

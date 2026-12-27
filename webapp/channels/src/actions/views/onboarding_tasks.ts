@@ -10,7 +10,7 @@ import LocalStorageStore from 'stores/local_storage_store';
 import InvitationModal from 'components/invitation_modal';
 
 import {getHistory} from 'utils/browser_history';
-import {ActionTypes, Constants, ModalIdentifiers} from 'utils/constants';
+import {ActionTypes, ModalIdentifiers} from 'utils/constants';
 
 import type {ActionFunc, ActionFuncAsync} from 'types/store';
 
@@ -29,9 +29,8 @@ export function switchToChannels(): ActionFuncAsync<boolean> {
         }
 
         const channel = await getTeamRedirectChannelIfIsAccesible(user, team);
-        const channelName = channel?.name || Constants.DEFAULT_CHANNEL;
 
-        getHistory().push(`/${team.name}/channels/${channelName}`);
+        getHistory().push(channel ? `/${team.name}/channels/${channel.name}` : `/${team.name}`);
         return {data: true};
     };
 }

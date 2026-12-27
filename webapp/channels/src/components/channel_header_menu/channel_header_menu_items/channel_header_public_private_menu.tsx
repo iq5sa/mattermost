@@ -4,11 +4,13 @@
 import type {ReactNode} from 'react';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
+import {useSelector} from 'react-redux';
 
 import type {Channel} from '@mattermost/types/channels';
 import type {UserProfile} from '@mattermost/types/users';
 
 import {Permissions} from 'mattermost-redux/constants';
+import {haveITeamPermission} from 'mattermost-redux/selectors/entities/roles';
 import {isGuest} from 'mattermost-redux/utils/user_utils';
 
 import ChannelMoveToSubMenu from 'components/channel_move_to_sub_menu';
@@ -16,6 +18,8 @@ import * as Menu from 'components/menu';
 import ChannelPermissionGate from 'components/permissions_gates/channel_permission_gate';
 
 import {Constants} from 'utils/constants';
+
+import type {GlobalState} from 'types/store';
 
 import MenuItemArchiveChannel from '../menu_items/archive_channel';
 import MenuItemAutotranslation from '../menu_items/autotranslation';
@@ -55,6 +59,9 @@ const ChannelHeaderPublicMenu = ({channel, user, isMuted, isDefault, isMobile, i
     const channelMembersPermission = isPrivate ? Permissions.MANAGE_PRIVATE_CHANNEL_MEMBERS : Permissions.MANAGE_PUBLIC_CHANNEL_MEMBERS;
     const channelDeletePermission = isPrivate ? Permissions.DELETE_PRIVATE_CHANNEL : Permissions.DELETE_PUBLIC_CHANNEL;
     const channelUnarchivePermission = Permissions.MANAGE_TEAM;
+
+    // Town Square holds the whole team, so archiving it additionally requires being able to manage the team
+    const canManageTeam = useSelector((state: GlobalState) => haveITeamPermission(state, channel.team_id, Permissions.MANAGE_TEAM));
 
     return (
         <>
@@ -178,7 +185,7 @@ const ChannelHeaderPublicMenu = ({channel, user, isMuted, isDefault, isMobile, i
                 <MenuItemCloseChannel/>
             )}
 
-            {!isArchived && !isDefault && (
+            {!isArchived && (!isDefault || canManageTeam) && (
                 <ChannelPermissionGate
                     channelId={channel.id}
                     teamId={channel.team_id}
@@ -190,7 +197,7 @@ const ChannelHeaderPublicMenu = ({channel, user, isMuted, isDefault, isMobile, i
                 </ChannelPermissionGate>
             )}
 
-            {isArchived && !isDefault && (
+            {isArchived && (
                 <ChannelPermissionGate
                     channelId={channel.id}
                     teamId={channel.team_id}

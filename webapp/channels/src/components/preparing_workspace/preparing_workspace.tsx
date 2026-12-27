@@ -247,7 +247,7 @@ const PreparingWorkspace = ({
 
         const goToChannels = () => {
             dispatch({type: GeneralTypes.SHOW_LAUNCHING_WORKSPACE, open: true});
-            history.push(`/${team.name}/channels/${Constants.DEFAULT_CHANNEL}`);
+            history.push(`/${team.name}`);
         };
 
         const sendFormEnd = Date.now();

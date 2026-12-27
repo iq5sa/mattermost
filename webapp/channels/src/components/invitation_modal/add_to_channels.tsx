@@ -48,7 +48,7 @@ export type Props = {
     channelsLoader: (value: string, callback?: (channels: Channel[]) => void) => Promise<Channel[]>;
     currentChannel?: Channel;
     titleClass?: string;
-    townSquareDisplayName: string;
+    offTopicDisplayName: string;
 
     inviteType: InviteType;
 
@@ -69,7 +69,7 @@ export default function AddToChannels(props: Props) {
 
     const {formatMessage} = useIntl();
 
-    let placeholderChannelName = props.townSquareDisplayName;
+    let placeholderChannelName = props.offTopicDisplayName;
 
     // If the user is in a public or private channel whose membership is not
     // gated by an ABAC policy, use this channel name as a placeholder.

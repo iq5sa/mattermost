@@ -289,8 +289,8 @@ describe('components/post_view/ChannelIntroMessages', () => {
                     {...props}
                 />, initialState,
             );
-            screen.getByText('This is the start of off-topic, a channel for non-work-related conversations.');
-            expect(screen.getByText('This is the start of off-topic, a channel for non-work-related conversations.')).toHaveClass('channel-intro__text');
+            screen.getByText('This is the start of off-topic, a channel for announcements to everyone on the team.');
+            expect(screen.getByText('This is the start of off-topic, a channel for announcements to everyone on the team.')).toHaveClass('channel-intro__text');
         });
     });
 

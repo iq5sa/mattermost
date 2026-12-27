@@ -10,7 +10,7 @@ import type {Channel} from '@mattermost/types/channels';
 
 import {IntegrationTypes} from 'mattermost-redux/action_types';
 import {Client4} from 'mattermost-redux/client';
-import {getChannelByTeamIdAndChannelName} from 'mattermost-redux/selectors/entities/channels';
+import {getChannelByTeamIdAndChannelName, getRedirectChannelNameForTeam} from 'mattermost-redux/selectors/entities/channels';
 import {getTeamByName} from 'mattermost-redux/selectors/entities/teams';
 import {generateId} from 'mattermost-redux/utils/helpers';
 
@@ -35,10 +35,11 @@ const PlaybookRunner = () => {
 
     const lastViewedChannelName = useSelector((state: GlobalState) => getLastViewedChannelNameByTeamName(state, teamName));
     const lastViewedChannel = useSelector((state: GlobalState) => getChannelByTeamIdAndChannelName(state, team?.id || '', lastViewedChannelName));
+    const redirectChannelName = useSelector((state: GlobalState) => getRedirectChannelNameForTeam(state, team?.id || ''));
 
     useEffect(() => {
         const switchToChannelAndStartRun = async () => {
-            const channelToSwitchTo = lastViewedChannel ?? await Client4.getChannelByName(team?.id || '', 'town-square');
+            const channelToSwitchTo = lastViewedChannel ?? await Client4.getChannelByName(team?.id || '', redirectChannelName);
 
             dispatch(switchToChannel(channelToSwitchTo));
             dispatch(startPlaybookRunById(channelToSwitchTo, team?.id || '', playbookId));

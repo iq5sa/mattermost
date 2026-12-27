@@ -38,7 +38,7 @@
             &:focus {
                 padding: 8px;
                 border: 2px solid var(--sidebar-text-active-border);
-                margin-left: -10px;
+                margin-inline-start: -10px;
             }
 
             svg {
@@ -58,11 +58,22 @@
         top: unset;
         bottom: -8px;
         width: auto;
-        padding: 0 0 0 40px;
+        padding: 0;
         background: none;
+        inset-inline: 0 auto;
+        padding-inline-start: 40px;
 
         a {
             @include mixins.link;
+        }
+
+        .fa {
+            margin-right: 0;
+            margin-inline-end: 4px;
+        }
+
+        [dir='rtl'] & .fa {
+            transform: scaleX(-1);
         }
     }
 
@@ -95,7 +106,8 @@
         }
 
         .header-back-button {
-            padding: 0 0 0 24px;
+            padding: 0;
+            padding-inline-start: 24px;
         }
     }
 }

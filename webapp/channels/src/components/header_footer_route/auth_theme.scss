@@ -1,0 +1,98 @@
+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// See LICENSE.txt for license information.
+
+// Look shared by the login and signup pages. It is scoped to those routes so it
+// does not override a user's selected Mattermost theme after they sign in.
+.header-footer-route:has(.login-body, .signup-body) {
+    --button-bg: #2563eb;
+    --button-bg-rgb: 37, 99, 235;
+    --center-channel-bg: #182235;
+    --center-channel-bg-rgb: 24, 34, 53;
+    --center-channel-color: #f8fafc;
+    --center-channel-color-rgb: 248, 250, 252;
+    --link-color: #8ab4ff;
+    --link-color-rgb: 138, 180, 255;
+    --sidebar-text-active-border: #8ab4ff;
+    --title-color-indigo-500: #f8fafc;
+
+    // Alert banners read the system palette, which is dark-on-light by default
+    --sys-center-channel-color: var(--center-channel-color);
+    --sys-center-channel-color-rgb: var(--center-channel-color-rgb);
+
+    // Keeps native controls and browser autofill consistent with the dark palette
+    color-scheme: dark;
+
+    .header-footer-route-container {
+        background-color: #0b1120;
+        background-image:
+            radial-gradient(circle at 15% 15%, rgba(79, 140, 255, 0.18), transparent 34%),
+            radial-gradient(circle at 85% 80%, rgba(45, 212, 191, 0.1), transparent 32%),
+            linear-gradient(135deg, #0b1120, #111b30);
+    }
+
+    .Input_container {
+        .Input_fieldset {
+            border-color: rgba(var(--center-channel-color-rgb), 0.24);
+            border-radius: 8px;
+            transition: border-color 150ms ease, box-shadow 150ms ease;
+
+            &:hover {
+                border-color: rgba(var(--center-channel-color-rgb), 0.48);
+            }
+
+            &:focus-within:not(.Input_fieldset___error) {
+                border-color: var(--link-color);
+                box-shadow: inset 0 0 0 1px var(--link-color);
+
+                .Input_legend {
+                    color: var(--link-color);
+                }
+            }
+
+            &.Input_fieldset___error {
+                border-color: var(--error-text);
+            }
+        }
+
+        .Input_legend {
+            font-size: 12px;
+        }
+    }
+
+    .check-input {
+        margin: 20px 0 0;
+
+        input {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            margin: 2px 0 0;
+            accent-color: var(--link-color);
+        }
+
+        a {
+            color: var(--link-color);
+            font-weight: 600;
+        }
+    }
+
+    .external-login-button {
+        border-radius: 8px;
+    }
+
+    &[dir='rtl'] {
+        // Negative tracking and tight leading break up joined Arabic script
+        .login-body-content h1,
+        .signup-body-content h1 {
+            letter-spacing: 0;
+            line-height: 1.4;
+        }
+
+        // Keep fields aligned with the page while emails, usernames and other
+        // Latin values still read left-to-right
+        .Input_container .Input {
+            text-align: right;
+            unicode-bidi: plaintext;
+        }
+    }
+}

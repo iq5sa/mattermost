@@ -3,29 +3,6 @@
 
 @use 'utils/mixins';
 
-// Scope the dark palette to the unauthenticated login route so it does not
-// override a user's selected Mattermost theme after they sign in.
-.header-footer-route:has(.login-body) {
-    --button-bg: #4f8cff;
-    --button-bg-rgb: 79, 140, 255;
-    --center-channel-bg: #182235;
-    --center-channel-bg-rgb: 24, 34, 53;
-    --center-channel-color: #f8fafc;
-    --center-channel-color-rgb: 248, 250, 252;
-    --link-color: #8ab4ff;
-    --link-color-rgb: 138, 180, 255;
-    --sidebar-text-active-border: #8ab4ff;
-    --title-color-indigo-500: #f8fafc;
-
-    .header-footer-route-container {
-        background-color: #0b1120;
-        background-image:
-            radial-gradient(circle at 15% 15%, rgba(79, 140, 255, 0.18), transparent 34%),
-            radial-gradient(circle at 85% 80%, rgba(45, 212, 191, 0.1), transparent 32%),
-            linear-gradient(135deg, #0b1120, #111b30);
-    }
-}
-
 .login-body {
     display: flex;
     width: 100%;
@@ -34,7 +11,6 @@
     flex-direction: column;
     padding: 32px 40px 48px;
     margin: auto;
-    background: radial-gradient(ellipse at 18% 18%, rgba(255, 255, 255, 0.06), transparent 55%);
 
     .login-body-action {
         display: flex;
@@ -72,13 +48,13 @@
             align-self: center;
 
             .login-body-message-title {
-                padding-right: 24px;
                 color: var(--title-color-indigo-500);
                 font-family: Metropolis;
-                font-size: 68px;
+                font-size: 52px;
                 font-weight: 600;
                 letter-spacing: -0.025em;
-                line-height: 1.08;
+                line-height: 1.15;
+                padding-inline-end: 24px;
             }
 
             .login-body-message-svg {
@@ -102,7 +78,7 @@
 
                     .login-body-message-subtitle,
                     .login-body-custom-branding-markdown {
-                        text-align: left;
+                        text-align: start;
                     }
                 }
 
@@ -124,7 +100,7 @@
             box-sizing: border-box;
             border: 1px solid rgba(var(--center-channel-color-rgb), 0.12);
             border-radius: 16px;
-            background-color: rgba(var(--center-channel-bg-rgb), 0.92);
+            background-color: var(--center-channel-bg);
             box-shadow: 0 20px 56px rgba(0, 0, 0, 0.35);
             transition: box-shadow 150ms ease, border-color 150ms ease;
 
@@ -148,10 +124,10 @@
                 .login-body-card-title {
                     color: var(--center-channel-color);
                     font-family: 'Metropolis';
-                    font-size: 22px;
+                    font-size: 24px;
                     font-style: normal;
                     font-weight: 600;
-                    line-height: 28px;
+                    line-height: 32px;
                 }
 
                 .login-body-custom-branding-markdown,
@@ -198,7 +174,8 @@
                         @include mixins.button-large;
 
                         width: 100%;
-                        margin-top: 30px;
+                        border-radius: 8px;
+                        margin-top: 24px;
                     }
                 }
 
@@ -275,7 +252,7 @@
         }
 
         .login-body-message .login-body-message-title {
-            padding-right: 48px;
+            padding-inline-end: 48px;
         }
     }
 }
@@ -284,27 +261,24 @@
     .login-body {
         padding: 24px 32px 40px;
 
-        .login-body-alternate-link {
-            padding-right: 24px;
-        }
-
         .login-body-content {
             flex-direction: column;
-            gap: 0;
+            gap: 32px;
 
             .login-body-message,
             .login-body-card {
-                width: 640px;
+                width: 560px;
+                max-width: 100%;
             }
 
             .login-body-message {
                 align-self: center;
-                padding: 24px;
+                padding: 0;
 
                 .login-body-message-title {
-                    padding-right: 80px;
-                    font-size: 64px;
-                    line-height: 76px;
+                    font-size: 40px;
+                    line-height: 1.2;
+                    padding-inline-end: 0;
                 }
 
                 .login-body-message-subtitle {
@@ -321,13 +295,8 @@
             }
 
             .login-body-card {
-                border: none;
-                margin: 0;
-                background-color: unset;
-                box-shadow: none;
-
                 .login-body-card-content {
-                    padding: 16px 24px;
+                    padding: 32px;
 
                     .login-body-card-title {
                         display: none;
@@ -366,7 +335,7 @@
                         .login-body-message-subtitle {
                             display: block;
                             margin: 0 0 32px;
-                            text-align: left;
+                            text-align: start;
                         }
                     }
                 }
@@ -382,20 +351,17 @@
 
         .login-body-content {
             min-width: 0;
+            gap: 24px;
 
             .login-body-card {
                 width: 100%;
             }
 
             .login-body-message {
-                width: auto;
-                align-self: flex-start;
-                padding: 24px;
+                width: 100%;
 
                 .login-body-message-title {
-                    padding-right: 0;
-                    font-size: 45px;
-                    line-height: 1.15;
+                    font-size: 32px;
                 }
             }
         }

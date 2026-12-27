@@ -167,7 +167,7 @@ function SharedChannelsAddModal({
                         <FormattedMessage
                             id='admin.secure_connections.shared_channels.add.input_placeholder'
                             defaultMessage='e.g. {channel_name}'
-                            values={{channel_name: Constants.DEFAULT_CHANNEL_UI_NAME}}
+                            values={{channel_name: Constants.OFFTOPIC_CHANNEL_UI_NAME}}
                         />
                     }
                     ariaLabel={formatMessage({

@@ -44,7 +44,7 @@ const defaultProps: Props = deepFreeze({
     canInviteGuests: true,
     canInviteGuestsWithMagicLink: false,
     intl: {} as IntlShape,
-    townSquareDisplayName: '',
+    offTopicDisplayName: '',
     onExited: jest.fn(),
     roleForTrackFlow: {started_by_role: General.SYSTEM_USER_ROLE},
     focusOriginElement: 'elementId',

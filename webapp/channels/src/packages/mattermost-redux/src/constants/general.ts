@@ -51,6 +51,7 @@ export default {
     RESTRICT_DIRECT_MESSAGE_TEAM: 'team',
     SWITCH_TO_DEFAULT_CHANNEL: 'switch_to_default_channel',
     DEFAULT_CHANNEL: 'town-square',
+    OFFTOPIC_CHANNEL: 'off-topic',
     DM_CHANNEL: 'D' as const,
     OPEN_CHANNEL: 'O' as const,
     PRIVATE_CHANNEL: 'P' as const,

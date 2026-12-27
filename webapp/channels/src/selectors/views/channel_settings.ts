@@ -3,7 +3,7 @@
 
 import {Permissions} from 'mattermost-redux/constants';
 import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {haveIChannelPermission, haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
+import {haveIChannelPermission, haveISystemPermission, haveITeamPermission} from 'mattermost-redux/selectors/entities/roles';
 
 import {getChannelSettingsTabs} from 'selectors/plugins';
 
@@ -79,7 +79,8 @@ export function canAccessChannelSettings(state: GlobalState, channelId: string):
     // Archive tab permissions
     const archivePermission = isPrivate ? Permissions.DELETE_PRIVATE_CHANNEL : Permissions.DELETE_PUBLIC_CHANNEL;
 
-    const hasArchivePermission = !isDefaultChannel && haveIChannelPermission(
+    const canArchiveChannel = !isDefaultChannel || haveITeamPermission(state, teamId, Permissions.MANAGE_TEAM);
+    const hasArchivePermission = canArchiveChannel && haveIChannelPermission(
         state,
         teamId,
         channelId,

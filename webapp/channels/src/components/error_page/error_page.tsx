@@ -100,11 +100,8 @@ export default class ErrorPage extends React.PureComponent<Props> {
             backButton = (
                 <Link to={returnTo}>
                     <FormattedMessage
-                        id='error.channelNotFound.link'
-                        defaultMessage='Back to {defaultChannelName}'
-                        values={{
-                            defaultChannelName: Constants.DEFAULT_CHANNEL_UI_NAME,
-                        }}
+                        id='error.channelNotFound.guest_link'
+                        defaultMessage='Back'
                     />
                 </Link>
             );

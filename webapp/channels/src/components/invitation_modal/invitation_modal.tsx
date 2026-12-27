@@ -77,7 +77,7 @@ export type Props = {
     };
     currentTeam?: Team;
     currentChannel?: Channel;
-    townSquareDisplayName: string;
+    offTopicDisplayName: string;
     invitableChannels: Channel[];
     emailInvitationsEnabled: boolean;
     lockProfileFieldsForEmailUsers: LockProfileFieldsSetting;
@@ -511,7 +511,7 @@ export default class InvitationModal extends React.PureComponent<Props, State> {
                 onChannelsInputChange={this.onChannelsInputChange}
                 onChannelsChange={this.onChannelsChange}
                 currentChannel={this.props.currentChannel}
-                townSquareDisplayName={this.props.townSquareDisplayName}
+                offTopicDisplayName={this.props.offTopicDisplayName}
                 isAdmin={this.props.isAdmin}
                 usersLoader={this.usersLoader}
                 membershipPolicyEnforced={this.isTeamMembershipGoverned()}

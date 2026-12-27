@@ -217,26 +217,24 @@ const ChannelInfoRhs = ({
                                             id='channel_info_rhs.archived.title'
                                             defaultMessage='This channel is archived.'
                                         />
-                                        {channel.name !== Constants.DEFAULT_CHANNEL && (
-                                            <ChannelPermissionGate
-                                                channelId={channel.id}
-                                                teamId={channel.team_id}
-                                                permissions={[Permissions.MANAGE_TEAM]}
+                                        <ChannelPermissionGate
+                                            channelId={channel.id}
+                                            teamId={channel.team_id}
+                                            permissions={[Permissions.MANAGE_TEAM]}
+                                        >
+                                            <button
+                                                type='button'
+                                                className='sectionNoticeButton btn btn-link'
+                                                onClick={() => {
+                                                    openUnarchiveChannel();
+                                                }}
                                             >
-                                                <button
-                                                    type='button'
-                                                    className='sectionNoticeButton btn btn-link'
-                                                    onClick={() => {
-                                                        openUnarchiveChannel();
-                                                    }}
-                                                >
-                                                    <FormattedMessage
-                                                        id='channel_info_rhs.archived.unarchive'
-                                                        defaultMessage='Unarchive'
-                                                    />
-                                                </button>
-                                            </ChannelPermissionGate>
-                                        )}
+                                                <FormattedMessage
+                                                    id='channel_info_rhs.archived.unarchive'
+                                                    defaultMessage='Unarchive'
+                                                />
+                                            </button>
+                                        </ChannelPermissionGate>
                                     </h4>
                                 </div>
                             </ArchivedNotice>

@@ -46,7 +46,6 @@ import {
     getMySystemPermissions,
     haveIChannelPermission,
     haveICurrentChannelPermission,
-    haveITeamPermission,
 } from 'mattermost-redux/selectors/entities/roles';
 import {getCurrentTeamId, getMyTeams} from 'mattermost-redux/selectors/entities/teams';
 import {
@@ -1288,12 +1287,12 @@ export const getMyFirstChannelForTeams: (state: GlobalState) => RelationOneToOne
     getMyTeams,
     getCurrentUser,
     (allChannels: IDMappedObjects<Channel>, myChannelMemberships: RelationOneToOne<Channel, ChannelMembership>, myTeams: Team[], currentUser: UserProfile): RelationOneToOne<Team, Channel> => {
-        const locale = currentUser.locale || General.DEFAULT_LOCALE;
+        const locale = currentUser?.locale || General.DEFAULT_LOCALE;
         const result: RelationOneToOne<Team, Channel> = {};
 
         for (const team of myTeams) {
         // Get a sorted array of all channels in the team that the current user is a member of
-            const teamChannels = Object.values(allChannels).filter((channel: Channel) => channel && channel.team_id === team.id && Boolean(myChannelMemberships[channel.id])).sort(sortChannelsByDisplayName.bind(null, locale));
+            const teamChannels = Object.values(allChannels).filter((channel: Channel) => channel && channel.team_id === team.id && !channel.delete_at && Boolean(myChannelMemberships[channel.id])).sort(sortChannelsByDisplayName.bind(null, locale));
 
             if (teamChannels.length === 0) {
                 continue;
@@ -1311,22 +1310,22 @@ export const getRedirectChannelNameForCurrentTeam = (state: GlobalState): string
     return getRedirectChannelNameForTeam(state, currentTeamId);
 };
 
+// Returns the channel that a user lands on in a team when there's no better candidate. Town Square isn't guaranteed to
+// exist, so this prefers Off-Topic and then the first channel that the user is a member of.
 export const getRedirectChannelNameForTeam = (state: GlobalState, teamId: string): string => {
-    const defaultChannelForTeam = getDefaultChannelForTeams(state)[teamId];
-    const canIJoinPublicChannelsInTeam = haveITeamPermission(state,
-        teamId,
-        Permissions.JOIN_PUBLIC_CHANNELS,
-    );
     const myChannelMemberships = getMyChannelMemberships(state);
-    const iAmMemberOfTheTeamDefaultChannel = Boolean(defaultChannelForTeam && myChannelMemberships[defaultChannelForTeam.id]);
+    const amMemberOfOffTopic = Object.values(getAllChannels(state)).some((channel) => (
+        channel?.team_id === teamId &&
+        channel.name === General.OFFTOPIC_CHANNEL &&
+        !channel.delete_at &&
+        Boolean(myChannelMemberships[channel.id])
+    ));
 
-    if (iAmMemberOfTheTeamDefaultChannel || canIJoinPublicChannelsInTeam) {
-        return General.DEFAULT_CHANNEL;
+    if (amMemberOfOffTopic) {
+        return General.OFFTOPIC_CHANNEL;
     }
 
-    const myFirstChannelForTeam = getMyFirstChannelForTeams(state)[teamId];
-
-    return (myFirstChannelForTeam && myFirstChannelForTeam.name) || General.DEFAULT_CHANNEL;
+    return getMyFirstChannelForTeams(state)[teamId]?.name || General.OFFTOPIC_CHANNEL;
 };
 
 // isManually unread looks into state if the provided channelId is marked as unread by the user.

@@ -74,11 +74,17 @@ export function goToLastViewedChannel(): ActionFuncAsync {
 
         let channelToSwitchTo = getChannelByName(channels, getLastViewedChannelName(state));
 
-        if (currentChannel?.id === channelToSwitchTo!.id) {
+        if (!channelToSwitchTo || currentChannel?.id === channelToSwitchTo.id) {
             channelToSwitchTo = getChannelByName(channels, getRedirectChannelNameForTeam(state, getCurrentTeamId(state)));
         }
 
-        const result = await dispatch(switchToChannel(channelToSwitchTo!));
+        if (!channelToSwitchTo) {
+            // The user has no other channel in this team, so let the team route decide where to go
+            getHistory().push(getCurrentRelativeTeamUrl(state));
+            return {data: true};
+        }
+
+        const result = await dispatch(switchToChannel(channelToSwitchTo));
         if (isChannelPopoutWindow()) {
             window.close();
         }
