@@ -29,7 +29,11 @@ body {
     line-height: 33px;
 
     .fa {
-        margin-right: 4px;
+        margin-inline-end: 4px;
+    }
+
+    [dir='rtl'] & .fa {
+        transform: scaleX(-1);
     }
 }
 
@@ -250,6 +254,7 @@ body {
 
     .form-control {
         height: functions.em(38px);
+        text-align: start;
     }
 
     .or__container {
@@ -295,9 +300,9 @@ body {
             &::before {
                 @extend %font-awesome;
 
-                margin-right: 4px;
                 color: #aaa;
                 content: '\f071';
+                margin-inline-end: 4px;
             }
         }
     }

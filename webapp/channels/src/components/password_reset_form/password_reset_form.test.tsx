@@ -2,6 +2,7 @@
 // See LICENSE.txt for license information.
 
 import React from 'react';
+import {createIntl} from 'react-intl';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 
@@ -21,6 +22,20 @@ describe('components/PasswordResetForm', () => {
     it('should match snapshot', () => {
         const {container} = renderWithContext(<PasswordResetForm {...baseProps}/>);
         expect(container).toMatchSnapshot();
+    });
+
+    it.each([
+        ['ar', 'rtl'],
+        ['en', 'ltr'],
+    ])('should lay out the page for locale %s as %s', (locale, dir) => {
+        const intl = createIntl({locale, defaultLocale: locale, messages: {}});
+        const useIntlSpy = jest.spyOn(jest.requireMock('react-intl'), 'useIntl').mockReturnValue(intl);
+
+        renderWithContext(<PasswordResetForm {...baseProps}/>);
+
+        expect(screen.getByPlaceholderText('Password').closest('[dir]')).toHaveAttribute('dir', dir);
+
+        useIntlSpy.mockRestore();
     });
 
     it('should call the resetUserPassword() action on submit', async () => {

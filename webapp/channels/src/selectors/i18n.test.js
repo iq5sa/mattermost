@@ -25,26 +25,63 @@ describe('selectors/i18n', () => {
             expect(getCurrentLocale(state)).toEqual('fr');
         });
 
-        test('uses Arabic as the default locale on the login page', () => {
-            const state = {
+        describe('login, signup, and password reset pages', () => {
+            const makeState = (config, users = {currentUserId: '', profiles: {}}) => ({
                 entities: {
-                    general: {
-                        config: {
-                            DefaultClientLocale: 'ar',
-                        },
-                    },
-                    users: {
-                        currentUserId: '',
-                        profiles: {},
-                    },
+                    general: {config},
+                    users,
                 },
-            };
+            });
 
-            window.history.replaceState({}, '', 'http://localhost:8065/login');
+            afterEach(() => {
+                window.basename = '';
+                window.history.replaceState({}, '', 'http://localhost:8065/');
+            });
 
-            expect(getCurrentLocale(state)).toEqual('ar');
+            test.each([
+                '/login',
+                '/login/desktop',
+                '/signup_user_complete',
+                '/signup_user_complete/',
+                '/reset_password',
+                '/reset_password_complete',
+            ])('defaults to Arabic on %s regardless of DefaultClientLocale', (path) => {
+                window.history.replaceState({}, '', path);
 
-            window.history.replaceState({}, '', 'http://localhost:8065/');
+                expect(getCurrentLocale(makeState({DefaultClientLocale: 'en'}))).toEqual('ar');
+            });
+
+            test('defaults to Arabic when the server is hosted on a subpath', () => {
+                window.basename = '/subpath';
+                window.history.replaceState({}, '', '/subpath/login');
+
+                expect(getCurrentLocale(makeState({DefaultClientLocale: 'en'}))).toEqual('ar');
+            });
+
+            test('does not affect other pages', () => {
+                window.history.replaceState({}, '', '/login_other');
+
+                expect(getCurrentLocale(makeState({DefaultClientLocale: 'en'}))).toEqual('en');
+            });
+
+            test('prefers the locale from the query parameter', () => {
+                window.history.replaceState({}, '', '/login?locale=ko');
+
+                expect(getCurrentLocale(makeState({DefaultClientLocale: 'en'}))).toEqual('ko');
+            });
+
+            test('prefers the locale of a logged in user', () => {
+                window.history.replaceState({}, '', '/login');
+
+                const users = {currentUserId: 'abcd', profiles: {abcd: {locale: 'de'}}};
+                expect(getCurrentLocale(makeState({DefaultClientLocale: 'en'}, users))).toEqual('de');
+            });
+
+            test('uses DefaultClientLocale when Arabic is not an available locale', () => {
+                window.history.replaceState({}, '', '/login');
+
+                expect(getCurrentLocale(makeState({DefaultClientLocale: 'en', AvailableLocales: 'en,fr'}))).toEqual('en');
+            });
         });
 
         test('logged in', () => {

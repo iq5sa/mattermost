@@ -13,6 +13,8 @@ import {isEmail} from 'mattermost-redux/utils/helpers';
 import BackButton from 'components/common/back_button';
 import Input from 'components/widgets/inputs/input/input';
 
+import {isRTLLocale} from 'i18n/i18n';
+
 export interface Props {
     intl: IntlShape;
     siteName?: string;
@@ -115,7 +117,7 @@ export class PasswordResetSendLink extends React.PureComponent<Props, State> {
         }
 
         return (
-            <div>
+            <div dir={isRTLLocale(this.props.intl.locale) ? 'rtl' : 'ltr'}>
                 <BackButton/>
                 <div className='col-sm-12'>
                     <div className='signup-team__container'>

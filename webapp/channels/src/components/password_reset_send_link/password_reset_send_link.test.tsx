@@ -15,6 +15,34 @@ describe('components/PasswordResetSendLink', () => {
         },
     };
 
+    it.each([
+        ['ar', 'rtl'],
+        ['en', 'ltr'],
+    ])('should lay out the page for locale %s as %s', (locale, dir) => {
+        renderWithContext(
+            <MemoryRouter>
+                <PasswordResetSendLink {...baseProps}/>
+            </MemoryRouter>,
+            {},
+            {
+                locale,
+                intlMessages: {
+                    'generic_icons.back': 'Back Icon',
+                    'password_form.pageTitle': 'Title',
+                    'password_send.description': 'Description',
+                    'password_send.email': 'Email',
+                    'password_send.email.placeholder': 'Email',
+                    'password_send.reset': 'Reset',
+                    'password_send.title': 'Title',
+                    'web.header.back': 'Back',
+                },
+            },
+        );
+
+        expect(screen.getByRole('heading').closest('[dir]')).toHaveAttribute('dir', dir);
+        expect(screen.getByTestId('back_button').closest('[dir]')).toHaveAttribute('dir', dir);
+    });
+
     it('should calls sendPasswordResetEmail() action on submit', async () => {
         const props = {...baseProps};
 

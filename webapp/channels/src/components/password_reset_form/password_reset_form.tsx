@@ -10,6 +10,7 @@ import {Button} from '@mattermost/shared/components/button';
 
 import type {ActionResult} from 'mattermost-redux/types/actions';
 
+import {isRTLLocale} from 'i18n/i18n';
 import Constants from 'utils/constants';
 
 export interface Props {
@@ -66,7 +67,10 @@ const PasswordResetForm = ({location, siteName, actions}: Props) => {
     ) : null;
 
     return (
-        <div className='col-sm-12'>
+        <div
+            className='col-sm-12'
+            dir={isRTLLocale(intl.locale) ? 'rtl' : 'ltr'}
+        >
             <div className='signup-team__container'>
                 <FormattedMessage
                     id='password_form.title'
