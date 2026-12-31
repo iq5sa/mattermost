@@ -18,7 +18,7 @@ del .group-mention-link:focus {
     padding-bottom: 2px;
     border-radius: 3px;
     background: variables.$primary-color;
-    color: variables.$white;
+    color: var(--button-color);
 }
 
 .mention-link {

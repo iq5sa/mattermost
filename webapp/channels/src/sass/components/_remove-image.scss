@@ -13,9 +13,9 @@
     height: 128px;
     align-items: center;
     justify-content: center;
-    border: 1px solid functions.alpha-color(variables.$black, 0.15);
+    border: 1px solid rgba(var(--center-channel-color-rgb), 0.15);
     border-radius: 4px;
-    background: variables.$white;
+    background: var(--surface-bg);
 
     img {
         max-width: 100%;

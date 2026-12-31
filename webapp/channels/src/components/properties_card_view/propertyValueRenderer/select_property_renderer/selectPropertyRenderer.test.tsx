@@ -42,7 +42,7 @@ describe('SelectPropertyRenderer', () => {
 
         // Component applies inline styles via style prop
         expect(element).toHaveStyle({
-            backgroundColor: 'var(--sidebar-text-active-border)',
+            backgroundColor: 'rgb(var(--semantic-color-info))',
             color: '#FFF',
         });
     });
@@ -61,7 +61,7 @@ describe('SelectPropertyRenderer', () => {
         const element = screen.getByTestId('select-property');
         expect(element).toHaveTextContent('option2');
         expect(element).toHaveStyle({
-            backgroundColor: 'rgba(var(--sidebar-text-active-border-rgb), 0.92)',
+            backgroundColor: 'rgba(var(--semantic-color-info), 0.92)',
             color: '#FFF',
         });
     });

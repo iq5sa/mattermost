@@ -193,7 +193,7 @@
 
     .more-channel-table {
         width: 100%;
-        border: 1px solid #dbdbdc;
+        border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
 
         td {
             padding: 7px;

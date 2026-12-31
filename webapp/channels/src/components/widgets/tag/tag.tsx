@@ -85,22 +85,22 @@ const TagWrapper = styled.div<TagWrapperProps>`
 
     &.Tag--info {
         background: rgba(var(--semantic-color-info), 1);
-        color: rgb(255, 255, 255);
+        color: var(--semantic-color-contrast);
     }
 
     &.Tag--success {
         background: rgba(var(--semantic-color-success), 1);
-        color: rgb(255, 255, 255);
+        color: var(--semantic-color-contrast);
     }
 
     &.Tag--warning {
         background: rgba(var(--semantic-color-warning), 1);
-        color: rgb(255, 255, 255);
+        color: var(--semantic-color-contrast);
     }
 
     &.Tag--danger {
         background: rgba(var(--semantic-color-danger), 1);
-        color: rgb(255, 255, 255);
+        color: var(--semantic-color-contrast);
     }
 
     &.Tag--dangerDim {

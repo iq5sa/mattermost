@@ -12,11 +12,11 @@
         .modal-header {
             padding: 0;
             border: none;
-            background: #fff !important;
-            background-color: #fff !important;
+            background: var(--surface-bg) !important;
+            background-color: var(--surface-bg) !important;
 
             .modal-title {
-                color: #3f4350;
+                color: var(--center-channel-color);
                 font-size: 22px;
                 font-weight: semibold;
             }
@@ -31,7 +31,7 @@
         }
 
         .close {
-            color: rgba(#3f4350, 0.75) !important;
+            color: rgba(var(--center-channel-color-rgb), 0.75) !important;
         }
     }
 }

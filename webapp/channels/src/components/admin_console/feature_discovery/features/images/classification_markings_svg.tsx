@@ -151,7 +151,7 @@ const ClassificationMarkingsSVG = (props: SvgProps) => (
             y='25.3101'
             width='89.5575'
             height='151.858'
-            fill='#1C58D9'
+            fill='var(--button-bg)'
             fillOpacity='0.16'
         />
         <path
@@ -280,7 +280,7 @@ const ClassificationMarkingsSVG = (props: SvgProps) => (
         />
         <path
             d='M56.46 25.3098C56.46 23.1593 58.2033 21.416 60.3538 21.416H299.823C301.973 21.416 303.717 23.1593 303.717 25.3098V58.4072H56.46V25.3098Z'
-            fill='#28427B'
+            fill='var(--indigo-400)'
         />
         <path
             d='M97.3452 35.0444H145.229'

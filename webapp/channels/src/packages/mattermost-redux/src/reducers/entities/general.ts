@@ -117,6 +117,16 @@ function cwsAvailability(state: CWSAvailabilityState = 'pending', action: MMRedu
     }
 }
 
+// systemColorScheme isn't reset on logout because it describes the user's device rather than their account.
+function systemColorScheme(state: 'light' | 'dark' = 'light', action: MMReduxAction) {
+    switch (action.type) {
+    case GeneralTypes.SYSTEM_COLOR_SCHEME_CHANGED:
+        return action.data;
+    default:
+        return state;
+    }
+}
+
 export default combineReducers({
     config,
     license,
@@ -125,4 +135,5 @@ export default combineReducers({
     firstAdminVisitMarketplaceStatus,
     firstAdminCompleteSetup,
     cwsAvailability,
+    systemColorScheme,
 });

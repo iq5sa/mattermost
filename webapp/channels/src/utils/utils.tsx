@@ -30,6 +30,7 @@ import {getPost as getPostAction} from 'mattermost-redux/actions/posts';
 import {getTeamByName as getTeamByNameAction} from 'mattermost-redux/actions/teams';
 import {Client4} from 'mattermost-redux/client';
 import {Preferences} from 'mattermost-redux/constants';
+import {getThemeExtras} from 'mattermost-redux/constants/alkafeel_themes';
 import {
     getChannel,
     getChannelsNameMapInTeam,
@@ -431,6 +432,8 @@ export function applyTheme(theme: Theme) {
         changeCss('.app__body .post .post-collapse__show-more-button:hover', `background-color:${theme.linkColor}`);
     }
 
+    const extras = getThemeExtras(theme);
+
     if (!theme.codeTheme) {
         theme.codeTheme = Constants.DEFAULT_CODE_THEME;
     }
@@ -552,12 +555,30 @@ export function applyTheme(theme: Theme) {
             'button-color-04': changeOpacity(theme.buttonColor, 0.04),
             'error-text-08': changeOpacity(theme.errorTextColor, 0.08),
             'error-text-12': changeOpacity(theme.errorTextColor, 0.12),
+
+            // Colors which aren't part of the theme schema. Themes that don't define them fall back to one of their own
+            // colors or to the semantic colors that Mattermost shares between all of its themes.
+            'color-scheme': extras?.colorScheme ?? 'normal',
+            'surface-bg': extras?.surface ?? theme.centerChannelBg,
+            'surface-bg-rgb': toRgbValues(extras?.surface ?? theme.centerChannelBg),
+            'surface-elevated-bg': extras?.surfaceElevated ?? theme.centerChannelBg,
+            'surface-elevated-bg-rgb': toRgbValues(extras?.surfaceElevated ?? theme.centerChannelBg),
+            'center-channel-accent': extras?.centerChannelAccent ?? theme.sidebarTextActiveBorder,
+            'center-channel-accent-rgb': toRgbValues(extras?.centerChannelAccent ?? theme.sidebarTextActiveBorder),
+            'border-default': `solid 1px ${extras?.border ?? changeOpacity(theme.centerChannelColor, 0.12)}`,
+            'semantic-color-info': toRgbValues(extras?.info ?? '#5d89ea'),
+            'semantic-color-success': toRgbValues(extras?.success ?? '#3db887'),
+            'semantic-color-warning': toRgbValues(extras?.warning ?? '#cc8f00'),
+            'semantic-color-danger': toRgbValues(extras?.danger ?? '#d24b4e'),
+            'semantic-color-contrast': extras?.onSemantic ?? '#ffffff',
+            'warning-text': extras?.warning ?? '#cc8f00',
+            'away-indicator-dark': extras?.warning ?? '#c79e3f',
         },
     });
 }
 
 export function resetTheme() {
-    applyTheme(Preferences.THEMES.denim);
+    applyTheme(Preferences.THEMES.alkafeel);
 }
 
 function changeCss(className: string, classValue: string) {

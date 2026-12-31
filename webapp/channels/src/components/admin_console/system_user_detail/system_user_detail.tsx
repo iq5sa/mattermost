@@ -88,6 +88,9 @@ const CPAMultiSelect: React.FC<CPAMultiSelectProps> = ({
 
     return (
         <ReactSelect
+            className='react-select'
+            classNamePrefix='react-select'
+            classNames={{control: () => 'react-select-auto'}}
             isMulti={true}
             options={selectOptions}
             value={selectedOptions}

@@ -15,7 +15,7 @@
     border: none;
     border-radius: 4px;
     background: transparent;
-    color: rgba(var(--center-channel-color-rgb), 0.56);
+    color: rgba(var(--center-channel-color-rgb), 0.64);
     font-family: Open Sans;
     font-size: 12px;
     font-weight: 600;
@@ -28,7 +28,7 @@
 
     &[disabled] {
         background: rgba(var(--center-channel-color-rgb), 0.04);
-        color: rgba(var(--center-channel-color-rgb), 0.56);
+        color: rgba(var(--center-channel-color-rgb), 0.64);
     }
 
     &:hover:enabled {
@@ -53,7 +53,7 @@
     border-radius: 4px;
     background: rgba(var(--center-channel-color-rgb), 8%);
     background: color-mix(in sRGB, var(--center-channel-bg), var(--center-channel-color) 8%);
-    color: rgba(var(--center-channel-color-rgb), 0.56);
+    color: rgba(var(--center-channel-color-rgb), 0.64);
     font-family: Open Sans;
     font-size: 12px;
     font-weight: 600;
@@ -97,7 +97,7 @@
     border: none;
     border-radius: 4px;
     background: transparent;
-    color: rgba(var(--center-channel-color-rgb), 0.56);
+    color: rgba(var(--center-channel-color-rgb), 0.64);
     cursor: pointer;
     font-size: 12px;
     font-weight: 600;

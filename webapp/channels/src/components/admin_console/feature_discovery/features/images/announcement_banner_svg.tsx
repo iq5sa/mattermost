@@ -141,7 +141,7 @@ const AnnouncementBannerSVG = (props: SvgProps) => (
             y='13'
             width='46'
             height='78'
-            fill='#1C58D9'
+            fill='var(--button-bg)'
             fillOpacity='0.16'
         />
         <path
@@ -259,7 +259,7 @@ const AnnouncementBannerSVG = (props: SvgProps) => (
         />
         <path
             d='M29 13C29 11.8954 29.8954 11 31 11H154C155.105 11 156 11.8954 156 13V30H29V13Z'
-            fill='#28427B'
+            fill='var(--indigo-400)'
         />
         <path
             d='M50 18H74.5948'

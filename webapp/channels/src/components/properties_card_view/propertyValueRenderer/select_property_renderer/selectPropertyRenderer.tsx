@@ -36,12 +36,12 @@ function getOptionColors(colorName: string): {backgroundColor: string; color: st
     switch (colorName) {
     case 'light_blue':
         return {
-            backgroundColor: 'var(--sidebar-text-active-border)',
+            backgroundColor: 'rgb(var(--semantic-color-info))',
             color: '#FFF',
         };
     case 'dark_blue':
         return {
-            backgroundColor: 'rgba(var(--sidebar-text-active-border-rgb), 0.92)',
+            backgroundColor: 'rgba(var(--semantic-color-info), 0.92)',
             color: '#FFF',
         };
     case 'dark_red':

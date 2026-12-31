@@ -10,7 +10,7 @@
     padding: 5px;
     border: 1px solid variables.$border-gray;
     margin-top: 10px;
-    background-color: variables.$white;
+    background-color: var(--surface-bg);
 }
 
 .compliance-panel,

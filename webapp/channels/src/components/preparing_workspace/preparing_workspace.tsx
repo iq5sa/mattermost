@@ -118,7 +118,7 @@ const PreparingWorkspace = ({
         ...emptyForm,
     });
 
-    // Apply denim theme on mount, restore user theme on unmount
+    // Apply the light theme on mount, restore user theme on unmount
     useEffect(() => {
         resetTheme();
 

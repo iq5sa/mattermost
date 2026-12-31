@@ -68,11 +68,11 @@
                 }
 
                 &::-webkit-scrollbar-track {
-                    background: rgba(0, 0, 0, 0);
+                    background: rgba(var(--center-channel-color-rgb), 0);
                 }
 
                 &::-webkit-scrollbar-thumb {
-                    border: 8px rgba(0, 0, 0, 0) solid;
+                    border: 8px rgba(var(--center-channel-color-rgb), 0) solid;
                     border-radius: 9999px;
                     background: rgba(var(--center-channel-color-rgb), 0.24);
                     background-clip: padding-box;

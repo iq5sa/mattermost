@@ -9,8 +9,8 @@
     }
 
     &.info, &.hint {
-        border-color: rgba(var(--sidebar-text-active-border-rgb), 0.16);
-        background: rgba(var(--sidebar-text-active-border-rgb), 0.08);
+        border-color: rgba(var(--semantic-color-info), 0.16);
+        background: rgba(var(--semantic-color-info), 0.08);
 
         p {
             color: var(--center-channel-color);
@@ -77,7 +77,7 @@
     font-size: 24px;
 
     &.info, &.hint {
-        color: var(--sidebar-text-active-border);
+        color: rgb(var(--semantic-color-info));
     }
 
     &.success {

@@ -67,7 +67,7 @@
                     left: 3px;
                     width: 10px;
                     height: 2px;
-                    background-color: white;
+                    background-color: var(--surface-bg);
                     content: '';
                 }
             }
@@ -94,7 +94,7 @@
 
         .ChannelList__autoAddInfoIcon {
             margin-left: -6px;
-            color: rgba(var(--sys-center-channel-color-rgb), 0.56);
+            color: rgba(var(--sys-center-channel-color-rgb), 0.64);
             font-size: 16px;
 
             &:hover {
@@ -188,7 +188,7 @@
 
                 &:hover {
                     border-left: none;
-                    background-color: rgba(0, 0, 0, 0.05);
+                    background-color: rgba(var(--center-channel-color-rgb), 0.05);
                 }
             }
         }

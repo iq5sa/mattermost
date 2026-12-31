@@ -1,16 +1,14 @@
-@use "utils/variables";
-
 @use 'sass:color';
 
 // Based on https://codepen.io/aanjulena/pen/ZLZjzV
 // Colors
-$brand-primary: #2a9fd8;
-variables.$gray: #6b7381;
-$gray-light: color.adjust(variables.$gray, $lightness: 15%);
-$gray-lighter: color.adjust(variables.$gray, $lightness: 30%);
+$brand-primary: var(--button-bg);
+$toggle-gray: #6b7381;
+$gray-light: color.adjust($toggle-gray, $lightness: 15%);
+$gray-lighter: color.adjust($toggle-gray, $lightness: 30%);
 
 // Button Colors
-$btn-default-color: variables.$gray;
+$btn-default-color: $toggle-gray;
 $btn-default-bg: $gray-lighter;
 
 // Toggle Sizes

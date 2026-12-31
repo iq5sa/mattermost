@@ -3,10 +3,10 @@
 .edit-post-time-limit-button {
     height: 26px;
     padding: 0 8px;
-    border-color: #5b6672;
+    border-color: rgba(var(--center-channel-color-rgb), 0.16);
     border-radius: var(--radius-s);
     background: transparent;
-    color: #5b6672;
+    color: rgba(var(--center-channel-color-rgb), 0.64);
     transition: all 0.15s ease;
 
     i {
@@ -20,6 +20,6 @@
     &:hover {
         border-color: variables.$primary-color;
         background: variables.$primary-color;
-        color: variables.$white;
+        color: var(--button-color);
     }
 }

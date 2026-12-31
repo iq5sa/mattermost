@@ -63,7 +63,7 @@ const DataRetentionSVG = (props: SvgProps) => (
             width='94'
             height='40'
             rx='3.75'
-            fill='#1C58D9'
+            fill='var(--button-bg)'
             fillOpacity='0.12'
         />
         <rect
@@ -72,7 +72,7 @@ const DataRetentionSVG = (props: SvgProps) => (
             width='105'
             height='37'
             rx='3.75'
-            fill='#1C58D9'
+            fill='var(--button-bg)'
             fillOpacity='0.12'
         />
         <rect

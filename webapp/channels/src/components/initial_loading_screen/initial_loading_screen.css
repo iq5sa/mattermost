@@ -7,11 +7,11 @@ body {
 }
 
 .LoadingScreen {
-    --background-color: #ffffff;
-    --background-gradient: linear-gradient(152deg, rgba(63, 67, 80, 0.00) 0%, rgba(63, 67, 80, 0.04) 80%, #FFFFFF);
-    --background-texture: rgba(63, 67, 80, 0.04);
-    --gradient-center-color: #FFF;
-    --gradient-edge-color: rgba(255, 255, 255, 0);
+    --background-color: #f8fafc;
+    --background-gradient: linear-gradient(152deg, rgba(30, 41, 59, 0.00) 0%, rgba(30, 41, 59, 0.04) 80%, #f8fafc);
+    --background-texture: rgba(30, 41, 59, 0.04);
+    --gradient-center-color: #f8fafc;
+    --gradient-edge-color: rgba(248, 250, 252, 0);
     position: absolute;
     z-index: 1000;
     top: 0px;
@@ -39,11 +39,11 @@ body {
 /* Apply dark mode based on OS preference automatically */
 @media (prefers-color-scheme: dark) {
     .LoadingScreen {
-        --background-color: #191B1F;
-        --background-gradient: linear-gradient(152deg, rgba(221, 223, 228, 0.00) 0%, rgba(221, 223, 228, 0.04) 80, #191B1F);
-        --background-texture: rgba(221, 223, 228, 0.04);
-        --gradient-center-color: #1B1D22;
-        --gradient-edge-color: rgba(27, 29, 34, 0);
+        --background-color: #0b141a;
+        --background-gradient: linear-gradient(152deg, rgba(233, 237, 239, 0.00) 0%, rgba(233, 237, 239, 0.04) 80%, #0b141a);
+        --background-texture: rgba(233, 237, 239, 0.04);
+        --gradient-center-color: #0b141a;
+        --gradient-edge-color: rgba(11, 20, 26, 0);
     }
 }
 
@@ -67,7 +67,7 @@ body {
 
 .LoadingAnimation {
     --fade-duration: 150ms;
-    --colour: #1E325C;
+    --colour: #087f5b;
     --animation-initial-delay: 50ms;
     --animation-start-duration: 400ms;
     --animation-end-duration: 500ms;
@@ -101,7 +101,7 @@ body {
 /* Apply dark mode based on OS preference automatically */
 @media (prefers-color-scheme: dark) {
     .LoadingAnimation {
-        --colour: white;
+        --colour: #10b981;
     }
 }
 

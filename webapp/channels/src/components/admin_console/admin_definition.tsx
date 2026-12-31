@@ -2680,7 +2680,7 @@ const AdminDefinition: AdminDefinitionType = {
                             key: 'ThemeSettings.AllowedThemes',
                             multiple: true,
                             label: defineMessage({id: 'admin.customization.allowedThemesTitle', defaultMessage: 'Allowed Themes:'}),
-                            help_text: defineMessage({id: 'admin.customization.allowedThemesDesc', defaultMessage: 'Restrict the themes users can select in **Display > Theme** to a comma-separated list of theme names. Valid names are `denim`, `sapphire`, `quartz`, `indigo`, and `onyx`. Leave this field blank to allow all themes.'}),
+                            help_text: defineMessage({id: 'admin.customization.allowedThemesDesc', defaultMessage: 'Restrict the themes users can select in **Display > Theme** to a comma-separated list of theme names. Valid names are `system`, `alkafeel`, `alkafeel-dark`, `denim`, `sapphire`, `quartz`, `indigo`, and `onyx`. Leave this field blank to allow all themes.'}),
                             help_text_markdown: true,
                             placeholder: defineMessage({id: 'admin.customization.allowedThemesPlaceholder', defaultMessage: 'E.g.: "denim,onyx"'}),
                             isHidden: it.any(
@@ -2699,6 +2699,18 @@ const AdminDefinition: AdminDefinitionType = {
                             help_text: defineMessage({id: 'admin.customization.defaultThemeDesc', defaultMessage: 'Set a default theme that applies to all new users on the system.'}),
                             help_text_markdown: true,
                             options: [
+                                {
+                                    value: 'system',
+                                    display_name: defineMessage({id: 'admin.customization.defaultTheme.options.system', defaultMessage: 'System Default (follows light or dark mode)'}),
+                                },
+                                {
+                                    value: 'alkafeel',
+                                    display_name: defineMessage({id: 'admin.customization.defaultTheme.options.alkafeel', defaultMessage: 'Al-Kafeel Emerald (light)'}),
+                                },
+                                {
+                                    value: 'alkafeel-dark',
+                                    display_name: defineMessage({id: 'admin.customization.defaultTheme.options.alkafeelDark', defaultMessage: 'Dark Emerald'}),
+                                },
                                 {
                                     value: 'denim',
                                     display_name: defineMessage({id: 'admin.customization.defaultTheme.options.denim', defaultMessage: 'Denim'}),

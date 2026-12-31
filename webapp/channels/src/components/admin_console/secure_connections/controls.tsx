@@ -36,7 +36,7 @@ export const SectionHeader = styled.div.attrs({className: 'header'})<{$borderles
     &&& {
         padding: 24px 32px;
         ${({$borderless}) => !$borderless && css`
-            border-bottom: 1px solid var(--center-channel-color-12, rgba(63, 67, 80, 0.12));
+            border-bottom: 1px solid var(--center-channel-color-12, rgba(var(--center-channel-color-rgb), 0.12));
         `}
     }
 `;
@@ -44,7 +44,7 @@ export const SectionHeader = styled.div.attrs({className: 'header'})<{$borderles
 export const SectionContent = styled.div.attrs({className: 'content'})<{$compact?: boolean}>`
     &&& {
         padding: ${({$compact}) => ($compact ? '24px 32px' : '48px 32px')};
-        border-bottom: 1px solid var(--center-channel-color-12, rgba(63, 67, 80, 0.12));
+        border-bottom: 1px solid var(--center-channel-color-12, rgba(var(--center-channel-color-rgb), 0.12));
     }
 `;
 
@@ -198,7 +198,7 @@ export const LinkButton = styled.button.attrs({className: 'btn btn-link'})<{$des
     font-weight: normal;
     ${({$destructive}) => $destructive && css`
         && {
-            color: #D24B4E;
+            color: var(--error-text);
         }
     `};
 `;
@@ -275,22 +275,22 @@ const LASTSYNC_TOOLTIP_RANGES = [
 
 const labelStyle = css`
     font-size: 12px;
-    color: white;
+    color: var(--semantic-color-contrast);
     border-radius: 4px;
     padding: 2px 4px;
 `;
 
 const ConnectedLabel = styled.strong`
     ${labelStyle};
-    background-color: #3DB887;
+    background-color: var(--online-indicator);
 `;
 
 const PendingConnectionLabel = styled.strong`
     ${labelStyle};
-    background-color: #F5AB00;
+    background-color: var(--away-indicator);
 `;
 
 const OfflineConnectionLabel = styled.strong`
     ${labelStyle};
-    background-color: #C43133;
+    background-color: var(--error-text);
 `;

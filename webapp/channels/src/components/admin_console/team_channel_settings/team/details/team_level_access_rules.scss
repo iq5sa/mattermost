@@ -107,14 +107,14 @@
         line-height: 20px;
 
         &.disabled {
-            color: rgba(var(--center-channel-color-rgb), 0.5);
+            color: rgba(var(--center-channel-color-rgb), 0.64);
             cursor: not-allowed;
         }
     }
 
     .team-access-rules__auto-sync-description {
         margin: 0 0 0 24px;
-        color: rgba(var(--center-channel-color-rgb), 0.56);
+        color: rgba(var(--center-channel-color-rgb), 0.64);
         font-family: 'Open Sans', sans-serif;
         font-size: 12px;
         font-weight: 400;

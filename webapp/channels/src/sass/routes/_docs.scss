@@ -11,7 +11,7 @@
 
     h1.markdown__heading {
         padding-bottom: 1rem;
-        border-bottom: 1px solid #ddd;
+        border-bottom: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
         margin: 1em 0 1em;
     }
 }

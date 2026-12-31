@@ -25,7 +25,7 @@
         width: 100%;
 
         &:not(:last-child) {
-            border-bottom: 1px solid #ccc;
+            border-bottom: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
             margin-bottom: 10px;
         }
 
@@ -166,15 +166,15 @@
 
             .img-preview__image {
                 overflow: hidden;
-                border: 1px solid functions.alpha-color(variables.$black, 0.15);
+                border: 1px solid rgba(var(--center-channel-color-rgb), 0.15);
                 border-radius: 6px;
-                background-color: variables.$white;
+                background-color: var(--surface-bg);
             }
 
             div {
                 width: 100%;
                 height: 100%;
-                background-color: variables.$white;
+                background-color: var(--surface-bg);
                 background-position: center;
                 background-repeat: no-repeat;
                 background-size: cover;
@@ -235,7 +235,7 @@
                 overflow: auto;
                 width: 232px;
                 padding: 16px;
-                background: rgba(var(--center-channel-color-rgb), 0.04);
+                background: var(--surface-elevated-bg);
 
                 .nav {
                     margin: 0;
@@ -259,7 +259,7 @@
                     flex-direction: column;
                     padding: 12px;
                     margin-bottom: 0;
-                    background: rgba(var(--center-channel-color-rgb), 0.04);
+                    background: var(--surface-elevated-bg);
 
                     .section-title {
                         padding: 0;
@@ -379,6 +379,7 @@
                         }
 
                         .premadeThemeButton {
+                            width: 100%;
                             padding: 0;
                             border: none;
                             background: none;
@@ -403,7 +404,7 @@
 
                         .active {
                             svg {
-                                border-color: var(--sidebar-text-active-border);
+                                border-color: var(--center-channel-accent);
                             }
                         }
                     }
@@ -620,7 +621,7 @@
 
                 .file-status {
                     margin-top: 8px;
-                    color: #555;
+                    color: rgba(var(--center-channel-color-rgb), 0.75);
                     font-size: 13px;
                 }
 
@@ -634,7 +635,7 @@
         .disabledMessage {
             padding: 15px;
             margin-top: 10px;
-            background-color: rgba(0, 0, 0, 0.1);
+            background-color: rgba(var(--center-channel-color-rgb), 0.1);
         }
 
         .nav-pills {
@@ -685,8 +686,8 @@
                 color: functions.v(button-bg);
 
                 div {
-                    background-color: #e1e1e1;
-                    color: #111;
+                    background-color: rgba(var(--center-channel-color-rgb), 0.08);
+                    color: var(--center-channel-color);
 
                     &::before {
                         position: absolute;
@@ -801,7 +802,7 @@
     @include mixins.clearfix;
 
     &:hover {
-        background: #f9f9f9;
+        background: rgba(var(--center-channel-color-rgb), 0.04);
     }
 
     &:hover .fa {

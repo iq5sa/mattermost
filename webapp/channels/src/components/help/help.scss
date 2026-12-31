@@ -350,7 +350,7 @@
         border: 1px solid rgba(var(--center-channel-color-rgb, 61, 60, 64), 0.16);
         border-radius: 4px;
         margin: 16px 0;
-        background: #fff;
+        background: var(--surface-bg);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
@@ -386,7 +386,7 @@
         align-items: center;
         justify-content: center;
         border-radius: 4px;
-        background: rgba(63, 67, 80, 0.08);
+        background: rgba(var(--center-channel-color-rgb), 0.08);
         color: rgba(var(--center-channel-color-rgb, 61, 60, 64), 0.7);
         font-weight: 500;
     }

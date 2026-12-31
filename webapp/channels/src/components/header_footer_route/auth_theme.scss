@@ -4,30 +4,21 @@
 // Look shared by the login and signup pages. It is scoped to those routes so it
 // does not override a user's selected Mattermost theme after they sign in.
 .header-footer-route:has(.login-body, .signup-body) {
-    --button-bg: #2563eb;
-    --button-bg-rgb: 37, 99, 235;
-    --center-channel-bg: #182235;
-    --center-channel-bg-rgb: 24, 34, 53;
-    --center-channel-color: #f8fafc;
-    --center-channel-color-rgb: 248, 250, 252;
-    --link-color: #8ab4ff;
-    --link-color-rgb: 138, 180, 255;
-    --sidebar-text-active-border: #8ab4ff;
-    --title-color-indigo-500: #f8fafc;
+    // The card, its fields, and its alerts are all drawn on a raised surface
+    .login-body-card,
+    .signup-body-card {
+        --center-channel-bg: var(--surface-bg);
+        --center-channel-bg-rgb: var(--surface-bg-rgb);
+    }
 
-    // Alert banners read the system palette, which is dark-on-light by default
-    --sys-center-channel-color: var(--center-channel-color);
-    --sys-center-channel-color-rgb: var(--center-channel-color-rgb);
-
-    // Keeps native controls and browser autofill consistent with the dark palette
-    color-scheme: dark;
+    // Keeps native controls and browser autofill consistent with the theme
+    color-scheme: var(--color-scheme);
 
     .header-footer-route-container {
-        background-color: #0b1120;
+        background-color: var(--center-channel-bg);
         background-image:
-            radial-gradient(circle at 15% 15%, rgba(79, 140, 255, 0.18), transparent 34%),
-            radial-gradient(circle at 85% 80%, rgba(45, 212, 191, 0.1), transparent 32%),
-            linear-gradient(135deg, #0b1120, #111b30);
+            radial-gradient(circle at 15% 15%, rgba(var(--button-bg-rgb), 0.16), transparent 34%),
+            radial-gradient(circle at 85% 80%, rgba(var(--sidebar-text-active-border-rgb), 0.1), transparent 32%);
     }
 
     .Input_container {

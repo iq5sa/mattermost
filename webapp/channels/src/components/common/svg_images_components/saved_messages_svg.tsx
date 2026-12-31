@@ -101,7 +101,7 @@ export function SavedMessagesSVG(props: React.HTMLAttributes<HTMLSpanElement>) {
                         cx='78.0039'
                         cy='19'
                         r='19'
-                        fill='#32539A'
+                        fill='var(--indigo-300)'
                     />
                     <path
                         d='M70.9922 12V27L77.9922 24L84.9922 27V12C84.9922 10.8954 84.0968 10 82.9922 10H72.9922C71.8876 10 70.9922 10.8954 70.9922 12Z'

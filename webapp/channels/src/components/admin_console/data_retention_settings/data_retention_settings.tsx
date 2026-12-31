@@ -610,7 +610,8 @@ class DataRetentionSettings extends React.PureComponent<Props, State> {
                                             {this.state.showEditJobTime ? (
                                                 <ReactSelect
                                                     id={'JobSelectTime'}
-                                                    className={'JobSelectTime'}
+                                                    className='react-select JobSelectTime'
+                                                    classNamePrefix='react-select'
                                                     components={{
                                                         DropdownIndicator: () => null,
                                                         IndicatorSeparator: () => null,

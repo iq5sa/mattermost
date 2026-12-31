@@ -24,7 +24,7 @@
 
         &.bad-connection {
             background: #ffffac !important;
-            color: #d04444 !important;
+            color: var(--error-text) !important;
         }
 
         &::placeholder {
@@ -718,7 +718,7 @@
         }
 
         .auto-responder {
-            background: functions.alpha-color(variables.$white, 0.7);
+            background: rgba(var(--surface-bg-rgb), 0.7);
         }
 
         .post__img .status-wrapper {
@@ -1638,7 +1638,7 @@
     }
 
     .post-fail {
-        color: #d58a8a;
+        color: var(--error-text);
     }
 
     .permalink-icon {
@@ -1751,7 +1751,7 @@
         .embed-title {
             overflow: hidden;
             margin: 3px 0 1px;
-            color: #555;
+            color: rgba(var(--center-channel-color-rgb), 0.75);
             font-weight: 600;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -1760,7 +1760,7 @@
         .embed-description {
             overflow: hidden;
             margin: 0;
-            color: #888;
+            color: rgba(var(--center-channel-color-rgb), 0.64);
             text-overflow: ellipsis;
             white-space: nowrap;
         }
@@ -2158,7 +2158,7 @@
     padding: 1px 5px 2px;
     border-radius: 4px;
     margin-left: 8px;
-    background-color: var(--sidebar-text-active-border);
+    background-color: var(--center-channel-accent);
     color: var(--sidebar-text-active-color);
     font-size: 12px;
     font-weight: 600;

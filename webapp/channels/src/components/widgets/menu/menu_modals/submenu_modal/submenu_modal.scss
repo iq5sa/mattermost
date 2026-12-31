@@ -82,7 +82,7 @@
 
                                 .MenuGroup {
                                     &.menu-divider {
-                                        background: variables.$white;
+                                        background: var(--surface-bg);
                                     }
                                 }
                             }

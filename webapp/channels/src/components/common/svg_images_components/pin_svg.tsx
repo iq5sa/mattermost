@@ -117,7 +117,7 @@ export function PinSVG(props: React.HTMLAttributes<HTMLSpanElement>) {
                         cx='78.002'
                         cy='19'
                         r='19'
-                        fill='#32539A'
+                        fill='var(--indigo-300)'
                     />
                     <path
                         fill='none'

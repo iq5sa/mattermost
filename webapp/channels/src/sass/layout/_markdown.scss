@@ -188,9 +188,9 @@ h6.markdown__heading {
     .post-code__line-numbers {
         min-width: 36px;
         padding: 0 4px 4px;
-        border-right: 1px solid #ccc;
+        border-right: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
         margin-right: 12px;
-        color: #ccc;
+        color: rgba(var(--center-channel-color-rgb), 0.64);
         font-family: Menlo, Monaco, Consolas, "Courier New", monospace; // Match the fonts that code elements use
         user-select: none;
     }
@@ -242,10 +242,10 @@ h6.markdown__heading {
         }
 
         &:active {
-            background: rgba(28, 88, 217, 0.08);
+            background: rgba(var(--button-bg-rgb), 0.08);
 
             i {
-                color: #1c58d9;
+                color: var(--link-color);
             }
         }
 
@@ -259,7 +259,7 @@ h6.markdown__heading {
         .icon-check {
             @include animations.fade-in;
 
-            color: #3db887;
+            color: rgb(var(--semantic-color-success));
         }
     }
 
@@ -309,7 +309,7 @@ h6.markdown__heading {
     th,
     td {
         padding: 6px 13px;
-        border: 1px solid #ddd;
+        border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
     }
 
     a {
@@ -321,7 +321,7 @@ h6.markdown__heading {
         background: var(--center-channel-bg);
 
         &:nth-child(2n) {
-            background-color: #f8f8f8;
+            background-color: rgba(var(--center-channel-color-rgb), 0.04);
         }
     }
 }
@@ -421,8 +421,8 @@ code {
     .hljs {
         display: block;
         padding: 0.5em;
-        background: #f8f8f8;
-        color: #333;
+        background: rgba(var(--center-channel-color-rgb), 0.04);
+        color: var(--center-channel-color);
         overflow-x: auto;
     }
 

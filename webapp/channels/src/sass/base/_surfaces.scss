@@ -1,0 +1,66 @@
+// Anything raised above the page is drawn on --surface-bg. These redefine --center-channel-bg for their whole subtree so
+// that everything inside of them, including content rendered by plugins, matches without needing its own overrides.
+.modal-content,
+.popover,
+.dropdown-menu,
+.Menu__content,
+.MuiPaper-root,
+.MuiPopover-paper,
+.suggestion-list,
+.suggestion-list__content,
+.user-profile-popover,
+.AdvancedTextEditor__body,
+.emoji-picker,
+.admin-console__container,
+.AdminPanel,
+.DataGrid,
+.attachment__content,
+.post-image__column {
+    --center-channel-bg: var(--surface-bg);
+    --center-channel-bg-rgb: var(--surface-bg-rgb);
+}
+
+// Bootstrap hardcodes light colors for these, and the rules that would override them only apply under .app__body
+.modal-content,
+.dropdown-menu,
+.form-control {
+    background-color: var(--surface-bg);
+    color: var(--center-channel-color);
+}
+
+.form-control {
+    border-color: rgba(var(--center-channel-color-rgb), 0.16);
+
+    &::placeholder {
+        color: rgba(var(--center-channel-color-rgb), 0.64);
+        opacity: 1;
+    }
+
+    &[disabled],
+    &[readonly],
+    fieldset[disabled] & {
+        background-color: rgba(var(--center-channel-color-rgb), 0.08);
+    }
+}
+
+legend,
+.dropdown-menu > li > a {
+    color: var(--center-channel-color);
+}
+
+.table > thead > tr > th,
+.table > tbody > tr > td,
+hr {
+    border-color: rgba(var(--center-channel-color-rgb), 0.16);
+}
+
+.table-hover > tbody > tr:hover {
+    background-color: rgba(var(--center-channel-color-rgb), 0.04);
+}
+
+input,
+select,
+textarea {
+    accent-color: var(--button-bg);
+    color-scheme: var(--color-scheme);
+}

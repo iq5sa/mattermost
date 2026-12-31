@@ -44,7 +44,7 @@
                     gap: 24px;
 
                     .Title {
-                        color: #3f4350;
+                        color: var(--center-channel-color);
                         font-family: Metropolis;
                         font-size: 16px;
                         font-weight: 600;
@@ -54,7 +54,7 @@
 
                     .Subtitle {
                         align-self: stretch;
-                        color: #3f4350;
+                        color: var(--center-channel-color);
                         font-family: 'Open Sans';
                         font-size: 14px;
                         font-weight: 400;

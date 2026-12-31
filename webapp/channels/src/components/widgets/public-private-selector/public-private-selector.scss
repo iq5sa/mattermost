@@ -27,7 +27,7 @@
         }
 
         &.selected {
-            border: 1px solid rgba(var(--sidebar-text-active-border-rgb), 0.32);
+            border: 1px solid rgba(var(--center-channel-accent-rgb), 0.32);
 
             .public-private-selector-button-icon,
             .public-private-selector-button-icon-check {
@@ -35,7 +35,7 @@
             }
 
             &:not(.a11y--focused):hover {
-                border: 1px solid rgba(var(--sidebar-text-active-border-rgb), 0.4);
+                border: 1px solid rgba(var(--center-channel-accent-rgb), 0.4);
                 box-shadow: var(--elevation-2);
             }
         }
@@ -52,7 +52,7 @@
             }
 
             &.selected {
-                border: 1px solid rgba(var(--sidebar-text-active-border-rgb), 0.32);
+                border: 1px solid rgba(var(--center-channel-accent-rgb), 0.32);
             }
         }
 

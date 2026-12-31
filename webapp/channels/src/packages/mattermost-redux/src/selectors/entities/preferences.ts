@@ -133,11 +133,11 @@ const getThemePreference = createSelector(
     },
 );
 
-export type ThemeKey = 'denim' | 'sapphire' | 'quartz' | 'indigo' | 'onyx';
+export type ThemeKey = 'system' | 'alkafeel' | 'alkafeel-dark' | 'denim' | 'sapphire' | 'quartz' | 'indigo' | 'onyx';
 
 export type LegacyThemeType = 'Mattermost' | 'Organization' | 'Mattermost Dark' | 'Windows Dark';
 
-export type ThemeType = 'Denim' | 'Sapphire' | 'Quartz' | 'Indigo' | 'Onyx';
+export type ThemeType = 'System Default' | 'Al-Kafeel Emerald' | 'Dark Emerald' | 'Denim' | 'Sapphire' | 'Quartz' | 'Indigo' | 'Onyx';
 
 export type Theme = {
     [key: string]: string | undefined;
@@ -169,30 +169,37 @@ export type Theme = {
     codeTheme: string;
 };
 
-const getDefaultTheme = createSelector('getDefaultTheme', getConfig, (config): Theme => {
+// getSystemColorScheme returns whether the user's OS is currently using a light or dark color scheme.
+export function getSystemColorScheme(state: GlobalState) {
+    return state.entities.general.systemColorScheme ?? 'light';
+}
+
+// getDefaultTheme returns the theme for anyone who hasn't chosen one, including people who aren't logged in.
+export const getDefaultTheme = createSelector('getDefaultTheme', getConfig, getSystemColorScheme, (config, colorScheme): Theme => {
     if (config.DefaultTheme && config.DefaultTheme in Preferences.THEMES) {
         const theme: Theme = Preferences.THEMES[config.DefaultTheme as ThemeKey];
         if (theme) {
-            return theme;
+            return setThemeDefaults(theme, colorScheme);
         }
     }
 
     // If no config.DefaultTheme or value doesn't refer to a valid theme name...
-    return Preferences.THEMES.denim;
+    return setThemeDefaults(Preferences.THEMES.system, colorScheme);
 });
 
 export const getTheme: (state: GlobalState) => Theme = createShallowSelector(
     'getTheme',
     getThemePreference,
     getDefaultTheme,
-    (themePreference, defaultTheme): Theme => {
+    getSystemColorScheme,
+    (themePreference, defaultTheme, colorScheme): Theme => {
         const themeValue: Theme | string = themePreference?.value ?? defaultTheme;
 
         // A custom theme will be a JSON-serialized object stored in a preference
         // At this point, the theme should be a plain object
         const theme: Theme = typeof themeValue === 'string' ? JSON.parse(themeValue) : themeValue;
 
-        return setThemeDefaults(theme);
+        return setThemeDefaults(theme, colorScheme);
     },
 );
 

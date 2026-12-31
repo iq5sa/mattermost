@@ -396,7 +396,7 @@
 
         // provides a background for the scrollbar
         .modal-image__background {
-            background: #f3f3f3;
+            background: rgba(var(--center-channel-color-rgb), 0.04);
         }
 
         .modal-image__content {
@@ -796,7 +796,7 @@
             height: 16px;
             margin-top: 0;
             margin-left: 8px;
-            color: rgba(61, 60, 64, 0.75);
+            color: rgba(var(--center-channel-color-rgb), 0.75);
             font-size: 16px;
             line-height: 16px;
 
@@ -906,7 +906,7 @@
         }
 
         .more-modal__shared-actions {
-            color: rgba(61, 60, 64, 0.75);
+            color: rgba(var(--center-channel-color-rgb), 0.75);
 
             .shared-user-icon {
                 width: 16px;
@@ -1037,7 +1037,7 @@
         border: 0;
 
         &:nth-child(odd) {
-            background: rgba(0, 0, 0, 0.03);
+            background: rgba(var(--center-channel-color-rgb), 0.03);
         }
 
         .team-name {
@@ -1059,7 +1059,7 @@
         }
 
         .more-modal__row--selected {
-            background-color: color.adjust(variables.$primary-color, $lightness: 40%);
+            background-color: rgba(var(--button-bg-rgb), 0.08);
 
             .more-modal__actions--round {
                 display: block;

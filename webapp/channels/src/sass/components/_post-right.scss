@@ -257,7 +257,7 @@
     height: 39px;
     padding: 10px 10px 0 15px;
     border-bottom: variables.$border-gray;
-    color: #999;
+    color: rgba(var(--center-channel-color-rgb), 0.64);
     font-size: 1em;
     font-weight: 400;
     text-transform: uppercase;
@@ -290,7 +290,7 @@
 }
 
 .post-right-root-time {
-    color: #a8adb7;
+    color: rgba(var(--center-channel-color-rgb), 0.64);
 }
 
 .post-right-create-comment-container {
@@ -314,5 +314,5 @@
 }
 
 .post-right-comment-time {
-    color: #a8adb7;
+    color: rgba(var(--center-channel-color-rgb), 0.64);
 }

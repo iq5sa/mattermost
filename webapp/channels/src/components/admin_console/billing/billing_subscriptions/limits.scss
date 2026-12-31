@@ -41,7 +41,7 @@
         border-radius: 4px;
         margin-right: 8px;
         background: variables.$primary-color;
-        color: variables.$white;
+        color: var(--button-color);
         font-size: 12px;
         font-weight: bold;
         line-height: 9.5px;

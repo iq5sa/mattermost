@@ -40,7 +40,7 @@
             line-height: 20px;
 
             &.error {
-                color: #db3214;
+                color: var(--error-text);
             }
         }
 
@@ -62,13 +62,13 @@
             border-radius: 4px;
             margin: 0 auto;
             margin-top: 90px;
-            background: rgba(34, 64, 109, 0.12);
+            background: rgba(var(--button-bg-rgb), 0.12);
         }
 
         .IconMessage-progress-fill {
             height: 100%;
             border-radius: 4px;
-            background: #0058cc;
+            background: var(--button-bg);
         }
 
         .IconMessage-button {
@@ -90,7 +90,7 @@
         .IconMessage-link {
             margin-top: 21px;
             margin-left: -10px;
-            color: #0058cc;
+            color: var(--link-color);
             font-size: 14px;
             font-weight: 600;
             line-height: 14px;

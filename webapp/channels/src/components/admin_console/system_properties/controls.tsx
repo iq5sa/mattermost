@@ -15,7 +15,7 @@ export const SectionHeader = styled.div.attrs({className: 'header'})<{$borderles
     &&& {
         padding: 24px 32px;
         ${({$borderless}) => !$borderless && css`
-            border-bottom: 1px solid var(--center-channel-color-12, rgba(63, 67, 80, 0.12));
+            border-bottom: 1px solid var(--center-channel-color-12, rgba(var(--center-channel-color-rgb), 0.12));
         `}
     }
 `;
@@ -23,7 +23,7 @@ export const SectionHeader = styled.div.attrs({className: 'header'})<{$borderles
 export const SectionContent = styled.div.attrs({className: 'content'})<{$compact?: boolean}>`
     &&& {
         padding: ${({$compact}) => ($compact ? '24px 32px' : '48px 32px')};
-        border-bottom: 1px solid var(--center-channel-color-12, rgba(63, 67, 80, 0.12));
+        border-bottom: 1px solid var(--center-channel-color-12, rgba(var(--center-channel-color-rgb), 0.12));
     }
 `;
 
@@ -66,7 +66,7 @@ export const BorderlessInput = styled.input.attrs({className: 'Input form-contro
 
     ${({$deleted}) => $deleted && css`
         && {
-            color: #D24B4E;
+            color: var(--error-text);
             text-decoration: line-through;
         }
     `};
@@ -81,7 +81,7 @@ export const BorderlessInput = styled.input.attrs({className: 'Input form-contro
 `;
 
 export const DangerText = styled.span`
-    color: #D24B4E;
+    color: var(--error-text);
 `;
 
 export const FieldDeleteButton = styled.button.attrs({className: 'btn btn-sm btn-transparent'})`

@@ -49,7 +49,7 @@ const AirgappedTrialActivationConfirmSvg = ({height = 474, width = 578}: SvgProp
                     y='10.0183'
                     width='43.7808'
                     height='95.1258'
-                    fill='#1E325C'
+                    fill='var(--indigo-400)'
                 />
                 <ellipse
                     opacity='0.32'
@@ -559,7 +559,7 @@ const AirgappedTrialActivationConfirmSvg = ({height = 474, width = 578}: SvgProp
                 y='53.4976'
                 width='52.342'
                 height='9.80105'
-                fill='#1E325C'
+                fill='var(--indigo-400)'
             />
             <rect
                 opacity='0.4'

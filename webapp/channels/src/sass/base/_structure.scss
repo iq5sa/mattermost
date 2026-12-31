@@ -10,6 +10,7 @@ body {
     position: relative;
     width: 100%;
     background: variables.$bg--gray;
+    color: var(--center-channel-color);
 
     &.sticky {
         .container-fluid {
@@ -30,7 +31,7 @@ body {
 }
 
 .sticky {
-    background: variables.$white;
+    background: var(--surface-bg);
 
     > .channel-view {
         overflow: auto;

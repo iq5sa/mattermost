@@ -1,19 +1,18 @@
-@use 'sass:color';
-
-// Color Variables
-$primary-color: #166de0;
-$primary-color--hover: color.adjust($primary-color, $lightness: -10%);
-$bg--gray: rgb(245, 245, 245);
+// Color Variables. These resolve to the current theme at runtime, so Sass color functions can't be used on them. The
+// exceptions are $white and $black which are for things like media overlays that look the same in every theme.
+$primary-color: var(--button-bg);
+$primary-color--hover: color-mix(in srgb, var(--button-bg) 90%, #000);
+$bg--gray: var(--center-channel-bg);
 $white: rgb(255, 255, 255);
 $black: rgb(0, 0, 0);
-$red: rgb(214, 73, 70);
+$red: var(--error-text);
 $yellow: rgb(255, 255, 0);
-$light-gray: rgba(0, 0, 0, 0.15);
-$gray: rgba(0, 0, 0, 0.3);
-$dark-gray: rgba(0, 0, 0, 0.5);
-$link-color: rgb(35, 137, 215);
+$light-gray: rgba(var(--center-channel-color-rgb), 0.16);
+$gray: rgba(var(--center-channel-color-rgb), 0.64);
+$dark-gray: rgba(var(--center-channel-color-rgb), 0.75);
+$link-color: var(--link-color);
 $transparent: rgba(0, 0, 0, 0);
-$highlight-color: #fcea8d;
+$highlight-color: var(--mention-highlight-bg);
 
 // Typography
 $font-weight--semibold: 600;

@@ -3,64 +3,64 @@
     // these are define to prevent flashes of unstyled content
     --icon-opacity: 0.64;
     --icon-opacity-hover: 0.8;
-    --away-indicator: #ffbc42;
-    --away-indicator-dark: #c79e3f;
-    --button-bg: #166de0;
-    --button-color: #fff;
-    --center-channel-bg: #fff;
-    --center-channel-color: #3d3c40;
-    --dnd-indicator: #d24b4e;
-    --error-text: #d24b4e;
-    --warning-text: #cc8f00;
-    --link-color: #2389d7;
-    --mention-bg: #fff;
-    --mention-color: #145dbf;
-    --mention-highlight-bg: #ffe577;
-    --mention-highlight-link: #166de0;
-    --new-message-separator: #f80;
-    --online-indicator: #06d6a0;
-    --sidebar-bg: #145dbf;
-    --sidebar-header-bg: #1153ab;
-    --sidebar-header-text-color: #fff;
-    --sidebar-text: #fff;
-    --sidebar-text-active-border: #579eff;
-    --sidebar-text-active-color: #fff;
-    --sidebar-text-hover-bg: #4578bf;
-    --sidebar-unread-text: #fff;
-    --sidebar-team-background: #0b428c;
-    --secondary-blue: #22406d;
-    --denim-button-bg: #1c58d9;
-    --title-color-indigo-500: #1e325c;
+    --away-indicator: #b45309;
+    --away-indicator-dark: #b45309;
+    --button-bg: #087f5b;
+    --button-color: #ffffff;
+    --center-channel-bg: #f8fafc;
+    --center-channel-color: #1e293b;
+    --dnd-indicator: #b91c1c;
+    --error-text: #b91c1c;
+    --warning-text: #b45309;
+    --link-color: #087f5b;
+    --mention-bg: #d4af37;
+    --mention-color: #0f172a;
+    --mention-highlight-bg: #d1fae5;
+    --mention-highlight-link: #065f46;
+    --new-message-separator: #9a7415;
+    --online-indicator: #15803d;
+    --sidebar-bg: #0f172a;
+    --sidebar-header-bg: #0f172a;
+    --sidebar-header-text-color: #ffffff;
+    --sidebar-text: #f8fafc;
+    --sidebar-text-active-border: #d4af37;
+    --sidebar-text-active-color: #ffffff;
+    --sidebar-text-hover-bg: #1e293b;
+    --sidebar-unread-text: #ffffff;
+    --sidebar-team-background: #0f172a;
+    --secondary-blue: #065f46;
+    --denim-button-bg: var(--button-bg);
+    --title-color-indigo-500: var(--center-channel-color);
 
     // Default RGB values to be replaced by applyTheme() (do not add opacity mutations here)
     // these are define to prevent flashes of unstyled content
-    --away-indicator-rgb: 255, 188, 66;
-    --button-bg-rgb: 22, 109, 224;
+    --away-indicator-rgb: 180, 83, 9;
+    --button-bg-rgb: 8, 127, 91;
     --button-color-rgb: 255, 255, 255;
-    --center-channel-bg-rgb: 255, 255, 255;
-    --center-channel-color-rgb: 61, 60, 64;
-    --dnd-indicator-rgb: 247, 67, 67;
-    --error-text-color-rgb: 253, 89, 96;
-    --link-color-rgb: 35, 137, 215;
-    --mention-bg-rgb: 255, 255, 255;
-    --mention-color-rgb: 20, 93, 191;
-    --mention-highlight-bg-rgb: 255, 229, 119;
-    --mention-highlight-link-rgb: 22, 109, 224;
-    --new-message-separator-rgb: 255, 136, 0;
-    --online-indicator-rgb: 6, 214, 160;
-    --sidebar-bg-rgb: 20, 93, 191;
-    --sidebar-header-bg-rgb: 17, 83, 171;
+    --center-channel-bg-rgb: 248, 250, 252;
+    --center-channel-color-rgb: 30, 41, 59;
+    --dnd-indicator-rgb: 185, 28, 28;
+    --error-text-color-rgb: 185, 28, 28;
+    --link-color-rgb: 8, 127, 91;
+    --mention-bg-rgb: 212, 175, 55;
+    --mention-color-rgb: 15, 23, 42;
+    --mention-highlight-bg-rgb: 209, 250, 229;
+    --mention-highlight-link-rgb: 6, 95, 70;
+    --new-message-separator-rgb: 154, 116, 21;
+    --online-indicator-rgb: 21, 128, 61;
+    --sidebar-bg-rgb: 15, 23, 42;
+    --sidebar-header-bg-rgb: 15, 23, 42;
     --sidebar-header-text-color-rgb: 255, 255, 255;
-    --sidebar-text-rgb: 255, 255, 255;
-    --sidebar-text-active-border-rgb: 87, 158, 255;
+    --sidebar-text-rgb: 248, 250, 252;
+    --sidebar-text-active-border-rgb: 212, 175, 55;
     --sidebar-text-active-color-rgb: 255, 255, 255;
-    --sidebar-text-hover-bg-rgb: 69, 120, 191;
+    --sidebar-text-hover-bg-rgb: 30, 41, 59;
     --sidebar-unread-text-rgb: 255, 255, 255;
-    --error-box-background: 197, 67, 72;
-    --sidebar-team-background-rgb: 11, 66, 140;
-    --secondary-blue-rgb: 34, 64, 109;
-    --denim-button-bg-rgb: 28, 88, 217;
-    --title-color-indigo-500-rgb: 30, 50, 92;
+    --error-box-background: 185, 28, 28;
+    --sidebar-team-background-rgb: 15, 23, 42;
+    --secondary-blue-rgb: 6, 95, 70;
+    --denim-button-bg-rgb: var(--button-bg-rgb);
+    --title-color-indigo-500-rgb: var(--center-channel-color-rgb);
 
     // offline indicator color stays the same in all themes, that's why it is separated from the other variables
     // the color specified here is the new hard-coded color from the compass design system
@@ -84,7 +84,7 @@
     --radius-full: 50%;
 
     // Border variables
-    --border-default: solid 1px rgba(var(--center-channel-color-rgb), 0.12);
+    --border-default: solid 1px #e2e8f0;
     --border-light: solid 1px rgba(var(--center-channel-color-rgb), 0.08);
     --border-dark: solid 1px rgba(var(--center-channel-color-rgb), 0.16);
 
@@ -95,12 +95,27 @@
     --global-header-text-rgb: var(--sidebar-header-text-color-rgb);
 
     // semantic colors
-    // not to be overwritten, since they are shared among themes
+    // set by applyTheme() for themes that define their own, and otherwise shared among themes
     --semantic-color-general: var(--center-channel-color-rgb);
-    --semantic-color-info: 93, 137, 234;
-    --semantic-color-success: 61, 184, 135;
-    --semantic-color-warning: 204, 143, 0;
-    --semantic-color-danger: 210, 75, 78;
+    --semantic-color-info: 3, 105, 161;
+    --semantic-color-success: 21, 128, 61;
+    --semantic-color-warning: 180, 83, 9;
+    --semantic-color-danger: 185, 28, 28;
+    --semantic-color-contrast: #ffffff; // text and icons on top of a solid semantic color
+
+    // Surfaces sit on top of --center-channel-bg (see _surfaces.scss)
+    --surface-bg: #ffffff;
+    --surface-bg-rgb: 255, 255, 255;
+    --surface-elevated-bg: #f1f5f9;
+    --surface-elevated-bg-rgb: 241, 245, 249;
+
+    // Accent for text, focus rings, and markers in the center channel. Unlike --sidebar-text-active-border, this is always
+    // readable on --center-channel-bg.
+    --center-channel-accent: #087f5b;
+    --center-channel-accent-rgb: 8, 127, 91;
+
+    // Whether native controls like date inputs and select menus should be light or dark
+    --color-scheme: light;
 
     // Do not use these variables
     // use --center-channel-color instead
@@ -109,13 +124,13 @@
     --center-channel-text-rgb: var(--center-channel-color-rgb);
 
     //Colors used in svgs but not themed
-    --indigo-400: #28427B;
-    --indigo-300: #32539A;
+    --indigo-400: #065f46;
+    --indigo-300: #087f5b;
     --sand: #CCC4AE;
     --neutral-0: #FFFFFF;
     --neutral-900: #3F4350;
     --neutral-1200: #090A0B;
-    --yellow-400: #FFBC1F;
+    --yellow-400: #d4af37;
 
     // ********************
     // Z-Index Management

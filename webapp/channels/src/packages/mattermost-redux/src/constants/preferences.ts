@@ -3,6 +3,8 @@
 
 import type {Theme, ThemeKey} from 'mattermost-redux/selectors/entities/preferences';
 
+import {alkafeelDark, alkafeelLight} from './alkafeel_themes';
+
 const Preferences = {
     APP_BAR: 'app_bar',
     CATEGORY_CHANNEL_OPEN_TIME: 'channel_open_time',
@@ -92,6 +94,12 @@ const Preferences = {
 
     CATEGORY_THEME: 'theme',
     THEMES: {
+
+        // Follows the color scheme of the user's OS. setThemeDefaults replaces these colors with the ones from
+        // alkafeel or alkafeel-dark.
+        system: {...alkafeelLight, type: 'System Default'},
+        alkafeel: alkafeelLight,
+        'alkafeel-dark': alkafeelDark,
         denim: {
             type: 'Denim',
             sidebarBg: '#1e325c',

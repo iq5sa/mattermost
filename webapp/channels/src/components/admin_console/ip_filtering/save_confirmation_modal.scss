@@ -35,7 +35,7 @@
             width: 24px;
             height: 24px;
             border-radius: 4px;
-            color: rgba(var(--center-channel-color-rgb), 0.56) !important;
+            color: rgba(var(--center-channel-color-rgb), 0.64) !important;
             font-family:
                 'Open Sans',
                 sans-serif;
@@ -85,10 +85,10 @@
             align-items: flex-start;
             justify-content: flex-start;
             padding: 16px;
-            border: 1px solid rgba(87, 158, 255, 0.16);
+            border: 1px solid rgba(var(--button-bg-rgb), 0.16);
             border-radius: 4px;
             margin-top: 32px;
-            background: rgba(87, 158, 255, 0.08);
+            background: rgba(var(--button-bg-rgb), 0.08);
             gap: 12px;
 
             .Icon {
@@ -100,7 +100,7 @@
                 svg {
                     width: 20px;
                     height: 20px;
-                    fill: var(--sidebar-text-active-border, rgba(93, 137, 234, 1));
+                    fill: var(--center-channel-accent, rgba(93, 137, 234, 1));
                 }
             }
 
@@ -115,7 +115,7 @@
 
                 .Title {
                     align-self: stretch;
-                    color: #3f4350;
+                    color: var(--center-channel-color);
                     font-family: 'Open Sans';
                     font-size: 14px;
                     font-weight: 600;
@@ -124,7 +124,7 @@
                 }
 
                 .Subtitle {
-                    color: #3f4350;
+                    color: var(--center-channel-color);
                     font-family: 'Open Sans';
                     font-size: 14px;
                     font-weight: 400;

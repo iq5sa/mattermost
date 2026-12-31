@@ -2,12 +2,11 @@
 // See LICENSE.txt for license information.
 
 import React from 'react';
+import {defineMessages, useIntl} from 'react-intl';
 
 import {Preferences} from 'mattermost-redux/constants';
 import type {Theme, ThemeKey} from 'mattermost-redux/selectors/entities/preferences';
-import {changeOpacity} from 'mattermost-redux/utils/theme_utils';
-
-import {toTitleCase} from 'utils/utils';
+import {changeOpacity, setThemeDefaults} from 'mattermost-redux/utils/theme_utils';
 
 import ThemeThumbnail from '../theme_thumbnail';
 
@@ -15,9 +14,27 @@ type Props = {
     theme: Theme;
     updateTheme: (theme: Theme) => void;
     allowedThemes: string[];
+    systemColorScheme?: 'light' | 'dark';
 };
 
-const PremadeThemeChooser = ({theme, updateTheme, allowedThemes = []}: Props) => {
+// Mattermost's own theme names are product names that aren't translated
+const themeNames = defineMessages({
+    system: {
+        id: 'user.settings.display.theme.systemDefault',
+        defaultMessage: 'System Default',
+    },
+    alkafeel: {
+        id: 'user.settings.display.theme.alkafeelLight',
+        defaultMessage: 'Al-Kafeel Emerald',
+    },
+    'alkafeel-dark': {
+        id: 'user.settings.display.theme.alkafeelDark',
+        defaultMessage: 'Dark Emerald',
+    },
+});
+
+const PremadeThemeChooser = ({theme, updateTheme, allowedThemes = [], systemColorScheme}: Props) => {
+    const {formatMessage} = useIntl();
     const premadeThemes = [];
     const hasAllowedThemes = allowedThemes.length > 0;
 
@@ -27,7 +44,8 @@ const PremadeThemeChooser = ({theme, updateTheme, allowedThemes = []}: Props) =>
                 continue;
             }
 
-            const premadeTheme: Theme = Object.assign({}, Preferences.THEMES[k as ThemeKey]);
+            const premadeTheme: Theme = {...setThemeDefaults(Preferences.THEMES[k as ThemeKey], systemColorScheme)};
+            const themeName = k in themeNames ? formatMessage(themeNames[k as keyof typeof themeNames]) : premadeTheme.type;
 
             let activeClass = '';
             if (premadeTheme.type === theme.type) {
@@ -47,7 +65,7 @@ const PremadeThemeChooser = ({theme, updateTheme, allowedThemes = []}: Props) =>
                         <label>
                             <ThemeThumbnail
                                 themeKey={k}
-                                themeName={premadeTheme.type}
+                                themeName={themeName}
                                 sidebarBg={premadeTheme.sidebarBg}
                                 sidebarText={changeOpacity(premadeTheme.sidebarText, 0.48)}
                                 sidebarUnreadText={premadeTheme.sidebarUnreadText}
@@ -59,7 +77,7 @@ const PremadeThemeChooser = ({theme, updateTheme, allowedThemes = []}: Props) =>
                                 newMessageSeparator={premadeTheme.newMessageSeparator}
                                 buttonBg={premadeTheme.buttonBg}
                             />
-                            <div className='theme-label'>{toTitleCase(premadeTheme.type || '')}</div>
+                            <div className='theme-label'>{themeName}</div>
                         </label>
                     </button>
                 </div>,

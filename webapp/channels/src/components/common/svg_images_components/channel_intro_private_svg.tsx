@@ -70,7 +70,7 @@ const PrivateChannelIntroSvg = (props: SvgProps) => (
             />
             <path
                 d='M110.748 91.5258L119 100V56C119 54.8954 118.105 54 117 54H76.0005C74.8959 54 74.0005 54.8954 74.0005 56V88.9211C74.0005 90.0256 74.8959 90.9211 76.0005 90.9211H109.316C109.855 90.9211 110.372 91.1391 110.748 91.5258Z'
-                fill='#28427B'
+                fill='var(--indigo-400)'
             />
             <circle
                 opacity='0.48'
@@ -171,7 +171,7 @@ const PrivateChannelIntroSvg = (props: SvgProps) => (
                 cx='78'
                 cy='19'
                 r='19'
-                fill='#32539A'
+                fill='var(--indigo-300)'
             />
             <path
                 d='M98 49L80 49'

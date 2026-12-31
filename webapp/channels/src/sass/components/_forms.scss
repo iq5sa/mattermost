@@ -196,7 +196,7 @@
 .form-control[readonly],
 fieldset[disabled] .form-control,
 .backstage-form .form-control[disabled] {
-    background-color: #f9f9f9;
+    background-color: rgba(var(--center-channel-color-rgb), 0.04);
 }
 
 input[type="file"]:focus,

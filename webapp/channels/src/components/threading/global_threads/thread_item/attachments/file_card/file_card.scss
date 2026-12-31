@@ -37,10 +37,10 @@
 
     &__attachment {
         margin-right: 4px;
-        color: rgba(var(--center-channel-color-rgb), 0.5);
+        color: rgba(var(--center-channel-color-rgb), 0.64);
 
         &[class*='text'] {
-            color: rgba(var(--center-channel-color-rgb), 0.5);
+            color: rgba(var(--center-channel-color-rgb), 0.64);
         }
 
         &[class*='excel'] {

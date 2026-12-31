@@ -1,0 +1,81 @@
+{
+  "brand": {
+    "name": "Alkafeel-Whatsapp",
+    "primary": "#087F5B",
+    "secondary": "#065F46",
+    "accent": "#D4AF37",
+    "accentTextLight": "#9A7415",
+    "dark": "#0B141A",
+    "light": "#D1FAE5"
+  },
+  "themes": {
+    "light": {
+      "name": "Al-Kafeel Emerald",
+      "primary": "#087F5B",
+      "primaryDark": "#065F46",
+      "primaryLight": "#D1FAE5",
+      "secondary": "#0F172A",
+      "accent": "#D4AF37",
+      "background": "#F8FAFC",
+      "sidebar": "#0F172A",
+      "surface": "#FFFFFF",
+      "surfaceElevated": "#F1F5F9",
+      "text": "#1E293B",
+      "muted": "#64748B",
+      "border": "#E2E8F0",
+      "semantic": {
+        "success": "#15803D",
+        "warning": "#B45309",
+        "danger": "#B91C1C",
+        "info": "#0369A1"
+      }
+    },
+    "dark": {
+      "name": "Dark Emerald",
+      "primary": "#10B981",
+      "primaryDark": "#059669",
+      "primaryLight": "#064E3B",
+      "accent": "#D4AF37",
+      "background": "#0B141A",
+      "sidebar": "#111B21",
+      "surface": "#1F2C34",
+      "surfaceElevated": "#263640",
+      "text": "#E9EDEF",
+      "muted": "#8696A0",
+      "border": "#2A3942",
+      "semantic": {
+        "success": "#22C55E",
+        "warning": "#F59E0B",
+        "danger": "#EF4444",
+        "info": "#38BDF8"
+      }
+    }
+  },
+  "alternativePalettes": {
+    "modernWhatsApp": {
+      "name": "Modern WhatsApp",
+      "primary": "#128C7E",
+      "primaryDark": "#075E54",
+      "secondary": "#25D366",
+      "background": "#F5F7F6",
+      "surface": "#FFFFFF",
+      "text": "#202C33",
+      "muted": "#667781",
+      "border": "#E9EDEF"
+    },
+    "corporateNavy": {
+      "name": "Corporate Navy",
+      "primary": "#164E63",
+      "primaryDark": "#083344",
+      "secondary": "#0D9488",
+      "accent": "#38BDF8",
+      "background": "#F1F5F9",
+      "surface": "#FFFFFF",
+      "text": "#0F172A",
+      "muted": "#64748B"
+    }
+  },
+  "rtl": {
+    "preservePalette": true
+  }
+}

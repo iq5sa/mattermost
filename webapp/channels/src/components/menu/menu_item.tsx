@@ -271,7 +271,7 @@ export const MenuItemStyled = styled(MuiMenuItem, {
                 },
 
                 '&.Mui-focusVisible': {
-                    boxShadow: isRegular ? '0 0 0 2px var(--sidebar-text-active-border) inset' : '0 0 0 2px rgba(var(--button-color-rgb), 0.16) inset',
+                    boxShadow: isRegular ? '0 0 0 2px var(--center-channel-accent) inset' : '0 0 0 2px rgba(var(--button-color-rgb), 0.16) inset',
                     backgroundColor: isRegular ? 'var(--center-channel-bg)' : 'var(--error-text)',
                     color: isDestructive && 'var(--button-color)',
                 },

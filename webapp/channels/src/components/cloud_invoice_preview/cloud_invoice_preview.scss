@@ -10,13 +10,13 @@
         display: block;
         padding-bottom: 0;
         border: none;
-        background-color: #fff !important;
-        color: #3f4350;
+        background-color: var(--surface-bg) !important;
+        color: var(--center-channel-color);
 
         .close {
             margin-top: auto;
             margin-bottom: auto;
-            color: rgba(#3f4350, 0.75) !important;
+            color: rgba(var(--center-channel-color-rgb), 0.75) !important;
         }
 
         .modal-title {
@@ -29,7 +29,7 @@
 
         .subtitle {
             margin-top: 10px;
-            color: rgba(#3d3c40, 0.75);
+            color: rgba(var(--center-channel-color-rgb), 0.75);
             font-family: 'Metropolis';
             font-size: 14px;
             font-style: normal;
@@ -58,11 +58,11 @@
         padding: 0;
 
         .view-image__loading {
-            background-color: #fff;
+            background-color: var(--surface-bg);
             color: #fff;
 
             .fa {
-                color: #3f4350;
+                color: var(--center-channel-color);
             }
         }
     }

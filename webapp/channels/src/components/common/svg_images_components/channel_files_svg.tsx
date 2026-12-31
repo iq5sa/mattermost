@@ -51,7 +51,7 @@ export function ChannelFilesSVG(props: React.HTMLAttributes<HTMLSpanElement>) {
                     width='67'
                     height='82'
                     rx='2'
-                    fill='#28427B'
+                    fill='var(--indigo-400)'
                 />
                 <rect
                     x='27'
@@ -151,7 +151,7 @@ export function ChannelFilesSVG(props: React.HTMLAttributes<HTMLSpanElement>) {
                     />
                     <path
                         d='M46.3596 58.6485C49.1131 57.8011 51.3111 55.4907 51.8667 52.461L44 51L46.3596 58.6485Z'
-                        fill='#28427B'
+                        fill='var(--indigo-400)'
                     />
                     <path
                         d='M46.62 53.7927C48.1539 52.3373 48.2244 49.9066 46.7774 48.3638C45.3304 46.8209 42.9139 46.75 41.3799 48.2055C39.846 49.6609 39.7756 52.0916 41.2226 53.6344C42.6696 55.1773 45.0861 55.2482 46.62 53.7927Z'

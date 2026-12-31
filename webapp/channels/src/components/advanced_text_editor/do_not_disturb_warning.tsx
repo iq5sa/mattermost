@@ -16,7 +16,7 @@ const Container = styled.div`
 `;
 
 const Icon = styled.i`
-    color: #d24b4e;
+    color: var(--error-text);
     font-size: 14px;
     margin-right: 2px;
 `;

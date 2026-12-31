@@ -44,7 +44,7 @@
                     }
 
                     .DataGrid_searchIcon {
-                        color: rgba(var(--center-channel-color-rgb), 0.5);
+                        color: rgba(var(--center-channel-color-rgb), 0.64);
                     }
                 }
             }
@@ -69,7 +69,7 @@
 
             &_footer {
                 background: var(--center-channel-bg);
-                color: rgba(var(--center-channel-color-rgb), 0.5);
+                color: rgba(var(--center-channel-color-rgb), 0.64);
             }
         }
 
@@ -101,7 +101,7 @@
                 }
 
                 .DataGrid_searchIcon {
-                    color: rgba(var(--center-channel-color-rgb), 0.5);
+                    color: rgba(var(--center-channel-color-rgb), 0.64);
                 }
             }
         }
@@ -142,7 +142,7 @@
 
         .DataGrid_footer {
             background: var(--center-channel-bg);
-            color: rgba(var(--center-channel-color-rgb), 0.5);
+            color: rgba(var(--center-channel-color-rgb), 0.64);
         }
     }
 }

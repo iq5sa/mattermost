@@ -100,7 +100,7 @@ export function MentionsSVG(props: React.HTMLAttributes<HTMLSpanElement>) {
                     cx='78'
                     cy='19'
                     r='19'
-                    fill='#32539A'
+                    fill='var(--indigo-300)'
                 />
                 <path
                     d='M73 49L94 49L94 37'

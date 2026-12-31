@@ -6,7 +6,7 @@
             .enforce-checkbox-label {
                 display: flex;
                 align-items: center;
-                color: #3d3c40;
+                color: var(--center-channel-color);
                 cursor: pointer;
                 
                 input[type="checkbox"] {
@@ -18,7 +18,7 @@
 
         .confirmation {
             margin-top: 20px;
-            color: #3d3c40;
+            color: var(--center-channel-color);
             font-weight: 600;
         }
     }
@@ -29,13 +29,13 @@
             border: none;
             border-radius: 4px;
             margin-right: 10px;
-            background: #f2f4f8;
-            color: #3d3c40;
+            background: rgba(var(--center-channel-color-rgb), 0.04);
+            color: var(--center-channel-color);
             font-size: 14px;
             font-weight: 600;
 
             &:hover {
-                background: #e8eaed;
+                background: rgba(var(--center-channel-color-rgb), 0.08);
             }
         }
 
@@ -43,13 +43,13 @@
             padding: 10px 16px;
             border: none;
             border-radius: 4px;
-            background: #C74A4A;
-            color: white;
+            background: var(--error-text);
+            color: var(--semantic-color-contrast);
             font-size: 14px;
             font-weight: 600;
 
             &:hover {
-                background: #b73535;
+                background: color-mix(in srgb, var(--error-text) 90%, #000);
             }
         }
         
@@ -57,13 +57,13 @@
             padding: 10px 16px;
             border: none;
             border-radius: 4px;
-            background: #166de0;
-            color: white;
+            background: var(--button-bg);
+            color: var(--button-color);
             font-size: 14px;
             font-weight: 600;
 
             &:hover {
-                background: #0f5fc0;
+                background: color-mix(in srgb, var(--button-bg) 90%, #000);
             }
         }
     }

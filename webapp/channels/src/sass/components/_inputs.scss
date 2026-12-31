@@ -11,10 +11,6 @@
         padding-left: 23px;
     }
 
-    a {
-        opacity: 0.5;
-    }
-
     .help-link {
         margin-right: 5px;
     }
@@ -122,7 +118,7 @@ input::-webkit-file-upload-button {
         cursor: pointer;
 
         &:read-only {
-            background-color: variables.$white;
+            background-color: var(--surface-bg);
         }
     }
 }

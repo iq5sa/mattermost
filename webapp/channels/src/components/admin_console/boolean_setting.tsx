@@ -40,7 +40,7 @@ export const Label = styled.label<{isDisabled: boolean}>`
         margin: 0;
         -webkit-appearance: none;
         appearance: none;
-        background-color: white;
+        background-color: var(--surface-bg);
         color: rgba(var(--center-channel-color-rgb), 0.24);
         cursor: pointer;
         font: inherit;

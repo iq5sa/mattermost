@@ -83,7 +83,7 @@ var config = {
             },
             {
                 test: /\.(css|scss)$/,
-                exclude: /\/highlight\.js\//,
+                exclude: /[\\/]highlight\.js[\\/]/,
                 use: [
                     DEV ? 'style-loader' : MiniCssExtractPlugin.loader,
                     {
@@ -113,7 +113,7 @@ var config = {
                 type: 'asset/resource',
             },
             {
-                test: /\/highlight\.js\/.*\.css$/,
+                test: /[\\/]highlight\.js[\\/].*\.css$/,
                 type: 'asset/resource',
             },
         ],
@@ -209,7 +209,8 @@ var config = {
             short_name: 'Mattermost',
             start_url: '..',
             description: 'Mattermost is an open source, self-hosted Slack-alternative',
-            background_color: '#ffffff',
+            background_color: '#F8FAFC',
+            theme_color: '#065F46',
             inject: true,
             ios: true,
             fingerprints: false,

@@ -11,7 +11,7 @@
     line-height: 24px;
 
     &:hover {
-        background-color: var(--center-channel-color-8, rgba(63, 67, 80, 0.08));
+        background-color: rgba(var(--center-channel-color-rgb), 0.08);
     }
 
 
@@ -23,11 +23,11 @@
 
 
     &.search-teams-selector-menu-button__different-team, &[aria-expanded="true"] {
-        background: var(--button-bg-8, rgba(28, 88, 217, 0.08));
+        background: rgba(var(--button-bg-rgb), 0.08);
         color: var(--button-bg, #1c58d9);
 
         &:hover {
-            background-color: var(--center-channel-color-8, rgba(63, 67, 80, 0.08));
+            background-color: rgba(var(--center-channel-color-rgb), 0.08);
         }
     }
 }

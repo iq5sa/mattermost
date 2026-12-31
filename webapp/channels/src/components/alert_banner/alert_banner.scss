@@ -55,28 +55,28 @@
 
     .AlertBanner__buttonLeft {
         &:hover {
-            background: #1156b2;
+            background: color-mix(in srgb, var(--button-bg) 90%, #000);
         }
 
         padding: 10px 16px;
         border: none;
         border-radius: 4px;
         background: var(--button-bg);
-        color: white;
+        color: var(--button-color);
         font-size: 12px;
         font-weight: 600;
     }
 
     .AlertBanner__buttonRight {
         &:hover {
-            background: #1c58d91f;
+            background: rgba(var(--button-bg-rgb), 0.12);
         }
 
         padding: 10px 16px;
         border: none;
         border-radius: 4px;
-        background: rgba(28, 88, 217, 0.08);
-        color: #1c58d9;
+        background: rgba(var(--button-bg-rgb), 0.08);
+        color: var(--link-color);
         margin-inline-start: 4px;
     }
 }
@@ -89,7 +89,7 @@
     background: none;
 
     &:hover {
-        background: rgba(0, 0, 0, 0.08);
+        background: rgba(var(--center-channel-color-rgb), 0.08);
     }
 }
 
@@ -104,11 +104,11 @@
     }
 
     &.info {
-        border-color: rgba(var(--sidebar-text-active-border-rgb), 0.24);
-        background: rgba(var(--sidebar-text-active-border-rgb), 0.08);
+        border-color: rgba(var(--semantic-color-info), 0.24);
+        background: rgba(var(--semantic-color-info), 0.08);
 
         .AlertBanner__icon {
-            color: var(--sidebar-text-active-border);
+            color: rgb(var(--semantic-color-info));
         }
     }
 

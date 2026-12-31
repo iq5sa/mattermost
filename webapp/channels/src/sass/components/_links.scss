@@ -31,10 +31,10 @@ button.style--link {
 }
 
 .text-danger {
-    color: color.adjust(variables.$red, $saturation: -20%);
+    color: var(--error-text);
 
     &:hover,
     &:focus {
-        color: color.adjust(variables.$red, $saturation: -20%);
+        color: var(--error-text);
     }
 }

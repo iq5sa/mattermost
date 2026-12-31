@@ -75,6 +75,9 @@ const MultiSelectSetting: React.FC<Props> = ({
             setByEnv={setByEnv}
         >
             <ReactSelect
+                className='react-select'
+                classNamePrefix='react-select'
+                classNames={{control: () => 'react-select-auto'}}
                 id={id}
                 isMulti={true}
                 getOptionLabel={getOptionLabel}

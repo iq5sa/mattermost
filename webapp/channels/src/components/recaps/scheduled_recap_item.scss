@@ -62,7 +62,7 @@
     .scheduled-recap-run-stats {
         display: flex;
         align-items: center;
-        color: rgba(var(--center-channel-color-rgb), 0.56);
+        color: rgba(var(--center-channel-color-rgb), 0.64);
         font-size: 11px;
         gap: 6px;
         opacity: 0;
@@ -92,7 +92,7 @@
         border: none;
         border-radius: var(--radius-s);
         background: none;
-        color: rgba(var(--center-channel-color-rgb), 0.56);
+        color: rgba(var(--center-channel-color-rgb), 0.64);
         cursor: pointer;
 
         &:hover {

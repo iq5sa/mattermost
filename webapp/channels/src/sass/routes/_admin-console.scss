@@ -158,10 +158,10 @@
 
     .form-control {
         border: 1px solid variables.$light-gray;
-        background-color: variables.$white;
+        background-color: var(--surface-bg);
 
         &:focus:not(.Input) {
-            border-color: #66afe9;
+            border-color: var(--button-bg);
             box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075),
                 0 0 8px rgba(102, 175, 233, 0.75);
             outline: 0;
@@ -194,7 +194,7 @@
         padding: 10px;
         border: variables.$border-gray;
         margin-top: 14px;
-        background-color: white;
+        background-color: var(--surface-bg);
 
         &:has(.LoadingSpinner) {
             display: flex;
@@ -208,7 +208,7 @@
         height: 100%;
         min-height: 600px;
         padding: 0 40px 20px;
-        background-color: #f1f1f1;
+        background-color: rgba(var(--center-channel-color-rgb), 0.04);
     }
 
     .form-horizontal {
@@ -277,11 +277,11 @@
                 padding: 12px 14px;
                 border: variables.$border-gray;
                 margin: 0;
-                background: variables.$white;
+                background: var(--surface-bg);
             }
 
             hr {
-                border-color: #ddd;
+                border-color: rgba(var(--center-channel-color-rgb), 0.16);
                 margin: 0.8em 0;
             }
 
@@ -299,7 +299,7 @@
         padding: 0.8em 1.5rem;
         border: variables.$border-gray;
         margin: 4px 0 2em;
-        background: variables.$white;
+        background: var(--surface-bg);
         font-size: 0.95em;
 
         &.banner--url {
@@ -319,7 +319,7 @@
         .banner__url {
             padding: 0.7em 1em;
             border-radius: 2px;
-            background: functions.alpha-color(variables.$black, 0.07);
+            background: rgba(var(--center-channel-color-rgb), 0.07);
             word-break: break-all;
         }
 
@@ -333,9 +333,9 @@
         }
 
         &.warning {
-            border-color: #faebcc;
-            background: #fcf8e3;
-            color: #8a6d3b;
+            border-color: rgba(var(--semantic-color-warning), 0.24);
+            background: rgba(var(--semantic-color-warning), 0.08);
+            color: var(--center-channel-color);
         }
     }
 
@@ -387,7 +387,7 @@
 
             .fa {
                 margin-top: 8px;
-                color: #aaa;
+                color: rgba(var(--center-channel-color-rgb), 0.64);
                 float: right;
                 font-size: 18px;
             }
@@ -413,7 +413,7 @@
     .member-list-holder {
         overflow: visible;
         padding: 5px 0;
-        background: variables.$white;
+        background: var(--surface-bg);
 
         .more-modal__list {
             overflow: visible;
@@ -440,8 +440,8 @@
         align-items: center;
         justify-content: space-between;
         padding: 12px 20px;
-        border-bottom: 1px solid functions.alpha-color(variables.$black, 0.1);
-        background: white;
+        border-bottom: 1px solid rgba(var(--center-channel-color-rgb), 0.1);
+        background: var(--surface-bg);
         font-family: Metropolis, sans-serif;
         font-size: 22px;
         font-weight: 600;
@@ -502,20 +502,20 @@
         flex: 0 0 60px;
         align-items: center;
         padding: 0 10px;
-        border-top: 1px solid functions.alpha-color(variables.$black, 0.1);
-        background: white;
+        border-top: 1px solid rgba(var(--center-channel-color-rgb), 0.1);
+        background: var(--surface-bg);
 
         .save-button {
             min-width: 100px;
             height: 34px;
             margin: 0 10px;
             background: variables.$light-gray;
-            color: functions.alpha-color(variables.$black, 0.5);
+            color: rgba(var(--center-channel-color-rgb), 0.64);
             opacity: 1;
 
             &.btn-primary {
                 background: variables.$primary-color;
-                color: variables.$white;
+                color: var(--button-color);
             }
         }
 
@@ -532,7 +532,7 @@
 
             &:hover {
                 background-color: variables.$primary-color;
-                color: variables.$white;
+                color: var(--button-color);
             }
         }
 
@@ -562,19 +562,19 @@
     }
 
     .status-icon-success {
-        color: #69c169;
+        color: rgb(var(--semantic-color-success));
     }
 
     .status-icon-warning {
-        color: #eac262;
+        color: rgb(var(--semantic-color-warning));
     }
 
     .status-icon-error {
-        color: #ea6262;
+        color: var(--error-text);
     }
 
     .suggestion--selected {
-        background-color: #e2e2e2;
+        background-color: rgba(var(--center-channel-color-rgb), 0.08);
     }
 
     .trial {
@@ -612,7 +612,7 @@
     padding: 5px;
     border: variables.$border-gray;
     margin: 20px 0 10px;
-    background-color: variables.$white;
+    background-color: var(--surface-bg);
 
     &--full-height {
         max-height: none;
@@ -621,7 +621,7 @@
 
 .admin-console__disabled-text {
     margin: 10px 0 0 15px;
-    color: #777;
+    color: rgba(var(--center-channel-color-rgb), 0.64);
 }
 
 .admin-sidebar {
@@ -631,7 +631,7 @@
     width: 220px;
     min-height: 0;
     flex-direction: column;
-    background: #111;
+    background: var(--sidebar-bg);
     grid-area: lhs;
 
     .filter-container {
@@ -644,23 +644,23 @@
             width: 16px;
             height: 16px;
             fill: rgba(var(--sys-sidebar-text-rgb), 0.75);
-            stroke: #999;
+            stroke: rgba(var(--sidebar-text-rgb), 0.64);
         }
 
         .filter {
             width: 204px;
             padding: 5px 36px;
-            border: 1px solid #666;
+            border: 1px solid rgba(var(--sidebar-text-rgb), 0.4);
             border-radius: 20px;
             margin: 8px;
-            background: rgba(255, 255, 255, 0.05);
-            color: variables.$white;
+            background: rgba(var(--sidebar-text-rgb), 0.08);
+            color: var(--sidebar-text);
             font-size: 14px;
             outline: none;
 
             &:focus,
             &.active {
-                border: 2px solid variables.$primary-color;
+                border: 2px solid var(--sidebar-text-active-border);
                 margin: 7px;
             }
         }
@@ -669,7 +669,7 @@
             .input-clear-x {
                 position: absolute;
                 right: 16px;
-                color: variables.$white;
+                color: var(--sidebar-text);
                 font-weight: bold;
             }
         }
@@ -688,7 +688,8 @@
 
     mark {
         border-radius: 5%;
-        background-color: variables.$highlight-color;
+        background-color: var(--mention-bg);
+        color: var(--mention-color);
     }
 
     body.announcement-bar--fixed & {
@@ -731,8 +732,8 @@
 
         .category-title {
             padding: 10px 12px;
-            background: functions.alpha-color(variables.$white, 0.15);
-            color: variables.$white;
+            background: rgba(var(--sidebar-text-rgb), 0.15);
+            color: var(--sidebar-text);
             line-height: 15.4px;
             text-transform: uppercase;
 
@@ -780,7 +781,7 @@
 
                 &:hover,
                 &:focus {
-                    color: functions.alpha-color(variables.$white, 0.5);
+                    color: rgba(var(--sidebar-text-rgb), 0.64);
                 }
             }
         }
@@ -797,8 +798,8 @@
         padding: 0 4px 0 4px;
         border-radius: 4px;
         margin-left: 8px;
-        background-color: rgba(255, 255, 255, 0.75);
-        color: rgba(61, 60, 64, 1);
+        background-color: rgba(var(--sidebar-text-rgb), 0.8);
+        color: var(--sidebar-bg);
         font-size: 10px;
         font-weight: 600;
         text-transform: uppercase;
@@ -812,7 +813,7 @@
         height: 100%;
 
         i {
-            color: functions.alpha-color(variables.$white, 0.5);
+            color: rgba(var(--sidebar-text-rgb), 0.64);
             font-size: 14px;
             line-height: 14px;
         }
@@ -832,7 +833,7 @@
     .sidebar-subsection-title {
         position: relative;
         display: block;
-        color: functions.alpha-color(variables.$white, 0.5);
+        color: rgba(var(--sidebar-text-rgb), 0.64);
         font-size: 13px;
 
         &:focus {
@@ -840,29 +841,29 @@
         }
 
         &:hover {
-            color: color.adjust(variables.$primary-color, $lightness: 10%);
+            color: var(--sidebar-text);
             text-decoration: none;
 
             i {
-                color: color.adjust(variables.$primary-color, $lightness: 10%);
+                color: var(--sidebar-text);
             }
         }
 
         &--active {
-            background: functions.alpha-color(variables.$white, 0.1);
-            color: variables.$white;
+            background: rgba(var(--sidebar-text-rgb), 0.1);
+            color: var(--sidebar-text);
 
             i {
-                color: variables.$white;
+                color: var(--sidebar-text);
             }
 
             &:hover,
             &:focus {
-                background: functions.alpha-color(variables.$white, 0.1);
-                color: variables.$white;
+                background: rgba(var(--sidebar-text-rgb), 0.1);
+                color: var(--sidebar-text);
 
                 i {
-                    color: variables.$white;
+                    color: var(--sidebar-text);
                 }
             }
 
@@ -871,7 +872,7 @@
                 top: 2px;
                 right: -1px;
                 display: inline-block;
-                color: whitesmoke;
+                color: var(--sidebar-text-active-border);
                 content: "\f0d9";
                 font: normal normal normal 26px/1 FontAwesome;
                 -moz-osx-font-smoothing: grayscale;
@@ -895,7 +896,7 @@
         .fa {
             position: relative;
             right: -2px;
-            color: variables.$white;
+            color: var(--sidebar-text);
             font-size: 13px;
         }
 
@@ -976,7 +977,7 @@
 
         .btn-tertiary {
             &.danger {
-                color: #c55151;
+                color: var(--error-text);
             }
         }
 

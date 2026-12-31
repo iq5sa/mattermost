@@ -47,7 +47,7 @@
         }
 
         &--info {
-            border-color: rgba(var(--sidebar-text-active-border-rgb), 0.16);
+            border-color: rgba(var(--semantic-color-info), 0.16);
             background: rgba(var(--button-bg-rgb), 0.04);
 
             .ReportNotice__icon {

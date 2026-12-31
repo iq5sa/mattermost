@@ -21,7 +21,7 @@ const EmptyBillingHistorySvg = (props: SvgProps) => (
             width='126'
             height='36'
             rx='5.625'
-            fill='#1C58D9'
+            fill='var(--button-bg)'
             fillOpacity='0.12'
         />
         <rect
@@ -30,7 +30,7 @@ const EmptyBillingHistorySvg = (props: SvgProps) => (
             width='130.5'
             height='37.5'
             rx='5.625'
-            fill='#1C58D9'
+            fill='var(--button-bg)'
             fillOpacity='0.12'
         />
         <rect
@@ -39,7 +39,7 @@ const EmptyBillingHistorySvg = (props: SvgProps) => (
             width='72.1826'
             height='88.3429'
             rx='3'
-            fill='#28427B'
+            fill='var(--indigo-400)'
         />
         <rect
             x='34.5'

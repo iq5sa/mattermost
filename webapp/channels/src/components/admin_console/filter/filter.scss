@@ -95,7 +95,7 @@
 
         .FilterList_name {
             padding-bottom: 12px;
-            color: rgba(var(--sys-center-channel-color-rgb), 0.5);
+            color: rgba(var(--sys-center-channel-color-rgb), 0.64);
             font-size: 12px;
             font-weight: 600;
         }
@@ -127,7 +127,7 @@
 
             &__indicator {
                 padding: 9px;
-                color: rgba(var(--sys-center-channel-color-rgb), 0.56);
+                color: rgba(var(--sys-center-channel-color-rgb), 0.64);
                 cursor: pointer;
 
                 > svg {

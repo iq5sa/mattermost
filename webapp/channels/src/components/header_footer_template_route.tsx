@@ -6,12 +6,21 @@ import type {ComponentType} from 'react';
 import {Route} from 'react-router-dom';
 import type {RouteProps} from 'react-router-dom';
 
+import {useUserTheme} from 'components/theme_provider';
+
 const HeaderFooterTemplate = React.lazy(() => import('components/header_footer_template/header_footer_template'));
 const LoggedIn = React.lazy(() => import('components/logged_in'));
 
 interface Props extends RouteProps {
     component: ComponentType<any>;
 }
+
+// This doesn't use WithUserTheme because these pages aren't styled by the CSS that depends on the app__body class.
+const UserTheme = ({children}: {children: React.ReactNode}) => {
+    useUserTheme();
+
+    return <>{children}</>;
+};
 
 export const HFTRoute = ({component: Component, ...rest}: Props) => (
     <Route
@@ -33,9 +42,11 @@ export const LoggedInHFTRoute = ({component: Component, ...rest}: Props) => (
             <React.Suspense fallback={null}>
                 <LoggedIn {...props}>
                     <React.Suspense fallback={null}>
-                        <HeaderFooterTemplate {...props}>
-                            <Component {...props}/>
-                        </HeaderFooterTemplate>
+                        <UserTheme>
+                            <HeaderFooterTemplate {...props}>
+                                <Component {...props}/>
+                            </HeaderFooterTemplate>
+                        </UserTheme>
                     </React.Suspense>
                 </LoggedIn>
             </React.Suspense>

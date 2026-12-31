@@ -117,7 +117,7 @@
 .BillingSummary__lastInvoice-hasMoreItems {
     display: flex;
     align-items: center;
-    color: #166de0;
+    color: var(--link-color);
 
     .BillingSummary__lastInvoice-chargeDescription {
         &:hover {

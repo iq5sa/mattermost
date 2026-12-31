@@ -48,7 +48,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
       tabindex="0"
     />
     <div
-      class="MuiPaper-root-jrNovL xmIEL MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
+      class="MuiPaper-root-jrNovL doteJf MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
       style="opacity: 1; transform: scale(1, 1); transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,transform 100ms cubic-bezier(0.4, 0, 0.2, 1) 0ms; top: 0px; left: 0px; transform-origin: 0px 0px;"
       tabindex="-1"
     >
@@ -60,7 +60,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         tabindex="-1"
       >
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="channelOpenInNewWindow"
           role="menuitem"
           tabindex="0"
@@ -89,10 +89,10 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="markAsUnread-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -120,7 +120,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="favorite-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -152,7 +152,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="mute-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -181,14 +181,14 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="copyLink-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -217,7 +217,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         </li>
         <li
           aria-haspopup="true"
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="addMembers-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -253,7 +253,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
           class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY fMgZOu"
@@ -341,7 +341,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
       tabindex="0"
     />
     <div
-      class="MuiPaper-root-jrNovL xmIEL MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
+      class="MuiPaper-root-jrNovL doteJf MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
       style="opacity: 1; transform: scale(1, 1); transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,transform 100ms cubic-bezier(0.4, 0, 0.2, 1) 0ms; top: 0px; left: 0px; transform-origin: 0px 0px;"
       tabindex="-1"
     >
@@ -353,7 +353,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         tabindex="-1"
       >
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="channelOpenInNewWindow"
           role="menuitem"
           tabindex="0"
@@ -382,10 +382,10 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="markAsUnread-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -413,7 +413,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="favorite-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -445,7 +445,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="mute-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -474,14 +474,14 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="copyLink-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -510,7 +510,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         </li>
         <li
           aria-haspopup="true"
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="addMembers-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -546,7 +546,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
           class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY fMgZOu"
@@ -634,7 +634,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
       tabindex="0"
     />
     <div
-      class="MuiPaper-root-jrNovL xmIEL MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
+      class="MuiPaper-root-jrNovL doteJf MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
       style="opacity: 1; transform: scale(1, 1); transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,transform 100ms cubic-bezier(0.4, 0, 0.2, 1) 0ms; top: 0px; left: 0px; transform-origin: 0px 0px;"
       tabindex="-1"
     >
@@ -646,7 +646,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         tabindex="-1"
       >
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="channelOpenInNewWindow"
           role="menuitem"
           tabindex="0"
@@ -675,10 +675,10 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="markAsUnread-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -706,7 +706,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="favorite-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -738,7 +738,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="mute-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -767,14 +767,14 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="copyLink-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -803,7 +803,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         </li>
         <li
           aria-haspopup="true"
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="addMembers-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -839,7 +839,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should match sn
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
           class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY fMgZOu"
@@ -927,7 +927,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
       tabindex="0"
     />
     <div
-      class="MuiPaper-root-jrNovL xmIEL MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
+      class="MuiPaper-root-jrNovL doteJf MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
       style="opacity: 1; transform: scale(1, 1); transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,transform 100ms cubic-bezier(0.4, 0, 0.2, 1) 0ms; top: 0px; left: 0px; transform-origin: 0px 0px;"
       tabindex="-1"
     >
@@ -939,7 +939,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         tabindex="-1"
       >
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="channelOpenInNewWindow"
           role="menuitem"
           tabindex="0"
@@ -968,10 +968,10 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="markAsUnread-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -999,7 +999,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="favorite-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1031,7 +1031,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="mute-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1060,11 +1060,11 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
           class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY fMgZOu"
@@ -1152,7 +1152,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
       tabindex="0"
     />
     <div
-      class="MuiPaper-root-jrNovL xmIEL MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
+      class="MuiPaper-root-jrNovL doteJf MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
       style="opacity: 1; transform: scale(1, 1); transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,transform 100ms cubic-bezier(0.4, 0, 0.2, 1) 0ms; top: 0px; left: 0px; transform-origin: 0px 0px;"
       tabindex="-1"
     >
@@ -1164,7 +1164,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         tabindex="-1"
       >
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="channelOpenInNewWindow"
           role="menuitem"
           tabindex="0"
@@ -1193,10 +1193,10 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="markAsUnread-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1224,7 +1224,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="favorite-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1256,7 +1256,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="mute-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1285,14 +1285,14 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="copyLink-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1321,7 +1321,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <li
           aria-haspopup="true"
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="addMembers-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1413,7 +1413,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
       tabindex="0"
     />
     <div
-      class="MuiPaper-root-jrNovL xmIEL MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
+      class="MuiPaper-root-jrNovL doteJf MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
       style="opacity: 1; transform: scale(1, 1); transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,transform 100ms cubic-bezier(0.4, 0, 0.2, 1) 0ms; top: 0px; left: 0px; transform-origin: 0px 0px;"
       tabindex="-1"
     >
@@ -1425,7 +1425,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         tabindex="-1"
       >
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="channelOpenInNewWindow"
           role="menuitem"
           tabindex="0"
@@ -1454,10 +1454,10 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="markAsUnread-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1485,7 +1485,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="unfavorite-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1514,7 +1514,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="mute-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1543,14 +1543,14 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="copyLink-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1579,7 +1579,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <li
           aria-haspopup="true"
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="addMembers-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1615,7 +1615,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
           class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY fMgZOu"
@@ -1703,7 +1703,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
       tabindex="0"
     />
     <div
-      class="MuiPaper-root-jrNovL xmIEL MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
+      class="MuiPaper-root-jrNovL doteJf MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
       style="opacity: 1; transform: scale(1, 1); transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,transform 100ms cubic-bezier(0.4, 0, 0.2, 1) 0ms; top: 0px; left: 0px; transform-origin: 0px 0px;"
       tabindex="-1"
     >
@@ -1715,7 +1715,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         tabindex="-1"
       >
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="channelOpenInNewWindow"
           role="menuitem"
           tabindex="0"
@@ -1744,10 +1744,10 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="markAsUnread-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1775,7 +1775,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="favorite-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1807,7 +1807,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="unmute-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1836,14 +1836,14 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="copyLink-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1872,7 +1872,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <li
           aria-haspopup="true"
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="addMembers-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -1908,7 +1908,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
           class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY fMgZOu"
@@ -1996,7 +1996,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
       tabindex="0"
     />
     <div
-      class="MuiPaper-root-jrNovL xmIEL MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
+      class="MuiPaper-root-jrNovL doteJf MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
       style="opacity: 1; transform: scale(1, 1); transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,transform 100ms cubic-bezier(0.4, 0, 0.2, 1) 0ms; top: 0px; left: 0px; transform-origin: 0px 0px;"
       tabindex="-1"
     >
@@ -2008,7 +2008,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         tabindex="-1"
       >
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="channelOpenInNewWindow"
           role="menuitem"
           tabindex="0"
@@ -2037,10 +2037,10 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="markAsUnread-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2068,7 +2068,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="favorite-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2100,7 +2100,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="mute-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2129,14 +2129,14 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="copyLink-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2165,7 +2165,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <li
           aria-haspopup="true"
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="addMembers-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2201,7 +2201,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
           class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY fMgZOu"
@@ -2289,7 +2289,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
       tabindex="0"
     />
     <div
-      class="MuiPaper-root-jrNovL xmIEL MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
+      class="MuiPaper-root-jrNovL doteJf MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
       style="opacity: 1; transform: scale(1, 1); transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,transform 100ms cubic-bezier(0.4, 0, 0.2, 1) 0ms; top: 0px; left: 0px; transform-origin: 0px 0px;"
       tabindex="-1"
     >
@@ -2301,7 +2301,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         tabindex="-1"
       >
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="channelOpenInNewWindow"
           role="menuitem"
           tabindex="0"
@@ -2330,10 +2330,10 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="markAsUnread-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2361,7 +2361,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="favorite-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2393,7 +2393,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="mute-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2422,14 +2422,14 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="copyLink-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2458,7 +2458,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <li
           aria-haspopup="true"
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="addMembers-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2494,7 +2494,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
           class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY fMgZOu"
@@ -2582,7 +2582,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
       tabindex="0"
     />
     <div
-      class="MuiPaper-root-jrNovL xmIEL MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
+      class="MuiPaper-root-jrNovL doteJf MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper-mFrfA diqnhj MuiPopover-paper"
       style="opacity: 1; transform: scale(1, 1); transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,transform 100ms cubic-bezier(0.4, 0, 0.2, 1) 0ms; top: 0px; left: 0px; transform-origin: 0px 0px;"
       tabindex="-1"
     >
@@ -2594,7 +2594,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         tabindex="-1"
       >
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters Mui-focusVisible MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="channelOpenInNewWindow"
           role="menuitem"
           tabindex="0"
@@ -2623,10 +2623,10 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="markAsRead-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2654,7 +2654,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="favorite-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2686,7 +2686,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
           </div>
         </li>
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="mute-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2715,14 +2715,14 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="copyLink-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2751,7 +2751,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <li
           aria-haspopup="true"
-          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY jmUrfe"
+          class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY hOsTBO"
           id="addMembers-channel_id"
           role="menuitem"
           tabindex="-1"
@@ -2787,7 +2787,7 @@ exports[`components/sidebar/sidebar_channel/sidebar_channel_menu should show cor
         </li>
         <hr
           aria-orientation="vertical"
-          class="MuiDivider-root-ermPAM jKcMpH MuiDivider-root MuiDivider-fullWidth"
+          class="MuiDivider-root-ermPAM dbHLOB MuiDivider-root MuiDivider-fullWidth"
         />
         <li
           class="MuiButtonBase-root-JDVeC cxEgXn MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root-dXjcMb iLWjgG MuiMenuItem-root MuiMenuItem-gutters sc-grYavY fMgZOu"

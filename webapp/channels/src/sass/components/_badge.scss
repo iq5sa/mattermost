@@ -22,7 +22,7 @@
 
             &.urgent {
                 background-color: var(--dnd-indicator);
-                color: #fff;
+                color: var(--semantic-color-contrast);
             }
         }
 
@@ -33,7 +33,7 @@
 
             &.urgent {
                 background-color: var(--dnd-indicator);
-                color: #fff;
+                color: var(--semantic-color-contrast);
             }
         }
     }

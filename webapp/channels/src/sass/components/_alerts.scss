@@ -9,8 +9,8 @@
 }
 
 .alert-grey {
-    background: #f2f2f2;
-    color: #999;
+    background: rgba(var(--center-channel-color-rgb), 0.04);
+    color: rgba(var(--center-channel-color-rgb), 0.64);
 }
 
 .alert--confirm {

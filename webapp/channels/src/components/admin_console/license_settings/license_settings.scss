@@ -46,7 +46,7 @@
 
 .banner-start-trial {
     .license-trial-legal-terms {
-        color: #3f4350;
+        color: var(--center-channel-color);
     }
 }
 
@@ -66,7 +66,7 @@
 
 .current-plan-legend {
     margin: 10px 0 20px 0;
-    color: #3db887;
+    color: rgb(var(--semantic-color-success));
     font-size: 14px;
     font-style: normal;
     font-weight: 600;

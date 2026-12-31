@@ -21,7 +21,7 @@ const Badge = styled.span`
     margin-left: 8px;
     min-width: 20px;
     border-radius: 10px;
-    color: #fff;
+    color: var(--semantic-color-contrast);
 
     background-color: ${(props: {priority: PostPriority}) => {
         return props.priority === PostPriority.URGENT ? 'rgb(var(--semantic-color-danger))' : 'rgb(var(--semantic-color-info))';

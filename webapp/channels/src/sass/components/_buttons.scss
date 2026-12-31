@@ -32,7 +32,7 @@ button {
         height: 8px;
         border-radius: var(--radius-full);
         margin: 0 0 0 40px;
-        background: #f74343;
+        background: var(--error-text);
     }
 }
 
@@ -368,27 +368,27 @@ button {
 
     &.btn-danger {
         background: var(--error-text);
-        color: variables.$white;
+        color: var(--semantic-color-contrast);
 
         .app__body & {
-            color: variables.$white;
+            color: var(--semantic-color-contrast);
 
             &:hover, &.btn-force-hover,
             &:focus, &.btn-force-focus,
             &:active, &.btn-force-active {
-                color: variables.$white;
+                color: var(--semantic-color-contrast);
             }
         }
 
         &:hover, &.btn-force-hover {
             background: color-mix(in srgb, var(--error-text) 90%, #000);
-            color: variables.$white;
+            color: var(--semantic-color-contrast);
         }
 
         &:focus, &.btn-force-focus,
         &:active, &.btn-force-active {
             background: color-mix(in srgb, var(--error-text) 80%, #000);
-            color: variables.$white;
+            color: var(--semantic-color-contrast);
         }
     }
 

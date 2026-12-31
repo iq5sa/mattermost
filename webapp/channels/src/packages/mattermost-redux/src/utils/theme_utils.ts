@@ -116,6 +116,8 @@ export const blendColors = (background: string, foreground: string, opacity: num
     return `rgba(${red},${green},${blue},${alpha})`;
 };
 
+const systemDarkTheme: Theme = {...Preferences.THEMES['alkafeel-dark'], type: 'System Default'};
+
 type ThemeTypeMap = Record<ThemeType | LegacyThemeType, ThemeKey>;
 
 // object mapping theme types to their respective keys for retrieving the source themes directly
@@ -125,6 +127,9 @@ const themeTypeMap: ThemeTypeMap = {
     Organization: 'sapphire',
     'Mattermost Dark': 'indigo',
     'Windows Dark': 'onyx',
+    'System Default': 'system',
+    'Al-Kafeel Emerald': 'alkafeel',
+    'Dark Emerald': 'alkafeel-dark',
     Denim: 'denim',
     Sapphire: 'sapphire',
     Quartz: 'quartz',
@@ -132,11 +137,16 @@ const themeTypeMap: ThemeTypeMap = {
     Onyx: 'onyx',
 };
 
-// setThemeDefaults will set defaults on the theme for any unset properties.
-export function setThemeDefaults(theme: Partial<Theme>): Theme {
+// setThemeDefaults will set defaults on the theme for any unset properties. The color scheme is only used to resolve the
+// System Default theme.
+export function setThemeDefaults(theme: Partial<Theme>, systemColorScheme: 'light' | 'dark' = 'light'): Theme {
     const defaultTheme = Preferences.THEMES.denim;
 
     const processedTheme = {...theme};
+
+    if (theme.type === 'System Default') {
+        return systemColorScheme === 'dark' ? systemDarkTheme : Preferences.THEMES.system;
+    }
 
     // If this is a system theme, return the source theme object matching the theme preference type
     if (theme.type && theme.type !== 'custom' && Object.keys(themeTypeMap).includes(theme.type)) {

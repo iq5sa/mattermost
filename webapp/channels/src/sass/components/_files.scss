@@ -432,7 +432,7 @@
     width: 4rem;
     height: 4rem;
     border-radius: 4px;
-    background-color: variables.$white;
+    background-color: var(--surface-bg);
     background-repeat: no-repeat;
     background-size: cover;
     text-align: center;
@@ -669,7 +669,7 @@
     }
 
     .progress-bar {
-        background-color: rgb(40, 90, 185);
+        background-color: var(--button-bg);
     }
 
     .post-image__uploadingTxt {
@@ -679,7 +679,7 @@
 
 .file-details__container {
     display: flex;
-    background: variables.$white;
+    background: var(--surface-bg);
 
     .file-details {
         width: 320px;
@@ -690,13 +690,13 @@
 
         .file-details__name {
             margin: 5px 0;
-            color: functions.alpha-color(variables.$black, 0.9);
+            color: rgba(var(--center-channel-color-rgb), 0.9);
             font-size: 16px;
             word-break: break-word;
         }
 
         .file-details__info {
-            color: functions.alpha-color(variables.$black, 0.5);
+            color: rgba(var(--center-channel-color-rgb), 0.64);
         }
     }
 

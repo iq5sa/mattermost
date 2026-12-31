@@ -238,14 +238,14 @@
 
     .more {
         display: inline-block;
-        color: #81848b;
+        color: rgba(var(--center-channel-color-rgb), 0.64);
         font-size: 13px;
         text-transform: capitalize;
         vertical-align: top;
     }
 
     .disabled {
-        color: #999;
+        color: rgba(var(--center-channel-color-rgb), 0.64);
     }
 
     .shared-channel-icon {

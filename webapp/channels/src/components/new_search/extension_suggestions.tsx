@@ -31,7 +31,7 @@ const SearchFileExtensionSuggestionContainer = styled.div`
         display: flex;
         align-items: center;
         &.icon-file-excel-outline {
-            color: #339970;
+            color: rgb(var(--semantic-color-success));
         }
         &.icon-file-powerpoint-outline {
             color: #e07315;
@@ -43,7 +43,7 @@ const SearchFileExtensionSuggestionContainer = styled.div`
         &.icon-file-audio-outline,
         &.icon-file-video-outline,
         &.icon-file-word-outline {
-            color: #5d89ea;
+            color: rgb(var(--semantic-color-info));
         }
     }
 `;

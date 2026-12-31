@@ -7,7 +7,7 @@
     padding: 1em 2em 0;
     border: 1px solid variables.$light-gray;
     margin: 50px auto;
-    background: variables.$white;
+    background: var(--surface-bg);
 
     .prompt__heading {
         display: table;

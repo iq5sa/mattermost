@@ -161,7 +161,7 @@
     }
 
     .tab-content {
-        border-top: 1px solid rgba(61, 60, 64, 0.2);
+        border-top: 1px solid rgba(var(--center-channel-color-rgb), 0.2);
     }
 }
 
@@ -231,7 +231,7 @@
         opacity: 1;
 
         &:hover {
-            background: rgba(variables.$black, 0.1);
+            background: rgba(var(--center-channel-color-rgb), 0.1);
         }
     }
 }
@@ -487,7 +487,7 @@ $emoji-footer-height:  $emoji-footer-border-width + $emoji-half-height + $emoji-
     .emoji-picker__category-header {
         position: relative;
         align-content: center;
-        color: rgba(var(--center-channel-color-rgb), 0.48);
+        color: rgba(var(--center-channel-color-rgb), 0.64);
         font-size: 12px;
         font-weight: bold;
         line-height: normal;
@@ -583,7 +583,7 @@ $emoji-footer-height:  $emoji-footer-border-width + $emoji-half-height + $emoji-
     min-height: $emoji-footer-height; // prevents tiny layout shift when emoji replaces placeholder
     align-items: center;
     justify-content: space-between;
-    border-top: solid $emoji-footer-border-width rgba(61, 60, 64, 0.2);
+    border-top: solid $emoji-footer-border-width rgba(var(--center-channel-color-rgb), 0.2);
 }
 
 .emoji-picker__custom {

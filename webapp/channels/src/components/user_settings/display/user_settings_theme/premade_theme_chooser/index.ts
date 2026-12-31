@@ -4,6 +4,7 @@
 import {connect} from 'react-redux';
 
 import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {getSystemColorScheme} from 'mattermost-redux/selectors/entities/preferences';
 
 import type {GlobalState} from 'types/store';
 
@@ -16,6 +17,7 @@ function mapStateToProps(state: GlobalState) {
 
     return {
         allowedThemes,
+        systemColorScheme: getSystemColorScheme(state),
     };
 }
 

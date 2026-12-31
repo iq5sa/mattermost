@@ -75,7 +75,7 @@ exports[`components/file_search_result/FileSearchResultItem should match snapsho
           class="fileMetadata"
         >
           <div
-            class="TagWrapper-kezsCu gCuUKH Tag Tag--xs file-search-channel-name"
+            class="TagWrapper-kezsCu jQrtHT Tag Tag--xs file-search-channel-name"
           >
             <span
               class="TagText-bWoQAI beIloY"
@@ -134,7 +134,7 @@ exports[`components/file_search_result/FileSearchResultItem should match snapsho
           class="fileMetadata"
         >
           <div
-            class="TagWrapper-kezsCu gCuUKH Tag Tag--xs file-search-channel-name"
+            class="TagWrapper-kezsCu jQrtHT Tag Tag--xs file-search-channel-name"
           >
             <span
               class="TagText-bWoQAI beIloY"
@@ -193,7 +193,7 @@ exports[`components/file_search_result/FileSearchResultItem should match snapsho
           class="fileMetadata"
         >
           <div
-            class="TagWrapper-kezsCu gCuUKH Tag Tag--xs file-search-channel-name"
+            class="TagWrapper-kezsCu jQrtHT Tag Tag--xs file-search-channel-name"
           >
             <span
               class="TagText-bWoQAI beIloY"

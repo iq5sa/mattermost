@@ -1,7 +1,16 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import colors from 'mattermost-redux/constants/alkafeel_colors.json';
+import {changeOpacity} from 'mattermost-redux/utils/theme_utils';
+
 import * as Utils from 'utils/utils';
+
+// Charts are drawn on a canvas which can't use CSS variables, so these are tokens that are visible in both light and dark
+const EMERALD = colors.themes.dark.primaryDark;
+const EMERALD_HOVER = colors.themes.dark.primary;
+const GOLD = colors.brand.accent;
+const GOLD_HOVER = colors.brand.accentTextLight;
 
 export function formatChannelDoughtnutData(totalPublic: any, totalPrivate: any) {
     const channelTypeData = {
@@ -11,8 +20,8 @@ export function formatChannelDoughtnutData(totalPublic: any, totalPrivate: any) 
         ],
         datasets: [{
             data: [totalPublic, totalPrivate],
-            backgroundColor: ['#46BFBD', '#FDB45C'],
-            hoverBackgroundColor: ['#5AD3D1', '#FFC870'],
+            backgroundColor: [EMERALD, GOLD],
+            hoverBackgroundColor: [EMERALD_HOVER, GOLD_HOVER],
         }],
     };
 
@@ -23,12 +32,12 @@ export function formatPostsPerDayData(labels: string[], data: any) {
     const chartData = {
         labels: [] as string[],
         datasets: [{
-            fillColor: 'rgba(151,187,205,0.2)',
-            borderColor: 'rgba(151,187,205,1)',
-            pointBackgroundColor: 'rgba(151,187,205,1)',
+            fillColor: changeOpacity(EMERALD, 0.2),
+            borderColor: EMERALD,
+            pointBackgroundColor: EMERALD,
             pointBorderColor: '#fff',
             pointHoverBackgroundColor: '#fff',
-            pointHoverBorderColor: 'rgba(151,187,205,1)',
+            pointHoverBorderColor: EMERALD,
             data: [] as any,
         }],
     };
@@ -52,12 +61,12 @@ export function formatUsersWithPostsPerDayData(labels: string[], data: any) {
         labels: [] as string[],
         datasets: [{
             label: '',
-            fillColor: 'rgba(151,187,205,0.2)',
-            borderColor: 'rgba(151,187,205,1)',
-            pointBackgroundColor: 'rgba(151,187,205,1)',
+            fillColor: changeOpacity(EMERALD, 0.2),
+            borderColor: EMERALD,
+            pointBackgroundColor: EMERALD,
             pointBorderColor: '#fff',
             pointHoverBackgroundColor: '#fff',
-            pointHoverBorderColor: 'rgba(151,187,205,1)',
+            pointHoverBorderColor: EMERALD,
             data: [] as any,
         }],
     };
