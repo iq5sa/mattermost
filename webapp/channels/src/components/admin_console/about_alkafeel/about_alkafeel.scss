@@ -1,96 +1,96 @@
 .AboutAlkafeel {
-    &__layout {
-        max-width: 720px;
-        border: 1px solid rgba(var(--sys-center-channel-color-rgb), 0.08);
-        border-radius: 4px;
-        background: var(--sys-center-channel-bg);
-        color: var(--sys-center-channel-color);
-    }
+    // Fixed brand colors, matching the About screen in the mobile app. They don't follow the theme.
+    --about-alkafeel-bg: #0b141a;
+    --about-alkafeel-text: #e9edef;
+    --about-alkafeel-text-muted: #aebac1;
+    --about-alkafeel-accent: #21b57e;
 
-    &__intro {
-        padding: 32px;
-    }
-
-    &__logo {
-        max-width: 100%;
-
-        // The image has transparent space around the mark. Pull it in line with the text below.
-        margin-block-start: -6px;
-        margin-inline-start: -16px;
-    }
-
-    &__description {
-        max-width: 52ch;
-        margin: 16px 0 0;
-        font-size: 16px;
-        line-height: 24px;
-    }
-
-    &__section,
-    &__notices {
-        padding: 24px 32px;
-        border-top: 1px solid rgba(var(--sys-center-channel-color-rgb), 0.08);
-    }
-
-    &__sectionHeader {
+    &__panel {
         display: flex;
+        max-width: 720px;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-    }
+        padding: 48px 32px;
+        border-radius: 4px;
+        background: var(--about-alkafeel-bg);
+        color: var(--about-alkafeel-text);
+        text-align: center;
 
-    &__sectionTitle {
-        margin: 0;
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: 600;
-        line-height: 20px;
-    }
-
-    &__copy {
-        cursor: pointer;
-    }
-
-    &__details {
-        margin: 12px 0 0;
-    }
-
-    &__detail {
-        display: grid;
-        padding: 6px 0;
-        gap: 4px 16px;
-        grid-template-columns: 240px minmax(0, 1fr);
-
-        dt {
-            color: rgba(var(--sys-center-channel-color-rgb), 0.75);
-            font-weight: 400;
-        }
-
-        dd {
+        p {
             margin: 0;
-            overflow-wrap: anywhere;
         }
+    }
+
+    &__emblem {
+        margin-bottom: 20px;
+    }
+
+    &__panel &__organization {
+        margin: 0;
+        color: inherit;
+        font-family: inherit;
+        font-size: 36px;
+        font-weight: 600;
+        line-height: 48px;
+    }
+
+    &__panel &__department {
+        margin-top: 8px;
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 32px;
+    }
+
+    &__panel &__unit {
+        margin-top: 4px;
+        color: var(--about-alkafeel-accent);
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 30px;
+    }
+
+    &__panel &__description {
+        max-width: 48ch;
+        margin-top: 28px;
+        color: var(--about-alkafeel-text-muted);
+        font-size: 16px;
+        line-height: 26px;
+    }
+
+    &__panel &__divider {
+        width: 100%;
+        border: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        margin: 32px 0;
+    }
+
+    &__panel &__motto {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 26px;
+    }
+
+    &__panel &__rights {
+        margin-top: 24px;
+        color: var(--about-alkafeel-text-muted);
+        font-size: 13px;
+        line-height: 20px;
     }
 
     &__links {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         padding: 0;
-        margin: 12px 0 0;
+        margin: 16px 0 0;
+        font-size: 13px;
         gap: 8px 24px;
         list-style: none;
     }
 
-    &__notices p {
-        max-width: 70ch;
-        margin: 8px 0 0;
-        color: rgba(var(--sys-center-channel-color-rgb), 0.75);
-        font-size: 12px;
-        line-height: 18px;
-    }
-
-    @media (max-width: 768px) {
-        &__detail {
-            grid-template-columns: minmax(0, 1fr);
-        }
+    &__links a,
+    &__links a:hover,
+    &__links a:focus {
+        color: var(--about-alkafeel-accent);
     }
 }
