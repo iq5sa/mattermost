@@ -44,6 +44,7 @@ import {AboutLinks, CacheTypes, Constants, DeveloperLinks, DocLinks, LicenseSkus
 import {ID_PATH_PATTERN} from 'utils/path';
 import {getSiteURL} from 'utils/url';
 
+import AboutAlkafeel, {searchableStrings as aboutAlkafeelSearchableStrings} from './about_alkafeel';
 import PolicyList from './access_control';
 import AccessControlPolicyJobs from './access_control/jobs';
 import PolicyDetails from './access_control/policy_details';
@@ -102,8 +103,6 @@ import GroupDetails from './group_settings/group_details';
 import GroupSettings from './group_settings/group_settings';
 import IPFiltering from './ip_filtering';
 import LDAPWizard from './ldap_wizard';
-import LicenseSettings from './license_settings';
-import {searchableStrings as licenseSettingsSearchableStrings} from './license_settings/license_settings';
 import LicensedSectionContainer from './licensed_section_container';
 import AutoTranslation, {searchableStrings as autoTranslationSearchableStrings} from './localization/auto_translation';
 import Localization, {searchableStrings as localizationSearchableStrings} from './localization/localization';
@@ -294,13 +293,13 @@ const AdminDefinition: AdminDefinitionType = {
         subsections: {
             license: {
                 url: 'about/license',
-                title: defineMessage({id: 'admin.sidebar.license', defaultMessage: 'Edition and License'}),
-                searchableStrings: licenseSettingsSearchableStrings,
+                title: defineMessage({id: 'admin.sidebar.about_alkafeel', defaultMessage: 'About Alkafeel-Whatsapp'}),
+                searchableStrings: aboutAlkafeelSearchableStrings,
                 isHidden: it.not(it.userHasReadPermissionOnResource(RESOURCE_KEYS.ABOUT.EDITION_AND_LICENSE)),
                 isDisabled: it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.ABOUT.EDITION_AND_LICENSE)),
                 schema: {
-                    id: 'LicenseSettings',
-                    component: LicenseSettings,
+                    id: 'AboutAlkafeel',
+                    component: AboutAlkafeel,
                 },
             },
         },

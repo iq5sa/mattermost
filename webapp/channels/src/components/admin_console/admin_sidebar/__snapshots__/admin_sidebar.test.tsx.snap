@@ -491,7 +491,7 @@ exports[`components/AdminSidebar should match snapshot 1`] = `
                               <span
                                 class="sidebar-section-title__text"
                               >
-                                Edition and License
+                                About Alkafeel-Whatsapp
                               </span>
                             </a>
                             <ul
@@ -2304,7 +2304,7 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                               <span
                                 class="sidebar-section-title__text"
                               >
-                                Edition and License
+                                About Alkafeel-Whatsapp
                               </span>
                             </a>
                             <ul
@@ -4184,7 +4184,7 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                               <span
                                 class="sidebar-section-title__text"
                               >
-                                Edition and License
+                                About Alkafeel-Whatsapp
                               </span>
                             </a>
                             <ul
@@ -6049,7 +6049,7 @@ exports[`components/AdminSidebar should match snapshot with license with profess
                               <span
                                 class="sidebar-section-title__text"
                               >
-                                Edition and License
+                                About Alkafeel-Whatsapp
                               </span>
                             </a>
                             <ul
@@ -7881,7 +7881,7 @@ exports[`components/AdminSidebar should match snapshot with workspace optimizati
                               <span
                                 class="sidebar-section-title__text"
                               >
-                                Edition and License
+                                About Alkafeel-Whatsapp
                               </span>
                             </a>
                             <ul
@@ -9803,7 +9803,7 @@ exports[`components/AdminSidebar should match snapshot, not prevent the console 
                               <span
                                 class="sidebar-section-title__text"
                               >
-                                Edition and License
+                                About Alkafeel-Whatsapp
                               </span>
                             </a>
                             <ul
@@ -11616,7 +11616,7 @@ exports[`components/AdminSidebar should match snapshot, render plugins without a
                               <span
                                 class="sidebar-section-title__text"
                               >
-                                Edition and License
+                                About Alkafeel-Whatsapp
                               </span>
                             </a>
                             <ul
@@ -13429,7 +13429,7 @@ exports[`components/AdminSidebar should match snapshot, with license (with all f
                               <span
                                 class="sidebar-section-title__text"
                               >
-                                Edition and License
+                                About Alkafeel-Whatsapp
                               </span>
                             </a>
                             <ul
@@ -15153,7 +15153,7 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
                               <span
                                 class="sidebar-section-title__text"
                               >
-                                Edition and License
+                                About Alkafeel-Whatsapp
                               </span>
                             </a>
                             <ul

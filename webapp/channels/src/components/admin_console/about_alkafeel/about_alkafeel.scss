@@ -1,0 +1,96 @@
+.AboutAlkafeel {
+    &__layout {
+        max-width: 720px;
+        border: 1px solid rgba(var(--sys-center-channel-color-rgb), 0.08);
+        border-radius: 4px;
+        background: var(--sys-center-channel-bg);
+        color: var(--sys-center-channel-color);
+    }
+
+    &__intro {
+        padding: 32px;
+    }
+
+    &__logo {
+        max-width: 100%;
+
+        // The image has transparent space around the mark. Pull it in line with the text below.
+        margin-block-start: -6px;
+        margin-inline-start: -16px;
+    }
+
+    &__description {
+        max-width: 52ch;
+        margin: 16px 0 0;
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    &__section,
+    &__notices {
+        padding: 24px 32px;
+        border-top: 1px solid rgba(var(--sys-center-channel-color-rgb), 0.08);
+    }
+
+    &__sectionHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__sectionTitle {
+        margin: 0;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+    }
+
+    &__copy {
+        cursor: pointer;
+    }
+
+    &__details {
+        margin: 12px 0 0;
+    }
+
+    &__detail {
+        display: grid;
+        padding: 6px 0;
+        gap: 4px 16px;
+        grid-template-columns: 240px minmax(0, 1fr);
+
+        dt {
+            color: rgba(var(--sys-center-channel-color-rgb), 0.75);
+            font-weight: 400;
+        }
+
+        dd {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    &__links {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 0;
+        margin: 12px 0 0;
+        gap: 8px 24px;
+        list-style: none;
+    }
+
+    &__notices p {
+        max-width: 70ch;
+        margin: 8px 0 0;
+        color: rgba(var(--sys-center-channel-color-rgb), 0.75);
+        font-size: 12px;
+        line-height: 18px;
+    }
+
+    @media (max-width: 768px) {
+        &__detail {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}
