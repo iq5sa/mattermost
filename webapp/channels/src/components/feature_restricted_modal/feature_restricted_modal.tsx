@@ -23,6 +23,7 @@ import {useNotifyAdmin} from 'components/notify_admin_cta/notify_admin_cta';
 
 import {FREEMIUM_TO_ENTERPRISE_TRIAL_LENGTH_DAYS} from 'utils/cloud_utils';
 import {ModalIdentifiers, AboutLinks, LicenseLinks} from 'utils/constants';
+import {isTrialOfferEnabled} from 'utils/trial';
 
 import type {GlobalState} from 'types/store';
 
@@ -61,7 +62,8 @@ const FeatureRestrictedModal = ({
     const prevTrialLicense = useSelector((state: GlobalState) => state.entities.admin.prevTrialLicense);
     const hasSelfHostedPriorTrial = prevTrialLicense.IsLicensed === 'true';
 
-    const hasPriorTrial = hasSelfHostedPriorTrial;
+    // When trials aren't offered, show the same content as after a trial.
+    const hasPriorTrial = !isTrialOfferEnabled() || hasSelfHostedPriorTrial;
     const isSystemAdmin = useSelector(isCurrentUserSystemAdmin);
     const show = useSelector((state: GlobalState) => isModalOpen(state, ModalIdentifiers.FEATURE_RESTRICTED_MODAL));
     const license = useSelector(getLicense);

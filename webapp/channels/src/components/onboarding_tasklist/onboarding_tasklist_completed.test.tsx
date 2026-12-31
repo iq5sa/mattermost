@@ -27,6 +27,9 @@ jest.mock('components/common/hooks/useOpenStartTrialFormModal', () => ({
 
 const dismissMockFn = jest.fn();
 
+// Trials are turned off in this deployment. Turn them on here to cover the offer itself.
+jest.mock('utils/trial', () => ({isTrialOfferEnabled: () => true}));
+
 describe('components/onboarding_tasklist/onboarding_tasklist_completed.tsx', () => {
     const props = {
         dismissAction: dismissMockFn,

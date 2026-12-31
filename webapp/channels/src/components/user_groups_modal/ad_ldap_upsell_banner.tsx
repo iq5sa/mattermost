@@ -19,6 +19,7 @@ import StartTrialBtn from 'components/learn_more_trial_modal/start_trial_btn';
 
 import {CloudProducts, LicenseSkus} from 'utils/constants';
 import {getBrowserTimezone} from 'utils/timezone';
+import {isTrialOfferEnabled} from 'utils/trial';
 
 function ADLDAPUpsellBanner() {
     const [show, setShow] = useState(true);
@@ -40,7 +41,7 @@ function ADLDAPUpsellBanner() {
 
     const prevCloudTrialed = useSelector(checkHadPriorTrial);
     const prevSelfHostedTrialed = prevTrialLicense?.IsLicensed === 'true';
-    const prevTrialed = prevSelfHostedTrialed || prevCloudTrialed;
+    const prevTrialed = !isTrialOfferEnabled() || prevSelfHostedTrialed || prevCloudTrialed;
 
     const isSelfHostedProfessional = currentLicense?.SkuShortName === LicenseSkus.Professional;
     const isCloudProfessional = product?.sku === CloudProducts.PROFESSIONAL;

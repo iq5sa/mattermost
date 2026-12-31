@@ -8,6 +8,9 @@ import {CloudProducts, LicenseSkus} from 'utils/constants';
 
 import ADLDAPUpsellBanner from './ad_ldap_upsell_banner';
 
+// Trials are turned off in this deployment. Turn them on here to cover the offer itself.
+jest.mock('utils/trial', () => ({isTrialOfferEnabled: () => true}));
+
 describe('component/user_groups_modal/ad_ldap_upsell_banner', () => {
     const initState = {
         entities: {

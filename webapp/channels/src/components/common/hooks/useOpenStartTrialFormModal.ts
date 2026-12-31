@@ -9,10 +9,15 @@ import {openModal} from 'actions/views/modals';
 import StartTrialFormModal from 'components/start_trial_form_modal';
 
 import {ModalIdentifiers} from 'utils/constants';
+import {isTrialOfferEnabled} from 'utils/trial';
 
 export default function useOpenStartTrialFormModal() {
     const dispatch = useDispatch();
     return useCallback((onClose?: () => void) => {
+        if (!isTrialOfferEnabled()) {
+            return;
+        }
+
         dispatch(openModal({
             modalId: ModalIdentifiers.START_TRIAL_FORM_MODAL,
             dialogType: StartTrialFormModal,

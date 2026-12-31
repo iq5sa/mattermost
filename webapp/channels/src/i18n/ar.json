@@ -6825,6 +6825,7 @@
   "request_join_channel.title": "طلب الانضمام إلى القناة",
   "restricted_indicator.tooltip.mesage": "يمكنك استخدام هذه الميزة خلال الفترة التجريبية.",
   "restricted_indicator.tooltip.message.blocked": "هذه ميزة مدفوعة، ومتاحة ضمن فترة تجريبية مجانية مدتها {trialLength} يومًا",
+  "restricted_indicator.tooltip.message.blocked_no_trial": "هذه ميزة مدفوعة",
   "restricted_indicator.tooltip.title": "ميزة {minimumPlanRequiredForFeature}",
   "revoke_user_sessions_modal.desc": "سيؤدي هذا الإجراء إلى إلغاء جميع جلسات {username}، وسيتم تسجيل خروجه من جميع الأجهزة. هل أنت متأكد من رغبتك في إلغاء جميع جلسات {username}؟",
   "revoke_user_sessions_modal.revoke": "إلغاء",

@@ -19,6 +19,9 @@ jest.mock('mattermost-redux/actions/admin', () => ({
     getPrevTrialLicense: () => ({type: 'MOCK_GET_PREV_TRIAL_LICENSE'}),
 }));
 
+// Trials are turned off in this deployment. Turn them on here to cover the offer itself.
+jest.mock('utils/trial', () => ({isTrialOfferEnabled: () => true}));
+
 describe('components/cloud_start_trial_btn/cloud_start_trial_btn', () => {
     const THIRTY_DAYS = (60 * 60 * 24 * 30 * 1000);
     const subscriptionCreateAt = Date.now();

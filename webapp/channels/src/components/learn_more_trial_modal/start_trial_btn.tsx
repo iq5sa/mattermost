@@ -8,6 +8,8 @@ import {buttonClassNames} from '@mattermost/shared/components/button';
 
 import useOpenStartTrialFormModal from 'components/common/hooks/useOpenStartTrialFormModal';
 
+import {isTrialOfferEnabled} from 'utils/trial';
+
 import './start_trial_btn.scss';
 
 export type StartTrialBtnProps = {
@@ -41,6 +43,10 @@ const StartTrialBtn = ({
             onClick();
         }
     };
+
+    if (!isTrialOfferEnabled()) {
+        return null;
+    }
 
     const id = 'start_trial_btn';
 

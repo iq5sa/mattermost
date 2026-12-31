@@ -15,6 +15,9 @@ import {AboutLinks, LicenseSkus} from 'utils/constants';
 
 import GroupsSVG from './features/images/groups_svg';
 
+// Trials are turned off in this deployment. Turn them on here to cover the offer itself.
+jest.mock('utils/trial', () => ({isTrialOfferEnabled: () => true}));
+
 describe('components/feature_discovery', () => {
     describe('FeatureDiscovery', () => {
         test('should match the default state of the component when is not cloud environment', async () => {

@@ -18,6 +18,7 @@ import StartTrialBtn from 'components/learn_more_trial_modal/start_trial_btn';
 
 import completedImg from 'images/completed.svg';
 import {AboutLinks, LicenseLinks} from 'utils/constants';
+import {isTrialOfferEnabled} from 'utils/trial';
 
 const CompletedWrapper = styled.div`
     display: flex;
@@ -149,7 +150,7 @@ const Completed = (props: Props): JSX.Element => {
         (props.isCurrentUserSystemAdmin || props.isFirstAdmin);
 
     // if Cloud, don't show
-    const showStartTrialBtn = selfHostedTrialCondition && !isCloud;
+    const showStartTrialBtn = isTrialOfferEnabled() && selfHostedTrialCondition && !isCloud;
 
     return (
         <>

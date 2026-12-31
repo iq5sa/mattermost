@@ -18,6 +18,7 @@ import RestrictedIndicator from 'components/widgets/menu/menu_items/restricted_i
 
 import {FREEMIUM_TO_ENTERPRISE_TRIAL_LENGTH_DAYS} from 'utils/cloud_utils';
 import {CloudProducts, LicenseSkus, ModalIdentifiers, MattermostFeatures} from 'utils/constants';
+import {isTrialOfferEnabled} from 'utils/trial';
 
 import type {GlobalState} from 'types/store';
 
@@ -68,7 +69,7 @@ export default function InviteAs(props: Props) {
     const hasCloudPriorTrial = useSelector(checkHadPriorTrial);
     const prevTrialLicense = useSelector((state: GlobalState) => state.entities.admin.prevTrialLicense);
     const hasSelfHostedPriorTrial = prevTrialLicense.IsLicensed === 'true';
-    const hasPriorTrial = hasCloudPriorTrial || hasSelfHostedPriorTrial;
+    const hasPriorTrial = !isTrialOfferEnabled() || hasCloudPriorTrial || hasSelfHostedPriorTrial;
 
     const isPaidSubscription = !isStarter && !isFreeTrial;
 

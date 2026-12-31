@@ -42,6 +42,9 @@ jest.mock('@mattermost/components', () => ({
     ),
 }));
 
+// Trials are turned off in this deployment. Turn them on here to cover the offer itself.
+jest.mock('utils/trial', () => ({isTrialOfferEnabled: () => true}));
+
 describe('components/global/product_switcher_menu', () => {
     const defaultProps = {
         titleAdminPreTrial: 'Title admin pre trial',

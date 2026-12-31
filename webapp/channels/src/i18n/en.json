@@ -6822,6 +6822,7 @@
   "request_join_channel.title": "Request to join channel",
   "restricted_indicator.tooltip.mesage": "During your trial you are able to use this feature.",
   "restricted_indicator.tooltip.message.blocked": "This is a paid feature, available with a free {trialLength}-day trial",
+  "restricted_indicator.tooltip.message.blocked_no_trial": "This is a paid feature",
   "restricted_indicator.tooltip.title": "{minimumPlanRequiredForFeature} feature",
   "revoke_user_sessions_modal.desc": "This action revokes all sessions for {username}. They will be logged out from all devices. Are you sure you want to revoke all sessions for {username}?",
   "revoke_user_sessions_modal.revoke": "Revoke",

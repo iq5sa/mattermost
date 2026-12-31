@@ -24,6 +24,9 @@ const WrapperComponent = (): JSX.Element => {
     );
 };
 
+// Trials are turned off in this deployment. Turn them on here to cover the offer itself.
+jest.mock('utils/trial', () => ({isTrialOfferEnabled: () => true}));
+
 describe('onboarding tasks manager', () => {
     const user1 = 'user1';
     const user2 = 'user2';

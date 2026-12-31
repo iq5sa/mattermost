@@ -42,6 +42,7 @@ import {
 import {ELEMENT_ID_FOR_USER_ACCOUNT_MENU_BUTTON} from 'components/user_account_menu/user_account_menu';
 
 import {ModalIdentifiers} from 'utils/constants';
+import {isTrialOfferEnabled} from 'utils/trial';
 
 import type {GlobalState} from 'types/store';
 
@@ -123,7 +124,7 @@ export const useTasksList = () => {
     const selfHostedTrialCondition = isCurrentLicensed === 'false' && isPrevLicensed === 'false';
     const cloudTrialCondition = isCloud && !isFreeTrial && !hadPrevCloudTrial;
 
-    const showStartTrialTask = selfHostedTrialCondition || cloudTrialCondition;
+    const showStartTrialTask = isTrialOfferEnabled() && (selfHostedTrialCondition || cloudTrialCondition);
 
     const list: Record<string, string> = {...OnboardingTasksName};
     if (!showStartTrialTask) {

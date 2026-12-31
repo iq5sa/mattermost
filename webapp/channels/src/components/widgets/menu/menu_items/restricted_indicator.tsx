@@ -13,6 +13,7 @@ import ToggleModalButton from 'components/toggle_modal_button';
 
 import {FREEMIUM_TO_ENTERPRISE_TRIAL_LENGTH_DAYS} from 'utils/cloud_utils';
 import {LicenseSkus, ModalIdentifiers} from 'utils/constants';
+import {isTrialOfferEnabled} from 'utils/trial';
 
 import './restricted_indicator.scss';
 
@@ -61,6 +62,10 @@ const RestrictedIndicator = ({
 
     const getTooltipMessageBlocked = useCallback(() => {
         if (!tooltipMessageBlocked) {
+            if (!isTrialOfferEnabled()) {
+                return formatMessage({id: 'restricted_indicator.tooltip.message.blocked_no_trial', defaultMessage: 'This is a paid feature'});
+            }
+
             return formatMessage(
                 {
                     id: 'restricted_indicator.tooltip.message.blocked',

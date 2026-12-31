@@ -21,6 +21,7 @@ import {getLicense, getServerVersion} from 'mattermost-redux/selectors/entities/
 import useOpenSalesLink from 'components/common/hooks/useOpenSalesLink';
 
 import {ConsolePages} from 'utils/constants';
+import {isTrialOfferEnabled} from 'utils/trial';
 
 import {ItemStatus} from './dashboard.type';
 import type {DataModel, Options} from './dashboard.type';
@@ -226,7 +227,7 @@ const useMetricsData = (
     const installedVersion = useSelector((state: GlobalState) => getServerVersion(state));
     const analytics = useSelector((state: GlobalState) => state.entities.admin.analytics) as unknown as Options['analytics'];
 
-    const canStartTrial = license?.IsLicensed !== 'true' && prevTrialLicense?.IsLicensed !== 'true';
+    const canStartTrial = isTrialOfferEnabled() && license?.IsLicensed !== 'true' && prevTrialLicense?.IsLicensed !== 'true';
     const daysUntilExpiration = daysToLicenseExpire(license) || -1;
 
     const isLicensed = license?.IsLicensed === 'true' && daysUntilExpiration >= 0;

@@ -22,6 +22,9 @@ jest.mock('react-redux', () => ({
     useDispatch: () => mockDispatch,
 }));
 
+// Trials are turned off in this deployment. Turn them on here to cover the offer itself.
+jest.mock('utils/trial', () => ({isTrialOfferEnabled: () => true}));
+
 describe('components/sidebar/show_start_trial_modal', () => {
     beforeEach(() => {
         const now = new Date().getTime();

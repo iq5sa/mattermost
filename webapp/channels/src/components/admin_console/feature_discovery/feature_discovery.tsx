@@ -20,6 +20,7 @@ import SkuTag from 'components/widgets/tag/sku_tag';
 import type {LicenseSkus} from 'utils/constants';
 import {AboutLinks, LicenseLinks} from 'utils/constants';
 import {goToMattermostContactSalesForm} from 'utils/contact_support_sales';
+import {isTrialOfferEnabled} from 'utils/trial';
 
 import type {ModalData} from 'types/actions';
 
@@ -271,7 +272,7 @@ export default class FeatureDiscovery extends React.PureComponent<Props, State> 
         }
 
         // Show "Contact Sales" when trial is over or in Team Edition where no trial is available
-        const showPostTrialCta = this.props.prevTrialLicense?.IsLicensed === 'true' || this.props.isEnterpriseReady === false;
+        const showPostTrialCta = !isTrialOfferEnabled() || this.props.prevTrialLicense?.IsLicensed === 'true' || this.props.isEnterpriseReady === false;
 
         return (
             <div

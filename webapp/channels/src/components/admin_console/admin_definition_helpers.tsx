@@ -15,6 +15,7 @@ import RestrictedIndicator from 'components/widgets/menu/menu_items/restricted_i
 
 import {CloudProducts, getLicenseTier, LicenseSkus} from 'utils/constants';
 import {isCloudLicense} from 'utils/license_utils';
+import {isTrialOfferEnabled} from 'utils/trial';
 
 import type {Check, ConsoleAccess} from './types';
 import ValidationResult from './validation';
@@ -119,11 +120,11 @@ export const getRestrictedIndicator = (displayBlocked = false, minimumPlanRequir
             useModal={false}
             blocked={displayBlocked || !(cloud?.subscription?.is_free_trial === 'true')}
             minimumPlanRequiredForFeature={minimumPlanRequiredForFeature}
-            tooltipMessageBlocked={defineMessage({
+            tooltipMessageBlocked={isTrialOfferEnabled() ? defineMessage({
                 id: 'admin.sidebar.restricted_indicator.tooltip.message.blocked',
                 // eslint-disable-next-line formatjs/enforce-placeholders -- Placeholders provided in RestrictedIndicator
                 defaultMessage: 'This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial',
-            })}
+            }) : undefined}
         />
     ),
     shouldDisplay: (license: ClientLicense, subscriptionProduct: Product | undefined) => displayBlocked || (isCloudLicense(license) && subscriptionProduct?.sku === CloudProducts.STARTER),
