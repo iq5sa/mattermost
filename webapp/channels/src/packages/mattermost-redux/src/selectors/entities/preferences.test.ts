@@ -180,7 +180,7 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as unknown as GlobalState)).toEqual(Preferences.THEMES.system);
+            } as unknown as GlobalState)).toEqual(Preferences.THEMES['alkafeel-dark']);
         });
 
         it('custom theme', () => {
@@ -544,7 +544,7 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as unknown as GlobalState).codeTheme).toEqual(Preferences.THEMES.denim.codeTheme);
+            } as unknown as GlobalState)).toEqual(Preferences.THEMES['alkafeel-dark']);
         });
     });
 

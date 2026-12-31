@@ -61,8 +61,16 @@ describe('ThemeProvider', () => {
 
     const lastTheme = () => jest.mocked(applyTheme).mock.lastCall![0];
 
-    test('follows the system color scheme by default without needing a refresh', () => {
-        const {unmount} = renderThemeProvider();
+    test('uses the dark theme by default regardless of the system color scheme', () => {
+        renderThemeProvider();
+        expect(lastTheme()).toEqual(Preferences.THEMES['alkafeel-dark']);
+
+        setPrefersDark(true);
+        expect(lastTheme()).toEqual(Preferences.THEMES['alkafeel-dark']);
+    });
+
+    test('follows the system color scheme with the System Default theme without needing a refresh', () => {
+        const {unmount} = renderThemeProvider(Preferences.THEMES.system);
         expect(lastTheme().centerChannelBg).toBe(Preferences.THEMES.alkafeel.centerChannelBg);
 
         setPrefersDark(true);

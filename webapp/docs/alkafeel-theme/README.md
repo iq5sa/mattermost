@@ -10,9 +10,9 @@ Colors used before the app's JavaScript has loaded can't read that file. If you 
 
 | Key (`ThemeSettings.DefaultTheme`) | Name | Behavior |
 |---|---|---|
-| `system` | System Default | Follows the OS light or dark setting and updates live. Used when nobody has chosen a theme. |
+| `system` | System Default | Follows the OS light or dark setting and updates live. |
 | `alkafeel` | Al-Kafeel Emerald | Always light |
-| `alkafeel-dark` | Dark Emerald | Always dark |
+| `alkafeel-dark` | Dark Emerald | Always dark. Used by anyone who hasn't chosen a theme, unless `ThemeSettings.DefaultTheme` is set. That setting needs a license. |
 
 Mattermost's own themes and custom themes are still available. To offer only the brand themes, set
 `ThemeSettings.AllowedThemes` to `system,alkafeel,alkafeel-dark`. That setting needs a license.

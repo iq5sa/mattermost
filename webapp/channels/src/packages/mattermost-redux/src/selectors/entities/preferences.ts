@@ -184,7 +184,7 @@ export const getDefaultTheme = createSelector('getDefaultTheme', getConfig, getS
     }
 
     // If no config.DefaultTheme or value doesn't refer to a valid theme name...
-    return setThemeDefaults(Preferences.THEMES.system, colorScheme);
+    return Preferences.THEMES['alkafeel-dark'];
 });
 
 export const getTheme: (state: GlobalState) => Theme = createShallowSelector(
